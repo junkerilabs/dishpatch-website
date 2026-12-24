@@ -44,7 +44,8 @@ test("the header and footer are on the page, in the Dishpatch look", async ({
 
 test("no page offers a sign-in link", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByText(/sign in/i)).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /sign in/i })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /sign in/i })).toHaveCount(0);
 });
 
 test("the keyboard reaches a skip link first", async ({ page }) => {
