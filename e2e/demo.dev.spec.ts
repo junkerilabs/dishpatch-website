@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { checkPage, watch } from "./support.ts";
+import { checkPage, pressTab, watch } from "./support.ts";
 
 // Runs against `next dev`, the only place a booking can be made while the
 // submit is not connected.
@@ -20,23 +20,23 @@ test.describe("book a demo, in local development", () => {
 
     await form.getByLabel("Your name").focus();
     await page.keyboard.type("Asha Gurung");
-    await page.keyboard.press("Tab");
+    await pressTab(page);
     await expect(form.getByLabel("Restaurant name")).toBeFocused();
     await page.keyboard.type("Namche Kitchen");
-    await page.keyboard.press("Tab");
+    await pressTab(page);
     await page.keyboard.type("asha@example.com");
-    await page.keyboard.press("Tab");
+    await pressTab(page);
     await page.keyboard.type("555 010 0199");
-    await page.keyboard.press("Tab");
+    await pressTab(page);
     await expect(form.getByLabel("Locations")).toBeFocused();
     await form.getByLabel("Locations").selectOption("Two");
-    await page.keyboard.press("Tab");
-    await page.keyboard.press("Tab");
+    await pressTab(page);
+    await pressTab(page);
     await expect(form.getByLabel("Plan you have in mind")).toBeFocused();
     await form.getByLabel("Plan you have in mind").selectOption("Monthly");
 
     // Day: Tab reaches the group, Space picks the focused day, arrows move on.
-    await page.keyboard.press("Tab");
+    await pressTab(page);
     await page.keyboard.press("Space");
     await page.keyboard.press("ArrowRight");
     const days = form.getByRole("group", { name: "Day" }).getByRole("radio");
@@ -48,7 +48,7 @@ test.describe("book a demo, in local development", () => {
     expect(
       await times.getByRole("radio", { disabled: true }).count(),
     ).toBeGreaterThan(0);
-    await page.keyboard.press("Tab");
+    await pressTab(page);
     await page.keyboard.press("Space");
     const chosen = times.getByRole("radio", { checked: true });
     await expect(chosen).toHaveCount(1);
@@ -56,11 +56,11 @@ test.describe("book a demo, in local development", () => {
 
     await checkPage(page, "demo-filled");
 
-    await page.keyboard.press("Tab");
+    await pressTab(page);
     await expect(
       form.getByRole("checkbox", { name: /product news/ }),
     ).toBeFocused();
-    await page.keyboard.press("Tab");
+    await pressTab(page);
     await expect(
       form.getByRole("button", { name: "Book the call" }),
     ).toBeFocused();

@@ -8,21 +8,21 @@ export const metadata: Metadata = pageMetadata("booked");
 
 const LOOK_AROUND = [
   {
-    file: "store-menu.jpg",
+    file: "store-menu.webp",
     height: 900,
     alt: "The ordering page: menu categories, dishes with photos and prices, and the order summary.",
     title: "A restaurant’s ordering page",
     text: "What your guests would see and tap.",
   },
   {
-    file: "admin-orders.jpg",
+    file: "admin-orders.webp",
     height: 830,
     alt: "The live orders list: one row for each open order with its status and next step.",
     title: "Live orders",
     text: "Where the kitchen sees each order and moves it along.",
   },
   {
-    file: "admin-menu.jpg",
+    file: "admin-menu.webp",
     height: 860,
     alt: "The menu editor: categories on the left and a table of items with prices and stock switches.",
     title: "The menu editor",
@@ -43,7 +43,7 @@ export default function DemoBookedPage() {
           Have a look around before the call
         </h2>
         <ul className="mt-[14px] grid list-none grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-[clamp(16px,2.4vw,28px)] p-0">
-          {LOOK_AROUND.map(({ file, height, alt, title, text }) => (
+          {LOOK_AROUND.map(({ file, height, alt, title, text }, at) => (
             <li key={file}>
               <span className="block aspect-[16/10] overflow-hidden rounded-md border border-line">
                 <Shot
@@ -52,6 +52,7 @@ export default function DemoBookedPage() {
                   width={1280}
                   height={height}
                   sizes="(min-width: 1280px) 360px, (min-width: 701px) 30vw, 90vw"
+                  first={at === 0}
                   className="rounded-none border-0"
                 />
               </span>

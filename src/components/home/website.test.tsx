@@ -38,7 +38,7 @@ describe("Website", () => {
     expect(screen.queryByText(/open the site/i)).toBeNull();
     for (const link of screen.getAllByRole("link"))
       expect(link.getAttribute("href")).toMatch(
-        /^\/shots\/sample-\w+-1280\.jpg$/,
+        /^\/shots\/sample-\w+-1280\.webp$/,
       );
   });
 });

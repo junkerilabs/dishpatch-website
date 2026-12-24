@@ -31,7 +31,7 @@ describe("the screenshot frame", () => {
   it("shows the picture with its description and caption", () => {
     render(
       <CaptionedShot
-        file="store-home.jpg"
+        file="store-home.webp"
         alt="The home page of a restaurant site."
         width={1280}
         height={820}
@@ -53,7 +53,7 @@ describe("the screenshot frame", () => {
   it("loads the first picture on a page straight away", () => {
     render(
       <CaptionedShot
-        file="store-home.jpg"
+        file="store-home.webp"
         alt="A restaurant site."
         width={1280}
         height={820}
@@ -68,20 +68,20 @@ describe("the screenshot frame", () => {
 
 describe("shotLoader", () => {
   it("points at the saved file that is just wide enough", () => {
-    expect(shotLoader({ src: "/shots/a.jpg", width: 320 })).toBe(
-      "/shots/a-320.jpg",
+    expect(shotLoader({ src: "/shots/a.webp", width: 360 })).toBe(
+      "/shots/a-360.webp",
     );
-    expect(shotLoader({ src: "/shots/a.jpg", width: 400 })).toBe(
-      "/shots/a-640.jpg",
+    expect(shotLoader({ src: "/shots/a.webp", width: 400 })).toBe(
+      "/shots/a-720.webp",
     );
-    expect(shotLoader({ src: "/shots/a.jpg", width: 1280 })).toBe(
-      "/shots/a-1280.jpg",
+    expect(shotLoader({ src: "/shots/a.webp", width: 1280 })).toBe(
+      "/shots/a-1280.webp",
     );
   });
 
   it("never asks for a file wider than the widest one saved", () => {
-    expect(shotLoader({ src: "/shots/a.jpg", width: 3840 })).toBe(
-      "/shots/a-1280.jpg",
+    expect(shotLoader({ src: "/shots/a.webp", width: 3840 })).toBe(
+      "/shots/a-1280.webp",
     );
   });
 });

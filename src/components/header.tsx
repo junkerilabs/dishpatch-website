@@ -19,7 +19,7 @@ export function Header({
 }: HeaderProps) {
   return (
     <header className="relative border-b border-line bg-paper">
-      <div className="wrap flex min-h-[68px] items-center gap-4">
+      <div className="wrap flex min-h-[68px] items-center gap-2 sm:gap-4">
         <Link href="/" aria-label="Dishpatch home" className="no-underline">
           <Logo />
         </Link>

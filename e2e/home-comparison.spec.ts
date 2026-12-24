@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { checkPage, fitsWidth, watch } from "./support.ts";
+import { checkPage, fitsWidth, pressTab, watch } from "./support.ts";
 
 test.describe("home: the marketplace comparison", () => {
   test("opens on 25% commission and no ads, and passes the accessibility scan", async ({
@@ -89,7 +89,7 @@ test.describe("home: the marketplace comparison", () => {
     await expect(section.getByRole("status")).toHaveText(
       "At 30% commission and no ads and promotions, a marketplace app leaves you $28.00. Your Dishpatch site leaves you $38.54, which is $10.54 more.",
     );
-    await page.keyboard.press("Tab");
+    await pressTab(page);
     await page.keyboard.press("ArrowRight");
     await expect(
       section.getByRole("radio", { name: "5%", exact: true }),

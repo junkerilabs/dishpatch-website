@@ -43,3 +43,14 @@ export async function fitsWidth(page: Page) {
     () => document.documentElement.scrollWidth <= window.innerWidth,
   );
 }
+
+/**
+ * Presses the key that moves to the next control. That is Tab, except in
+ * Safari, where Tab stops only at text boxes unless the user changes a
+ * setting, and Option+Tab is the key that stops at every link, button and choice.
+ */
+export async function pressTab(page: Page, direction: "on" | "back" = "on") {
+  const safari = page.context().browser()?.browserType().name() === "webkit";
+  const key = direction === "back" ? "Shift+Tab" : "Tab";
+  await page.keyboard.press(safari ? `Alt+${key}` : key);
+}

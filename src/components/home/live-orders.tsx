@@ -20,11 +20,11 @@ export function LiveOrders() {
           picture on its own for a closer look. */}
       <div className="wide mt-[clamp(18px,2.8vw,32px)]">
         <a
-          href="/shots/admin-orders-1280.jpg"
+          href="/shots/admin-orders-1280.webp"
           className="block min-w-[620px] md:min-w-0"
         >
           <Shot
-            file="admin-orders.jpg"
+            file="admin-orders.webp"
             alt="The live orders list: one row for each open order with its number, guest, items, total, status and a button for the next step. Opens the picture on its own."
             width={1280}
             height={830}

@@ -25,14 +25,27 @@ npm run preview    # http://localhost:4322
 ## Check it
 
 ```sh
-npx playwright install chromium   # once
+npx playwright install chromium firefox webkit   # once
 npm run check
 ```
 
-`check` runs, in order: Biome (lint and format), the TypeScript type check, the
-unit and component tests, the production build, the link check, the browser tests against the
-built site at desktop (1280 px) and phone (390 px) size with an accessibility
-scan, and `npm audit`. It stops at the first failure.
+`check` runs, in order, and stops at the first failure:
+
+1. Biome (lint and format) and the TypeScript type check.
+2. The unit and component tests.
+3. The production build.
+4. The link check: no page links to a page, file or `#anchor` that is not there, or to another site.
+5. The browser tests against the built site, each with an accessibility scan (WCAG 2.2 AA):
+   - Chrome's engine at desktop (1280 px) and phone (390 px) size.
+   - Firefox's engine, and Safari's engine at desktop and iPhone size.
+   - Every page at 360, 390, 768, 1280 and 1920 px: nothing runs off the side.
+   - Every page with the keyboard alone, and with script switched off.
+6. `npm run check:speed`: Lighthouse on each page as a phone on a slow connection. A page fails under 95 for speed, under 100 for accessibility, or when its main content takes 2 seconds or more to show.
+7. `npm audit`.
+
+In Safari the tests move between controls with Option+Tab, which is Safari's own key for that. Plain Tab stops only at text boxes there unless the user changes a setting.
+
+Product pictures are WebP files in four widths, made by `scripts/make-shots.sh` (needs `brew install webp`).
 
 ## What is where
 

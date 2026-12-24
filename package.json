@@ -17,8 +17,9 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --coverage",
     "test:browser": "playwright test",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run check:links && npm run test:browser && npm audit",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run check:links && npm run test:browser && npm run check:speed && npm audit",
     "check:links": "node scripts/check-links.ts",
+    "check:speed": "node scripts/speed.ts",
     "claims": "node scripts/write-claims.ts"
   },
   "dependencies": {
@@ -46,6 +47,7 @@
     "@vitejs/plugin-react": "6.4.0",
     "@vitest/coverage-v8": "5.1.2",
     "jsdom": "31.3.0",
+    "lighthouse": "13.9.1",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
     "vite": "8.4.5",

@@ -40,7 +40,7 @@ export default function DemoPage() {
           </dl>
           <CaptionedShot
             className="mt-7"
-            file="admin-dashboard.jpg"
+            file="admin-dashboard.webp"
             alt="The admin’s Today screen: sales, orders, sales by hour and the live orders list."
             width={1280}
             height={800}

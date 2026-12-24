@@ -228,9 +228,16 @@
     border-color: var(--color-ink);
     color: var(--color-paper);
   }
-  .pick input:focus-visible + span {
+  /* :focus, not :focus-visible: Safari drops :focus-visible when the arrow
+     keys move from one choice to the next, and the ring would vanish. */
+  .pick input:focus + span {
     outline: 2px solid var(--color-accd);
     outline-offset: 2px;
+  }
+  /* A browser with script off renders what is inside <noscript>, and only
+     then does this match and take the "Loading" line away. */
+  .times-wait:has(.no-script) .script-only {
+    display: none;
   }
   .pick input:disabled + span {
     color: var(--color-mut);

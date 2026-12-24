@@ -11,6 +11,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
+      // Tells Next.js the page scrolls smoothly, so it jumps straight to the
+      // right place when it changes page. Safari otherwise stops short.
+      data-scroll-behavior="smooth"
       className={`${redHatText.variable} ${redHatDisplay.variable}`}
     >
       <body>

@@ -13,8 +13,24 @@ function blockOf(node: Node): Element | null {
   return parent;
 }
 
+/**
+ * A copy of the page as a browser with script off shows it: what is inside
+ * each <noscript> becomes part of the page. The test's own parser keeps it as
+ * plain text otherwise, tags and all.
+ */
+function withNoscriptShown(root: Element): Element {
+  const copy = root.cloneNode(true) as Element;
+  for (const noscript of copy.querySelectorAll("noscript")) {
+    const shown = copy.ownerDocument.createElement("div");
+    shown.innerHTML = noscript.textContent ?? "";
+    noscript.replaceWith(shown);
+  }
+  return copy;
+}
+
 /** Each run of text between two block boundaries, in page order. */
-export function textBlocks(root: Element): string[] {
+export function textBlocks(page: Element): string[] {
+  const root = withNoscriptShown(page);
   const blocks: string[] = [];
   let current: Element | null = null;
   const walker = root.ownerDocument.createTreeWalker(root, 4);

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { checkPage, fitsWidth, watch } from "./support.ts";
+import { checkPage, fitsWidth, pressTab, watch } from "./support.ts";
 
 test.describe("home: opening, cost figures and ordering", () => {
   test("shows the headline, the sample screenshot and the three cost figures", async ({
@@ -55,9 +55,10 @@ test.describe("home: opening, cost figures and ordering", () => {
         needed: image.getBoundingClientRect().width * window.devicePixelRatio,
       };
     });
-    // The saved file is the smallest of 320, 640 and 1280 px that is still sharp here.
-    const fileWidth = Number(drawn.file.match(/store-home-(\d+)\.jpg$/)?.[1]);
-    const wanted = [320, 640, 1280].find((w) => w >= drawn.needed) ?? 1280;
+    // The saved file is the smallest of 360, 720, 1080 and 1280 px that is still sharp here.
+    const fileWidth = Number(drawn.file.match(/store-home-(\d+)\.webp$/)?.[1]);
+    const wanted =
+      [360, 720, 1080, 1280].find((w) => w >= drawn.needed) ?? 1280;
     expect(fileWidth).toBe(wanted);
 
     // The pictures further down wait until they are needed.
@@ -116,7 +117,7 @@ test.describe("the phone menu", () => {
     await page.keyboard.press("Enter");
     await expect(link).toBeVisible();
     await checkPage(page, "phone-menu-open");
-    await page.keyboard.press("Tab");
+    await pressTab(page);
     await expect(link).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(link).toBeHidden();

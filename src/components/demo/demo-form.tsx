@@ -227,7 +227,17 @@ export function DemoForm({
           · {BOOKING_TIME_ZONE_NAME} time
         </span>
       </h2>
-      {days === null && <p className="text-mut">Loading the days and times…</p>}
+      {days === null && (
+        <div className="times-wait">
+          <p className="script-only text-mut">Loading the days and times…</p>
+          {/* With script switched off the times can never load, so say so. */}
+          <noscript>
+            <p className="no-script text-ink2">
+              Picking a time needs scripts switched on in your browser.
+            </p>
+          </noscript>
+        </div>
+      )}
       {days !== null && days.length === 0 && (
         <p className="text-ink2">
           Days and times will show here when online booking opens.

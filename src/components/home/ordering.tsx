@@ -15,7 +15,7 @@ export function Ordering() {
     <div className="flex flex-wrap items-center gap-[clamp(24px,4.8vw,64px)]">
       <div className="flex min-w-0 flex-[1_1_320px] justify-center gap-[clamp(10px,1.6vw,20px)]">
         <Shot
-          file="phone-home.jpg"
+          file="phone-home.webp"
           alt="A restaurant’s site on a phone: the photo, the headline and buttons to order pickup or delivery."
           width={390}
           height={800}
@@ -23,7 +23,7 @@ export function Ordering() {
           className={phone}
         />
         <Shot
-          file="phone-checkout.jpg"
+          file="phone-checkout.webp"
           alt="Checkout on a phone: the order, a choice of pickup or delivery, and the delivery address."
           width={390}
           height={800}

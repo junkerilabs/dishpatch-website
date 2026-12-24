@@ -483,6 +483,7 @@ It says what this page or form is doing, not what the product does.
 - “This form cannot send a booking yet.”
 - “We do not take them yet”
 - “Loading the days and times…”
+- “Picking a time needs scripts switched on in your browser.”
 - “Times shown struck through are taken.”
 - “No call is booked from this page yet”
 - “This page shows your call right after you book it.”

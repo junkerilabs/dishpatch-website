@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
+import { SHOT_WIDTHS } from "@/lib/image-loader";
 import { ADMIN_SCREENS, AdminScreens } from "./admin-screens";
 import { LiveOrders } from "./live-orders";
 import { Rewards } from "./rewards";
@@ -24,7 +25,7 @@ describe("LiveOrders", () => {
   it("lets the keyboard into the screenshot box through a link that opens the picture itself", () => {
     render(<LiveOrders />);
     const link = screen.getByRole("link");
-    expect(link).toHaveAttribute("href", "/shots/admin-orders-1280.jpg");
+    expect(link).toHaveAttribute("href", "/shots/admin-orders-1280.webp");
     expect(link).toHaveAccessibleName(/Opens the picture on its own\.$/);
   });
 
@@ -100,13 +101,13 @@ describe("product pictures", () => {
     const files = [
       "admin-orders",
       "admin-promos",
-      ...ADMIN_SCREENS.map((item) => item.file.replace(".jpg", "")),
+      ...ADMIN_SCREENS.map((item) => item.file.replace(".webp", "")),
     ];
     for (const file of files)
-      for (const width of [320, 640, 1280])
+      for (const width of SHOT_WIDTHS)
         expect(
-          existsSync(`public/shots/${file}-${width}.jpg`),
-          `${file}-${width}.jpg`,
+          existsSync(`public/shots/${file}-${width}.webp`),
+          `${file}-${width}.webp`,
         ).toBe(true);
   });
 });
