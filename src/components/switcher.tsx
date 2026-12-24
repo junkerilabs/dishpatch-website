@@ -7,7 +7,8 @@ type PickProps = {
   name: string;
   /** What is being chosen, read out before the choices. */
   legend: string;
-  options: ReactNode[];
+  /** The choices, in order. Each label is used once. */
+  options: string[];
   /** The index of the choice that is on when the page loads. */
   defaultIndex?: number;
   /** Which panels the group decides: those with data-a or those with data-b. */
@@ -30,8 +31,7 @@ export function Pick({
     <fieldset className="pick">
       <legend>{legend}</legend>
       {options.map((option, index) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: the choices are fixed and the index is the value
-        <label key={index}>
+        <label key={option}>
           <input
             type="radio"
             name={name}

@@ -1,7 +1,10 @@
 import { Header } from "@/components/header";
+import { AdminScreens } from "@/components/home/admin-screens";
 import { CostStrip } from "@/components/home/cost-strip";
 import { Hero } from "@/components/home/hero";
+import { LiveOrders } from "@/components/home/live-orders";
 import { Ordering } from "@/components/home/ordering";
+import { Rewards } from "@/components/home/rewards";
 
 export default function HomePage() {
   return (
@@ -16,6 +19,9 @@ export default function HomePage() {
           className="wrap sec grid grid-cols-[minmax(0,1fr)] gap-[clamp(48px,7vw,96px)]"
         >
           <Ordering />
+          <LiveOrders />
+          <Rewards />
+          <AdminScreens />
         </section>
       </main>
     </>
