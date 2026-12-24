@@ -11,6 +11,7 @@ export type NavLink = { label: string; href: string };
 export const NAV_LINKS: NavLink[] = [
   { label: "Product", href: "/#product" },
   { label: "Compare", href: "/#cost" },
+  { label: "Questions", href: "/#faq" },
 ];
 
 /** The footer's "Dishpatch" column. */
