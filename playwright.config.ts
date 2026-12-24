@@ -2,17 +2,23 @@ import { defineConfig, devices } from "@playwright/test";
 
 // This Mac runs three Dishpatch projects side by side. The website keeps to
 // ports 4321 (next dev) and 4322 (the built site).
-const PORT = 4322;
+const BUILT = 4322;
+const DEV = 4321;
+
+// Tests named *.dev.spec.ts run against `next dev`: bookings are open only in
+// local development, so the flow from the form onward can only be tested there.
+const DEV_ONLY = /\.dev\.spec\.ts$/;
 
 export default defineConfig({
   testDir: "./e2e",
   forbidOnly: true,
   workers: 1,
   reporter: [["list"], ["html", { open: "never" }]],
-  use: { baseURL: `http://localhost:${PORT}`, trace: "retain-on-failure" },
+  use: { baseURL: `http://localhost:${BUILT}`, trace: "retain-on-failure" },
   projects: [
     {
       name: "desktop",
+      testIgnore: DEV_ONLY,
       use: {
         ...devices["Desktop Chrome"],
         viewport: { width: 1280, height: 800 },
@@ -20,13 +26,31 @@ export default defineConfig({
     },
     {
       name: "phone",
+      testIgnore: DEV_ONLY,
       use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 } },
     },
+    {
+      name: "local-development",
+      testMatch: DEV_ONLY,
+      use: {
+        ...devices["Desktop Chrome"],
+        viewport: { width: 1280, height: 800 },
+        baseURL: `http://localhost:${DEV}`,
+      },
+    },
   ],
-  webServer: {
-    command: "node scripts/serve.ts",
-    url: `http://localhost:${PORT}`,
-    env: { PORT: String(PORT) },
-    reuseExistingServer: false,
-  },
+  webServer: [
+    {
+      command: "node scripts/serve.ts",
+      url: `http://localhost:${BUILT}`,
+      env: { PORT: String(BUILT) },
+      reuseExistingServer: false,
+    },
+    {
+      command: `npx next dev --port ${DEV}`,
+      url: `http://localhost:${DEV}/demo`,
+      timeout: 120_000,
+      reuseExistingServer: false,
+    },
+  ],
 });

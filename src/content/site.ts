@@ -16,12 +16,15 @@ export const NAV_LINKS: NavLink[] = [
 ];
 
 /** The footer's "Dishpatch" column. */
-export const FOOTER_LINKS: NavLink[] = [{ label: "Pricing", href: "/pricing" }];
+export const FOOTER_LINKS: NavLink[] = [
+  { label: "Pricing", href: "/pricing" },
+  { label: "Book a demo", href: "/demo" },
+];
 
-/** Where "Book a demo" leads. Null until that page exists. */
-export const DEMO_HREF: string | null = null;
+/** Where "Book a demo" leads. */
+export const DEMO_HREF: string | null = "/demo";
 
-/** The pricing page. Null until that page exists. */
+/** The pricing page. */
 export const PRICING_HREF: string | null = "/pricing";
 
 /** The plan a "Choose" button carries to Book a demo: /demo?plan=annual. */
