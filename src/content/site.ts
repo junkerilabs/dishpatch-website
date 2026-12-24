@@ -11,14 +11,30 @@ export type NavLink = { label: string; href: string };
 export const NAV_LINKS: NavLink[] = [
   { label: "Product", href: "/#product" },
   { label: "Compare", href: "/#cost" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Questions", href: "/#faq" },
 ];
 
 /** The footer's "Dishpatch" column. */
-export const FOOTER_LINKS: NavLink[] = [];
+export const FOOTER_LINKS: NavLink[] = [{ label: "Pricing", href: "/pricing" }];
 
 /** Where "Book a demo" leads. Null until that page exists. */
 export const DEMO_HREF: string | null = null;
 
 /** The pricing page. Null until that page exists. */
-export const PRICING_HREF: string | null = null;
+export const PRICING_HREF: string | null = "/pricing";
+
+/** The plan a "Choose" button carries to Book a demo: /demo?plan=annual. */
+export const PLAN_SLUGS = {
+  payPerOrder: "pay-per-order",
+  monthly: "monthly",
+  annual: "annual",
+} as const;
+
+/** Where a plan's button leads, or null while Book a demo does not exist. */
+export function demoHrefFor(
+  plan: keyof typeof PLAN_SLUGS,
+  demoHref: string | null = DEMO_HREF,
+): string | null {
+  return demoHref ? `${demoHref}?plan=${PLAN_SLUGS[plan]}` : null;
+}

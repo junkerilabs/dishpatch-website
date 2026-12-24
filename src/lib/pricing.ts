@@ -37,6 +37,8 @@ export const DEFAULT_ADS_PERCENT = 0;
 export const ORDER_VOLUMES = [60, 150, 400] as const;
 export const DEFAULT_ORDER_VOLUME = 150;
 
+export type PlanPrices = { monthly: number; annual: number };
+
 export type PlanId = "payPerOrder" | "monthly" | "annual";
 
 export const PLAN_NAMES: Record<PlanId, string> = {
@@ -90,11 +92,12 @@ export function dishpatchAdvantageCents(
 }
 
 /** Annual, paid a year up front. */
-export const annualTotalCents = (): number => PLAN_CENTS.annual * 12;
+export const annualTotalCents = (plans: PlanPrices = PLAN_CENTS): number =>
+  plans.annual * 12;
 
 /** How much less a year Annual costs than twelve months of Monthly. */
-export const annualSavingCents = (): number =>
-  (PLAN_CENTS.monthly - PLAN_CENTS.annual) * 12;
+export const annualSavingCents = (plans: PlanPrices = PLAN_CENTS): number =>
+  (plans.monthly - plans.annual) * 12;
 
 /**
  * The number of card orders a month at which a flat plan stops costing more
