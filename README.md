@@ -78,3 +78,17 @@ Two settings, read at build time. Neither is set yet.
 
 `node scripts/make-social-image.ts` draws the social preview image and the
 touch icon again, for when the headline changes.
+
+## What the site claims
+
+`src/content/claims.ts` lists every sentence on the site. A sentence that says what Dishpatch does, costs or promises is a claim, and each claim has a status and where it was checked:
+
+- **true**: checked, and it holds.
+- **changed**: it did not hold as first written, and the site now says what does.
+- **waiting**: not true yet, or not checked.
+
+`docs/claims.md` is the same list, written out to read. Run `npm run claims` after changing the list.
+
+A test reads every page and fails when a sentence is on the site and not in the list, or in the list and no longer on the site. So a new claim cannot be added without a source.
+
+A waiting claim stops a launch build: with `NEXT_PUBLIC_ALLOW_SEARCH=true` the build fails until each waiting claim is true, reworded, or has `allowedAtLaunch: true` set by Manish.

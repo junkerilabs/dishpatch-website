@@ -1,6 +1,7 @@
 import type { Metadata, MetadataRoute } from "next";
 import { CALL_MINUTES } from "@/lib/booking";
 import { ORDER_FEE_CENTS, PLAN_CENTS, price, usd } from "@/lib/pricing";
+import { CLAIMS, type Claim, claimsStoppingLaunch } from "./claims";
 import { SITE_NAME } from "./site";
 import { LOCAL_SITE_URL, searchAllowed, siteUrl } from "./site-settings";
 
@@ -78,8 +79,20 @@ export const NOT_FOUND_METADATA: Metadata = {
   description: "This page is not here.",
 };
 
-/** What every page shares: the address that relative links in the tags are made absolute with. */
-export function baseMetadata(env: Env = process.env): Metadata {
+/**
+ * What every page shares: the address that relative links in the tags are made
+ * absolute with. The site is live once search engines are let in, and a build
+ * for that fails while a claim is still waiting to be true.
+ */
+export function baseMetadata(
+  env: Env = process.env,
+  claims: Claim[] = CLAIMS,
+): Metadata {
+  const waiting = claimsStoppingLaunch(claims);
+  if (searchAllowed(env) && waiting.length > 0)
+    throw new Error(
+      `The site cannot go live while these claims are waiting: ${waiting.map((claim) => claim.id).join(", ")}. See src/content/claims.ts.`,
+    );
   return { metadataBase: new URL(siteUrl(env) ?? LOCAL_SITE_URL) };
 }
 

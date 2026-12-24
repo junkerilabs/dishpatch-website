@@ -1,0 +1,634 @@
+// Every sentence on the site, and where it was checked.
+//
+// A sentence that says what Dishpatch does, costs or promises is a claim. Each
+// claim below has a status and a source. `claims.test.tsx` reads every page and
+// fails when a sentence is on the site and not in this file, or in this file
+// and no longer on the site. So a new claim cannot be added without a source.
+//
+// Figures are written as "#": a price before "per card order" reads
+// "$# per card order" here. The figures themselves come from src/lib/pricing.ts and are tested there.
+//
+// The backend's own repository could not be opened when this list was made.
+// The sources are the build brief, which was read from the backend's code and
+// contract on 2026-12-23, and Jira card DWEB-22, checked against the contract
+// on 2026-12-24. Anything neither of them covers is marked "waiting".
+
+export type ClaimStatus =
+  /** Checked, and it holds. */
+  | "true"
+  /** It did not hold as first written. The site now says what does hold. */
+  | "changed"
+  /** Not true yet, or not checked. Must not be on the site at launch unless Manish says so. */
+  | "waiting";
+
+export type Claim = {
+  id: string;
+  status: ClaimStatus;
+  /** Where it was checked. */
+  source: string;
+  /** The sentences on the site that make this claim, word for word, figures as "#". */
+  says: string[];
+  /** For "changed": what the site said before. */
+  was?: string;
+  /** For "waiting": what has to happen first. */
+  waitsFor?: string;
+  /** Set to true by Manish to let a waiting claim stay on the site at launch. */
+  allowedAtLaunch?: boolean;
+  note?: string;
+};
+
+const BRIEF = "docs/dishpatch-build/README.md in makalu-web/frontend-next";
+const HAS = `${BRIEF}, section 4 “What the backend gives you today”`;
+const LACKS = `${BRIEF}, section 5 “What the backend does not have yet”`;
+const DECIDED = `${BRIEF}, section 3 “Decisions Manish has made”`;
+const PLAN = "docs/DISHPATCH_UI_PLAN.md in makalu-web/frontend-next, section 6";
+const CARD =
+  "Jira DWEB-22, checked against the backend's contract on 2026-12-24";
+const PRICES = `src/lib/pricing.ts. Prices decided by Manish; fees as seeded in the backend (${HAS}, Fees)`;
+const NOT_CHECKED =
+  "A check against the running backend and the new storefront. Neither the brief nor DWEB-22 covers it.";
+
+export const CLAIMS: Claim[] = [
+  // ── What Dishpatch is ────────────────────────────────────────────────────
+  {
+    id: "what-it-is",
+    status: "true",
+    source: `${BRIEF}, the opening, and ${HAS}`,
+    says: [
+      "Online ordering on your own website.",
+      "Dishpatch builds an independent restaurant its own website with pickup and delivery ordering, a rewards programme, and a live list of orders for the kitchen.",
+      "A site your guests can order from",
+      "Every order in one list",
+      "Rewards and promo codes that bring guests back",
+      "Behind each one are the same ordering, rewards and admin.",
+    ],
+  },
+  {
+    id: "no-commission",
+    status: "true",
+    source: PRICES,
+    says: [
+      "No commission.",
+      "commission on your food",
+      "Every plan has the whole product and takes no commission on your food.",
+    ],
+  },
+  {
+    id: "guests-pay-the-restaurant",
+    status: "true",
+    source: `${HAS}: Stripe Connect onboarding; card payments are taken on the restaurant's connected Stripe account`,
+    says: [
+      "Who does the guest pay, and how do I get the money?",
+      "Guests pay you directly.",
+      "Card payments go to your own Stripe account.",
+      "Payouts through your own Stripe account.",
+      "Connect a Stripe account so card payments reach your bank.",
+      "Card payments are taken through your own Stripe account and paid out to your bank by Stripe.",
+      "Stripe pays out to your bank account.",
+    ],
+  },
+  {
+    id: "order-stays-with-the-restaurant",
+    status: "true",
+    source: `${HAS}, Ordering: an order is placed with one location of one restaurant`,
+    says: ["The order goes to your kitchen and nowhere else."],
+  },
+
+  // ── Ordering ─────────────────────────────────────────────────────────────
+  {
+    id: "storefront-layout",
+    status: "waiting",
+    source: "The storefront boards. The new storefront is being built.",
+    waitsFor:
+      "The new storefront, checked on a phone and a laptop (DWEB-21 brings its real screenshots).",
+    says: [
+      "Menu first, three steps to pay, and it reads the same on a phone as on a laptop.",
+    ],
+  },
+  {
+    id: "pickup-and-delivery",
+    status: "true",
+    source: `${HAS}, Ordering: an order is pickup or delivery, with tip, coupon code, points and a note. ${PLAN}: modifier groups`,
+    says: [
+      "Pickup and delivery, item options, notes for the kitchen and tips.",
+      "Promo codes, rewards and tips at checkout",
+      "Guests who choose pickup collect at the counter.",
+    ],
+  },
+  {
+    id: "delivery-zones",
+    status: "true",
+    source: `${CARD}: zones can be a circle or a drawn area. ${PLAN}, N-08: delivery zones as records`,
+    note: "A fee and a minimum order for each zone were not confirmed one by one.",
+    says: [
+      "Pickup and delivery, with your own zones, fees and minimums",
+      "You draw the delivery zones and set the fee and minimum order for each one.",
+      "Hours, delivery zones and the kitchen printer.",
+    ],
+  },
+  {
+    id: "own-drivers",
+    status: "waiting",
+    source: "Nothing in the brief or DWEB-22 says who delivers.",
+    waitsFor: NOT_CHECKED,
+    says: [
+      "Does Dishpatch deliver the food?",
+      "Delivery is by your own drivers.",
+    ],
+  },
+  {
+    id: "card-and-cash",
+    status: "true",
+    source: `${HAS}, Ordering: payment method is card online, pay at pickup or cash on delivery`,
+    says: [
+      "Guests can also pay cash at pickup or on delivery if you allow it.",
+    ],
+  },
+  {
+    id: "apple-pay-google-pay",
+    status: "waiting",
+    source:
+      "The brief says the backend returns what Stripe.js needs. It does not name Apple Pay or Google Pay.",
+    waitsFor:
+      "The new storefront's checkout showing Apple Pay and Google Pay, and the Stripe account having them switched on.",
+    says: [
+      "Card, Apple Pay or Google Pay, or cash if you allow it",
+      "Card, Apple Pay or Google Pay, or cash at pickup and on delivery.",
+    ],
+  },
+  {
+    id: "guest-checkout-and-tracking",
+    status: "true",
+    source: `${HAS}, Ordering: guest details on the order, and guests follow an order by token at /orders/lookup/{token}. ${PLAN}, N-02`,
+    note: "The page is refreshed by asking again every few seconds: live updates are not in the contract yet (brief, section 5, row 10).",
+    says: [
+      "No account needed.",
+      "The guest gets a link to follow the order",
+      "A page that follows the order from received to ready or delivered.",
+      "One button moves an order to its next step, and the guest’s tracking page changes with it.",
+      "Do guests need an account?",
+      "A guest can check out with a name, an email address and a phone number, and gets a link to follow the order.",
+    ],
+  },
+  {
+    id: "guest-accounts",
+    status: "true",
+    source: `${PLAN}: order history (U4.5) and loyalty (N-11)`,
+    says: [
+      "Order history and a rewards balance for guests who sign in.",
+      "Signing in adds order history and rewards.",
+    ],
+  },
+
+  // ── The kitchen ──────────────────────────────────────────────────────────
+  {
+    id: "live-orders-list",
+    status: "true",
+    source: `${DECIDED}, decision 4: orders in the admin are a list. ${HAS}, Order statuses and Admin: printers. ${PLAN}, N-06: print jobs`,
+    says: [
+      "Open orders from every location, new ones first, in a browser or on a tablet by the pass.",
+      "Every open order in one list, from new to out for delivery, in a browser or on a tablet.",
+      "Do I have to change my point of sale?",
+      "Dishpatch does not plug into your till.",
+      "Orders arrive in the live orders list in a browser or on a tablet, and the ticket prints on a kitchen printer.",
+    ],
+  },
+  {
+    id: "orders-accepted-automatically",
+    status: "waiting",
+    source: `${CARD}. ${DECIDED}, decision 5. ${LACKS}, row 1: orders start PENDING today`,
+    waitsFor: "Backend story KAN-306, automatic acceptance.",
+    says: [
+      "Orders are accepted as they come in, and a ticket prints in the kitchen.",
+      "Orders are accepted as they come in, and each one prints a ticket in the kitchen.",
+    ],
+  },
+  {
+    id: "pause-orders",
+    status: "true",
+    source: `${HAS}, Admin: closure. ${PLAN}, N-07: temporary closure`,
+    says: ["When the kitchen is behind, one switch pauses online orders."],
+  },
+  {
+    id: "hours",
+    status: "true",
+    source: `${HAS}, Admin: hours, special hours, closure`,
+    says: [
+      "Regular hours, special days, and a switch that pauses online orders.",
+    ],
+  },
+  {
+    id: "sold-out",
+    status: "waiting",
+    source: `${PLAN}, N-09: items can be switched off for one location. Whether an item comes back by itself the next day is not stated`,
+    waitsFor:
+      "A check of whether a sold-out item returns the next day by itself. If it does not, drop “for the day”.",
+    says: [
+      "One switch marks an item sold out for the day.",
+      "Switch one item off for the day without touching the rest of the menu.",
+    ],
+  },
+
+  // ── Rewards and promo codes ──────────────────────────────────────────────
+  {
+    id: "rewards",
+    status: "true",
+    source: `${HAS}, Admin: loyalty. ${PLAN}, N-11: loyalty tiers and campaigns`,
+    says: [
+      "Here they join your rewards, and their next order comes to you.",
+      "Points on every order, with tiers for regulars",
+    ],
+  },
+  {
+    id: "birthday-points",
+    status: "changed",
+    source: `${CARD}: a birthday campaign gives points, and no birthday email was found`,
+    was: "“A birthday reward that sends itself” and “a birthday reward”.",
+    says: [
+      "Bonus points on a guest’s birthday",
+      "Points, tiers, birthday points, and codes with limits and end dates.",
+    ],
+  },
+  {
+    id: "promo-codes",
+    status: "true",
+    source: `${HAS}, Admin: coupons with stats and export`,
+    note: "Limits and end dates on a code were not confirmed field by field.",
+    says: [
+      "Promo codes with limits and end dates",
+      "See which codes were used, and export the list",
+    ],
+  },
+
+  // ── The admin ────────────────────────────────────────────────────────────
+  {
+    id: "one-admin",
+    status: "true",
+    source: `${DECIDED}, decision 6: one admin for every restaurant. ${PLAN}, N-10: staff for each location, invitations and roles`,
+    says: [
+      "One sign-in for the owner, the manager and the kitchen.",
+      "Several locations under one sign-in, with roles for owners, managers and staff.",
+      "I have more than one location.",
+      "Each location has its own hours, delivery zones, sold-out items and printer.",
+      "Guests pick a location first, and you sign in once for all of them.",
+      "You sign in once for all of them.",
+    ],
+  },
+  {
+    id: "menu",
+    status: "true",
+    source: `${HAS}, Admin: menu, images. ${PLAN}, N-09 and U6.3: categories, items, modifier groups, choices, availability for each location`,
+    says: [
+      "Categories, items, option groups and photos.",
+      "Categories, items, option groups and photos, per location.",
+    ],
+  },
+  {
+    id: "reports",
+    status: "changed",
+    source: `${CARD}: the reports endpoint returns sales and orders for each day only`,
+    was: "“Sales, best sellers, busy hours and how many orders come from regulars, for any period.”",
+    note: "The sample Reports screenshot still shows best sellers and busy hours. DWEB-21 replaces it.",
+    says: ["Sales and orders for each day.", "Sales and orders, day by day."],
+  },
+  {
+    id: "payouts",
+    status: "changed",
+    source: `${CARD} and ${LACKS}, row 6: there is no list of payouts with their orders`,
+    was: "“Every payout from Stripe with the orders inside it” and “The Payments screen in the admin lists each payout and the orders inside it.”",
+    note: "The sample Payments screenshot still shows payouts with orders. DWEB-21 replaces it.",
+    says: [
+      "Menu, reports and payments in the same admin",
+      "Each payout is listed in your Stripe account.",
+      "When do I get the money from card orders?",
+    ],
+  },
+  {
+    id: "refunds",
+    status: "waiting",
+    source: `${HAS}, Admin: refunds with a quote. A refund of one item is not named there`,
+    waitsFor:
+      "A check that a refund can be for one item of an order, not only the whole order or an amount.",
+    says: [
+      "Refund a whole order or a single item.",
+      "Refund a whole order or one item.",
+    ],
+  },
+
+  // ── The website Dishpatch builds ─────────────────────────────────────────
+  {
+    id: "we-build-the-website",
+    status: "true",
+    source: `${DECIDED}, decisions 1 and 2: Dishpatch sells a custom-built website`,
+    says: [
+      "We build the website.",
+      "You run it.",
+      "We design the site around your restaurant and hand it over ready to take orders.",
+      "We design and build it",
+      "From your menu, your photos and your brand colour, on your own domain name.",
+      "You see it before it goes live.",
+      "Designed and built for your restaurant by Dishpatch, on your own domain name.",
+      "Do I build the website myself?",
+      "We design and build it from your menu, your photos and your brand, and you see it before it goes live.",
+      "We build it.",
+      "We make design changes",
+    ],
+  },
+  {
+    id: "not-a-template",
+    status: "waiting",
+    source: `${DECIDED}, decisions 1 to 3: the site is built from presets over one section library, chosen by Dishpatch`,
+    waitsFor:
+      "Manish to confirm the wording. The owner does not pick a template, but the site is built from a set of designs.",
+    says: ["You do not pick a template and fill it in."],
+  },
+  {
+    id: "owner-edits-content",
+    status: "waiting",
+    source: `${DECIDED}, decision 1, and ${LACKS}, rows 2 and 4: the backend has nowhere to store home page sections or content yet, and a pop-up has no type or rule`,
+    waitsFor:
+      "The backend storing a site's content and sections, and the Website screen in the admin.",
+    says: [
+      "You keep it current",
+      "Change photos, text, sections and pop-ups in the admin.",
+      "You change the photos, text and pop-ups.",
+      "After that you change photos, text, home page sections and pop-ups yourself in the admin.",
+      "You add photos and text, then verify your domain name.",
+    ],
+  },
+  {
+    id: "design-change-request",
+    status: "waiting",
+    source: `${LACKS}, row 3: no endpoint for a note from an owner to Dishpatch`,
+    waitsFor:
+      "An endpoint for a design-change note, and the Website screen in the admin.",
+    says: [
+      "Want a different look?",
+      "Send a note from the Website screen and we change it for you.",
+      "For a change to the design, send a note from the Website screen and we make it.",
+    ],
+  },
+  {
+    id: "own-domain",
+    status: "changed",
+    source: `${CARD}: only a Dishpatch operator can add a domain. ${HAS}, Platform: domains verified by a TXT record`,
+    was: "“Add the domain in the admin.”",
+    says: [
+      "Can the site use my own domain name?",
+      "We connect your domain with you: you add one TXT record at your domain provider, and the site moves to your domain once the record is found.",
+    ],
+  },
+
+  // ── Getting an account ───────────────────────────────────────────────────
+  {
+    id: "no-self-sign-up",
+    status: "true",
+    source: `${DECIDED}, decision 7. ${HAS}, Platform: only an operator can create a restaurant`,
+    says: [
+      "You reach out, we open your account and build your site.",
+      "How do I get an account?",
+      "Book a call.",
+      "There is no self sign-up form: we create your restaurant’s account, build your site and hand you the admin once it is set up.",
+      "It is also how you get an account: we set it up with you.",
+      "If you want to go ahead, we open your account, build your site and set it up with you.",
+      "Then we set your account up.",
+    ],
+  },
+  {
+    id: "four-jobs",
+    status: "waiting",
+    source:
+      "The home board. The admin's screens are being built in the storefront project.",
+    waitsFor:
+      "The new admin having a screen for each of the four jobs: menu, payouts, website, and hours with delivery zones and printer.",
+    says: ["After that it is four jobs, each on its own screen in the admin."],
+  },
+
+  // ── Prices ───────────────────────────────────────────────────────────────
+  {
+    id: "prices",
+    status: "true",
+    source: PRICES,
+    says: [
+      "to start, with $# per card order",
+      "card processing, through Stripe",
+      "Start with no monthly fee.",
+      "Nothing to pay each month and nothing to pay up front.",
+      "The $# is added to the guest’s bill as a service fee on card orders.",
+      "Cash orders carry no fee and no card processing.",
+      "Or pay a flat price, with no order fee",
+      "#% + #¢ card processing",
+      "No order fee for you or your guests",
+      "$# less a year than paying monthly",
+      "Card processing is Stripe’s charge on card payments, the same on every plan, taken before the payout reaches your bank.",
+      "Additional card processing fees may apply.",
+      "On Pay per order the guest also pays a $# service fee at checkout.",
+      "Who pays the $# order fee?",
+      "On Pay per order, the guest.",
+      "It shows as a service fee line at checkout on orders paid by card; cash orders carry none.",
+      "On the Monthly and Annual plans there is no order fee, so your guests see no service fee at all.",
+    ],
+  },
+  {
+    id: "plans-have-everything",
+    status: "true",
+    source: `${BRIEF}, section 3: every plan, Pay per order too, gets a website built by Dishpatch`,
+    says: [
+      "Every plan has all of it.",
+      "Plans differ in how you pay, not in what you get.",
+      "The plans differ only in how you pay for it.",
+      "Nothing below is an add-on, and no plan leaves any of it out.",
+    ],
+  },
+  {
+    id: "switching-plans",
+    status: "waiting",
+    source: `${HAS}, Fees and Platform: a flat plan gives a location its own fee tier, set by an operator`,
+    waitsFor:
+      "Manish to confirm the terms: switching at any time, stopping Monthly at any time, and one plan for each location.",
+    says: [
+      "Switch when it pays to.",
+      "The way to begin.",
+      "Switch to Monthly or Annual whenever you like.",
+      "Billed each month.",
+      "Stop whenever you like.",
+      "Can I start on Pay per order and switch later?",
+      "Yes, at any time.",
+      "Prices are for one location.",
+      "I have several locations.",
+      "What do I pay?",
+      "Each location is on its own plan, and they do not have to match.",
+    ],
+  },
+  {
+    id: "annual-and-set-up-fee",
+    status: "waiting",
+    source: `${LACKS}, row 11: annual billing paid up front was not found in the plan model, and the set-up fee is charged outside the product`,
+    waitsFor:
+      "Manish to confirm how Annual and the set-up fee are billed until the backend has them.",
+    says: [
+      "One year paid up front: $#.",
+      "The $# set-up fee is paid once and is not in these sums.",
+      "What does the $# set-up fee cover?",
+      "We open your account, build your website and set everything up with you: menu, payouts, domain and kitchen printer.",
+      "It is charged once, on the Monthly and Annual plans.",
+      "Pay per order has no set-up fee.",
+    ],
+  },
+  {
+    id: "which-plan-costs-least",
+    status: "true",
+    source:
+      "src/lib/pricing.ts: planCosts, lowestPlans, planVerdict and breakEvenOrders, each with unit tests",
+    says: [
+      "It depends on how many card orders you take.",
+      "On Pay per order your guests cover the cost; on the others you do.",
+      "At this volume Pay per order costs least, and none of it comes from you.",
+      "At this volume a flat plan costs less in all than Pay per order once the $# your guests would pay in fees is counted, and their bill has no service fee on it.",
+      "A flat plan passes Pay per order at # card orders a month on Monthly and # on Annual.",
+      "The table above shows where that point is.",
+    ],
+  },
+  {
+    id: "most-restaurants-switch",
+    status: "waiting",
+    source: "The pricing board. Dishpatch has no restaurants to count yet.",
+    waitsFor:
+      "Manish to confirm or reword. “Most restaurants switch” reads as a fact about customers.",
+    says: [
+      "Most restaurants switch when the fees their guests pay in a month come to more than a plan would cost.",
+    ],
+  },
+
+  // ── The marketplace comparison ───────────────────────────────────────────
+  {
+    id: "marketplace-commission",
+    status: "waiting",
+    source: `${BRIEF}, section 3: the comparison’s three commission choices`,
+    waitsFor:
+      "Manish to confirm the figures and a public source for the range of commission and for the other charges.",
+    says: [
+      "A marketplace app takes a commission on each order, commonly between #% and #%.",
+      "Ads, sponsored listings and promotions are charged on top.",
+      "Some apps also charge for a tablet, for joining, or a higher rate on orders that came through an ad.",
+      "On a marketplace the guest belongs to the app.",
+      "A marketplace also brings new guests and drivers; Dishpatch is for the guests who already know your name.",
+    ],
+  },
+  {
+    id: "marketplace-ads",
+    status: "waiting",
+    source: `${BRIEF}, section 3: the two “ads and promotions” options above “None” are placeholders`,
+    waitsFor: "Manish to confirm the two figures.",
+    says: ["Ads and promotions, #%"],
+  },
+  {
+    id: "comparison-sums",
+    status: "true",
+    source:
+      "src/lib/pricing.ts: dishpatchKeepsCents, marketplaceKeepsCents and dishpatchAdvantageCents, each with unit tests",
+    says: [
+      "What a $# order leaves you",
+      "That is $# more from every $# card order, on any Dishpatch plan.",
+      "Tax and tip are left out to keep the sums short.",
+    ],
+  },
+
+  // ── The demo call ────────────────────────────────────────────────────────
+  {
+    id: "demo-call",
+    status: "waiting",
+    source: `The demo board. ${LACKS}, row 12: “Book a demo” has no endpoint`,
+    waitsFor:
+      "Manish to choose where bookings go and to confirm the call: its length, that it is by video, and what is shown.",
+    says: [
+      "A #-minute call with someone who knows the product.",
+      "We walk through a restaurant’s site, live orders and the admin, and answer what you ask.",
+      "Bring a month of your own order numbers to a #-minute call and we will work it out with you.",
+      "A #-minute video call with someone who knows the product.",
+      "A restaurant’s site, an order from checkout to the kitchen ticket, and the admin.",
+      "The admin’s Today screen, shown on the call",
+      "Online booking opens soon.",
+      "We use these details to arrange the call.",
+      "Also send me occasional product news by email.",
+    ],
+  },
+];
+
+/** Sentences that say nothing about what Dishpatch does, costs or promises. */
+export const NOT_CLAIMS: { why: string; says: string[] }[] = [
+  {
+    why: "A label on a sample picture. The picture is marked as a sample.",
+    says: [
+      "Namche Kitchen, a sample restaurant",
+      "Pizza, burgers and cheesesteaks",
+      "Three sample restaurants.",
+    ],
+  },
+  {
+    why: "A heading, a label or the name of a control.",
+    says: [
+      "Rewards and promo codes",
+      "Commission you pay a marketplace",
+      "If you spend this on its ads and promotions",
+      "On your Dishpatch site",
+      "On a marketplace app",
+      "Set hours and switch on",
+      "Then take orders.",
+      "Link to this question",
+      "Which plan costs least",
+      "Card orders a month",
+      "What each plan costs in a month at # card orders",
+      "# card orders a month",
+      "Your guests pay in fees",
+      "Plan you have in mind",
+      "Have a look around before the call",
+      "A restaurant’s ordering page",
+    ],
+  },
+  {
+    why: "A call to act or a pointer to another part of the site.",
+    says: [
+      "Set what you pay and compare.",
+      "Reach out to get set up",
+      "Not answered here?",
+      "Ask on a call.",
+      "Does that work?",
+      "See it running before you decide",
+      "Book a demoSee pricing",
+      "Start on Pay per order",
+      "How these costs compare with a marketplace app is on the home page.",
+      "Not sure which plan fits?",
+      "Book a demoSee the product",
+      "Your menu, and your questions about delivery, payouts or your current set-up.",
+    ],
+  },
+  {
+    why: "It says what this page or form is doing, not what the product does.",
+    says: [
+      "This form cannot send a booking yet.",
+      "We do not take them yet",
+      "Loading the days and times…",
+      "Times shown struck through are taken.",
+      "No call is booked from this page yet",
+      "This page shows your call right after you book it.",
+      "Pick a day and time on the Book a demo page.",
+      "What your guests would see and tap.",
+      "Where the kitchen sees each order and moves it along.",
+      "Where you add items, options and photos.",
+    ],
+  },
+];
+
+/** A sentence with its figures taken out, as this file writes them. */
+export const withoutFigures = (sentence: string) =>
+  sentence.replace(/\d[\d,.]*\d|\d/g, "#");
+
+/** Waiting claims that are still on the site and that Manish has not allowed. */
+export const claimsStoppingLaunch = (claims: Claim[] = CLAIMS) =>
+  claims.filter(
+    (claim) =>
+      claim.status === "waiting" &&
+      claim.says.length > 0 &&
+      !claim.allowedAtLaunch,
+  );

@@ -77,9 +77,7 @@ test.describe("the admin switcher", () => {
     await page.getByRole("radio", { name: "Reports" }).check();
     await expect(page.getByRole("radio", { name: "Reports" })).toBeChecked();
     await expect(page.getByRole("img", { name: REPORTS })).toBeVisible();
-    await expect(
-      page.getByText(/how many orders come from regulars, for any period/),
-    ).toBeVisible();
+    await expect(page.getByText(/Sales and orders for each day/)).toBeVisible();
     await expect(page.getByRole("img", { name: MENU })).toBeHidden();
     await expect(
       page.getByText(/One switch marks an item sold out/),
@@ -93,7 +91,9 @@ test.describe("the admin switcher", () => {
     await page.keyboard.press("ArrowRight");
     await expect(page.getByRole("radio", { name: "Payments" })).toBeChecked();
     await expect(page.getByRole("img", { name: PAYMENTS })).toBeVisible();
-    await expect(page.getByText(/Every payout from Stripe/)).toBeVisible();
+    await expect(
+      page.getByText(/Card payments go to your own Stripe account/),
+    ).toBeVisible();
     const outline = await page
       .getByRole("radio", { name: "Payments" })
       .evaluate(
@@ -134,7 +134,9 @@ test.describe("the admin switcher", () => {
       page.getByText(/One switch marks an item sold out/),
     ).toBeVisible();
     await page.getByRole("radio", { name: "Payments" }).check();
-    await expect(page.getByText(/Every payout from Stripe/)).toBeVisible();
+    await expect(
+      page.getByText(/Card payments go to your own Stripe account/),
+    ).toBeVisible();
     await expect(
       page.getByText(/One switch marks an item sold out/),
     ).toBeHidden();
