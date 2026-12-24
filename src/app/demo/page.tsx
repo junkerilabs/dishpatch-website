@@ -47,6 +47,7 @@ export default function DemoPage() {
             height={800}
             sizes="(min-width: 1280px) 500px, (min-width: 981px) 42vw, 90vw"
             caption="The admin’s Today screen, shown on the call"
+            first
           />
         </div>
         <BookDemo />

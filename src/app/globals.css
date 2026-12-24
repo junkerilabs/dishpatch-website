@@ -18,9 +18,9 @@
   --color-oktx: #14532d;
   --color-badtx: #8c1d18;
   --color-on-ink: #d9d2c5;
-  --font-sans: "Red Hat Text Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-red-hat-text), ui-sans-serif, system-ui, sans-serif;
   --font-display:
-    "Red Hat Display Variable", ui-sans-serif, system-ui, sans-serif;
+    var(--font-red-hat-display), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   /* One layout switch, as on the boards: phone up to 700 px, desktop above. */
   --breakpoint-md: 701px;
