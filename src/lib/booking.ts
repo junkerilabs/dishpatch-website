@@ -196,3 +196,31 @@ export function describeStart(start: string): string {
   }).format(instant);
   return `${day} at ${timeLabel(clock)} ${BOOKING_TIME_ZONE_NAME}`;
 }
+
+/**
+ * Whether a booking also sends the owner a video link and a calendar
+ * invitation, and can be changed afterwards. Nothing does that yet, so the
+ * page after booking does not say so. Set this when the submit is connected.
+ */
+export const BOOKING_SENDS_INVITATION = false;
+
+const BOOKED_KEY = "dishpatch-demo-booked";
+
+/**
+ * Remembers the booking just made for the page after it. Only the time is
+ * kept, in this browser tab: nothing personal, and nothing in the address.
+ */
+export function rememberBooking(
+  start: string,
+  storage: Storage = window.sessionStorage,
+) {
+  storage.setItem(BOOKED_KEY, start);
+}
+
+/** The time of the booking just made in this tab, or null. */
+export function recallBooking(
+  storage: Storage = window.sessionStorage,
+): string | null {
+  const start = storage.getItem(BOOKED_KEY);
+  return start && !Number.isNaN(new Date(start).getTime()) ? start : null;
+}

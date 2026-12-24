@@ -66,8 +66,9 @@ test.describe("book a demo, in local development", () => {
     ).toBeFocused();
     await page.keyboard.press("Enter");
 
-    await expect(page.getByRole("status")).toContainText(
-      /Booked.+ at \d{1,2}:\d{2} [ap]m Eastern/,
+    await expect(page).toHaveURL("/demo/booked", { timeout: 60_000 });
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      / at \d{1,2}:\d{2} [ap]m Eastern$/,
     );
   });
 
@@ -119,4 +120,47 @@ test.describe("book a demo, in local development", () => {
     );
     expect(style).toBe("line-through");
   });
+});
+
+test("from the form to the booked page", async ({ page }) => {
+  await page.goto("/demo?plan=annual");
+  const form = page.getByRole("form", { name: "Book a demo" });
+  await expect(form.getByRole("group", { name: "Day" })).toBeVisible({
+    timeout: 60_000,
+  });
+  await form.getByLabel("Your name").fill("Asha Gurung");
+  await form.getByLabel("Restaurant name").fill("Namche Kitchen");
+  await form.getByLabel("Email", { exact: true }).fill("asha@example.com");
+  await form.getByLabel("Mobile number").fill("555 010 0199");
+  await expect(form.getByLabel("Plan you have in mind")).toHaveValue("Annual");
+  const day = form
+    .getByRole("group", { name: "Day" })
+    .getByRole("radio")
+    .nth(2);
+  await day.check();
+  const dayLabel = await day.evaluate(
+    (node) => (node as HTMLInputElement).labels?.[0].textContent ?? "",
+  );
+  const time = form
+    .getByRole("group", { name: "Time" })
+    .getByRole("radio", { disabled: false })
+    .first();
+  await time.check();
+  const timeLabel = await time.evaluate(
+    (node) => (node as HTMLInputElement).labels?.[0].textContent ?? "",
+  );
+  await form.getByRole("button", { name: "Book the call" }).click();
+
+  await expect(page).toHaveURL("/demo/booked", { timeout: 60_000 });
+  // The page shows the booking just made: the same day number and the same time.
+  const heading = page.getByRole("heading", { level: 1 });
+  await expect(heading).toContainText(`at ${timeLabel} Eastern`);
+  await expect(heading).toContainText(dayLabel.split(" ").at(-1) as string);
+  // Nothing the owner typed is in the address.
+  expect(page.url()).not.toMatch(/asha|namche|555|example\.com|\?/i);
+  await checkPage(page, "demo-booked-after-form");
+
+  const download = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Add to calendar" }).click();
+  expect((await download).suggestedFilename()).toBe("dishpatch-demo-call.ics");
 });
