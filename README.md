@@ -37,6 +37,10 @@ scan, and `npm audit`. It stops at the first failure.
 ## What is where
 
 - `src/app`: the pages.
+- `src/lib/pricing.ts`: every price and every sum worked out from one, in whole
+  cents. Pages never type a price; a test fails if one does.
+- `src/content/site.ts`: the header and footer links. A link goes in only when
+  its page exists.
 - `scripts/serve.ts`: a plain static file server for `out/`, used by the browser
   tests and `npm run preview`.
 - `e2e`: the browser tests.
