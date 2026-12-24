@@ -1,0 +1,50 @@
+import { Shot } from "@/components/shot";
+
+const POINTS = [
+  "Pickup and delivery, with your own zones, fees and minimums",
+  "Card, Apple Pay or Google Pay, or cash if you allow it",
+  "No account needed. The guest gets a link to follow the order",
+  "Promo codes, rewards and tips at checkout",
+];
+
+/** "A site your guests can order from", with two phone screenshots. */
+export function Ordering() {
+  const phone = "w-[46%] max-w-[250px] rounded-[14px]";
+  const sizes = "(min-width: 701px) 250px, 42vw";
+  return (
+    <div className="flex flex-wrap items-center gap-[clamp(24px,4.8vw,64px)]">
+      <div className="flex min-w-0 flex-[1_1_320px] justify-center gap-[clamp(10px,1.6vw,20px)]">
+        <Shot
+          file="phone-home.jpg"
+          alt="A restaurant’s site on a phone: the photo, the headline and buttons to order pickup or delivery."
+          width={390}
+          height={800}
+          sizes={sizes}
+          className={phone}
+        />
+        <Shot
+          file="phone-checkout.jpg"
+          alt="Checkout on a phone: the order, a choice of pickup or delivery, and the delivery address."
+          width={390}
+          height={800}
+          sizes={sizes}
+          className={`${phone} mt-[clamp(20px,4vw,48px)]`}
+        />
+      </div>
+      <div className="min-w-0 flex-[1_1_380px]">
+        <h2 className="d h2">A site your guests can order from</h2>
+        <p className="lead mt-3 max-w-[32em]">
+          Menu first, three steps to pay, and it reads the same on a phone as on
+          a laptop. The order goes to your kitchen and nowhere else.
+        </p>
+        <ul className="mt-[18px] max-w-[32em] list-none p-0">
+          {POINTS.map((point) => (
+            <li key={point} className="border-t border-line py-[10px]">
+              {point}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
