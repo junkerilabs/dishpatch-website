@@ -26,10 +26,12 @@ export const DEFAULT_COMMISSION_PERCENT = 25;
 
 /**
  * What an owner spends on a marketplace's ads and promotions, as a share of
- * the order. 5 and 10 are placeholders for Manish to confirm before launch.
+ * the order. 5 and 10 are placeholders for Manish to confirm before launch,
+ * so the comparison opens on none: the opening figure rests only on the
+ * commission, which has a source.
  */
 export const ADS_PERCENTS = [0, 5, 10] as const;
-export const DEFAULT_ADS_PERCENT = 5;
+export const DEFAULT_ADS_PERCENT = 0;
 
 /** Card orders a month, for "Which plan costs least". */
 export const ORDER_VOLUMES = [60, 150, 400] as const;

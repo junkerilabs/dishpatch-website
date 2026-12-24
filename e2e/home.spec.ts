@@ -133,7 +133,8 @@ test.describe("the phone menu", () => {
     await expect(nav).toBeHidden();
     await button.click();
     await expect(nav).toBeVisible();
-    await page.getByRole("heading", { level: 1 }).click();
+    // Tap the page below the open menu.
+    await page.mouse.click(195, 760);
     await expect(nav).toBeHidden();
   });
 

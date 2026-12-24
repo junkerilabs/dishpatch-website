@@ -1,5 +1,6 @@
 import { Header } from "@/components/header";
 import { AdminScreens } from "@/components/home/admin-screens";
+import { Comparison } from "@/components/home/comparison";
 import { CostStrip } from "@/components/home/cost-strip";
 import { Hero } from "@/components/home/hero";
 import { LiveOrders } from "@/components/home/live-orders";
@@ -27,6 +28,7 @@ export default function HomePage() {
         </section>
         <Website />
         <WhatIsIncluded />
+        <Comparison />
       </main>
     </>
   );
