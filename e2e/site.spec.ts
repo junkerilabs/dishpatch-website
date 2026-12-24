@@ -29,17 +29,22 @@ test("the header and footer are on the page, in the Dishpatch look", async ({
   const body = page.locator("body");
   await expect(body).toHaveCSS("background-color", "rgb(246, 242, 233)");
   await expect(body).toHaveCSS("color", "rgb(20, 17, 15)");
-  await expect(body).toHaveCSS("font-family", /Red Hat Text Variable/);
+  await expect(body).toHaveCSS("font-family", /^redHatText/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveCSS(
     "font-family",
-    /Red Hat Display Variable/,
+    /^redHatDisplay/,
   );
+  // The font files really load, and they are preloaded from the <head>.
   await page.evaluate(() => document.fonts.ready);
   expect(
-    await page.evaluate(() =>
-      document.fonts.check('800 40px "Red Hat Display Variable"'),
-    ),
-  ).toBe(true);
+    await page.evaluate(() => [
+      document.fonts.check("800 40px redHatDisplay"),
+      document.fonts.check("400 17px redHatText"),
+    ]),
+  ).toEqual([true, true]);
+  await expect(
+    page.locator('head link[rel="preload"][as="font"][type="font/woff2"]'),
+  ).toHaveCount(2);
 });
 
 test("no page offers a sign-in link", async ({ page }) => {
