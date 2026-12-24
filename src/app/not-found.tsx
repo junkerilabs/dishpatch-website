@@ -1,5 +1,8 @@
 import { ButtonLink } from "@/components/button";
 import { Header } from "@/components/header";
+import { NOT_FOUND_METADATA } from "@/content/pages";
+
+export const metadata = NOT_FOUND_METADATA;
 
 export default function NotFound() {
   return (

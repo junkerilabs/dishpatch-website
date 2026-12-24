@@ -77,4 +77,25 @@ describe("checkSite", () => {
       },
     ]);
   });
+
+  it("follows the site's own address written in full, as a page's own address is", () => {
+    const root = site({
+      "index.html":
+        '<link rel="canonical" href="https://www.example.com"><link rel="canonical" href="https://www.example.com/gone">',
+    });
+    expect(checkSite(root, "https://www.example.com").problems).toEqual([
+      {
+        page: "/index.html",
+        link: "/gone",
+        reason: "no such page or file",
+      },
+    ]);
+  });
+
+  it("does not take another site with a similar address for its own", () => {
+    const root = site({
+      "index.html": '<a href="https://www.example.com.evil.test/">x</a>',
+    });
+    expect(checkSite(root, "https://www.example.com").problems).toHaveLength(1);
+  });
 });

@@ -3,6 +3,7 @@
 // without a reason, and `ALLOWED_EXTERNAL` is where that reason is written down.
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
+import { LOCAL_SITE_URL, siteUrl } from "../src/content/site-settings.ts";
 import { resolveFile } from "./serve.ts";
 
 export const ALLOWED_EXTERNAL: string[] = [];
@@ -42,7 +43,14 @@ export const idsIn = (html: string) =>
 
 export type Problem = { page: string; link: string; reason: string };
 
-export function checkSite(root: string): {
+/**
+ * `own` is the site's own address. The page's address and social picture are
+ * written in full with it, and are checked like any other link in the site.
+ */
+export function checkSite(
+  root: string,
+  own: string = siteUrl() ?? LOCAL_SITE_URL,
+): {
   problems: Problem[];
   external: string[];
 } {
@@ -51,7 +59,11 @@ export function checkSite(root: string): {
   for (const file of htmlFiles(root)) {
     const page = `/${relative(root, file).split(sep).join("/")}`;
     const html = readFileSync(file, "utf8");
-    for (const link of linksIn(html)) {
+    for (const written of linksIn(html)) {
+      const link =
+        written === own || written.startsWith(`${own}/`)
+          ? written.slice(own.length) || "/"
+          : written;
       if (/^(mailto:|tel:|data:)/.test(link)) continue;
       if (/^([a-z][a-z0-9+.-]*:)?\/\//i.test(link)) {
         external.add(link);
