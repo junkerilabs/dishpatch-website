@@ -5,6 +5,8 @@ import { Hero } from "@/components/home/hero";
 import { LiveOrders } from "@/components/home/live-orders";
 import { Ordering } from "@/components/home/ordering";
 import { Rewards } from "@/components/home/rewards";
+import { Website } from "@/components/home/website";
+import { WhatIsIncluded } from "@/components/home/what-is-included";
 
 export default function HomePage() {
   return (
@@ -23,6 +25,8 @@ export default function HomePage() {
           <Rewards />
           <AdminScreens />
         </section>
+        <Website />
+        <WhatIsIncluded />
       </main>
     </>
   );

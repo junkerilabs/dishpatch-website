@@ -15,3 +15,6 @@ export const FOOTER_LINKS: NavLink[] = [];
 
 /** Where "Book a demo" leads. Null until that page exists. */
 export const DEMO_HREF: string | null = null;
+
+/** The pricing page. Null until that page exists. */
+export const PRICING_HREF: string | null = null;

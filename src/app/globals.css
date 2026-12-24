@@ -356,3 +356,20 @@ mark {
     }
   }
 }
+
+@layer components {
+  /* A row that turns into a sideways swipe on a phone. */
+  @media (max-width: 700px) {
+    .swp {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      margin-inline: -20px;
+      padding-inline: 20px;
+    }
+    .swp > * {
+      flex: 0 0 78%;
+      scroll-snap-align: center;
+    }
+  }
+}
