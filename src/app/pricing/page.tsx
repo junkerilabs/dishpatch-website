@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import { ClosingCall } from "@/components/closing-call";
 import { Header } from "@/components/header";
+import { AboutTheBill } from "@/components/pricing/about-the-bill";
 import { InEveryPlan } from "@/components/pricing/in-every-plan";
 import { Plans } from "@/components/pricing/plans";
 import { WhichPlan } from "@/components/pricing/which-plan";
+import { DEMO_HREF } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Pricing · Dishpatch",
@@ -16,6 +19,13 @@ export default function PricingPage() {
         <Plans />
         <WhichPlan />
         <InEveryPlan />
+        <AboutTheBill />
+        <ClosingCall
+          title="Not sure which plan fits?"
+          text="Bring a month of your own order numbers to a 20-minute call and we will work it out with you. Then we set your account up."
+          demoHref={DEMO_HREF}
+          secondary={{ label: "See the product", href: "/#product" }}
+        />
       </main>
     </>
   );
