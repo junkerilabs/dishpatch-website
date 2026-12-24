@@ -1,1 +1,347 @@
 @import "tailwindcss";
+
+/* The Dishpatch look, from the design source (dp-core.mjs): warm paper, ink and
+   one tangerine action colour. Red Hat Display for headings, Red Hat Text for
+   the rest. No gradients except the highlighter line under <mark>. */
+@theme {
+  --color-ink: #14110f;
+  --color-ink2: #3d372f;
+  --color-mut: #6b635a;
+  --color-paper: #f6f2e9;
+  --color-card: #ffffff;
+  --color-line: #e3dccd;
+  --color-soft: #eee8da;
+  --color-acc: #ff6a3d;
+  --color-accd: #c2380f;
+  --color-hl: #ffe27a;
+  --color-ok: #1e7a46;
+  --color-oktx: #14532d;
+  --color-badtx: #8c1d18;
+  --color-on-ink: #d9d2c5;
+  --font-sans: "Red Hat Text Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    "Red Hat Display Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* One layout switch, as on the boards: phone up to 700 px, desktop above. */
+  --breakpoint-md: 701px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 16px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accd);
+    outline-offset: 2px;
+  }
+  .on-ink :focus-visible {
+    outline-color: var(--color-hl);
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  /* layout */
+  .wrap {
+    margin-inline: auto;
+    max-width: 1280px;
+    padding-inline: clamp(20px, 5.6vw, 72px);
+  }
+  .sec {
+    padding-block: clamp(44px, 6.4vw, 88px);
+  }
+  .band {
+    border-block: 1px solid var(--color-line);
+    background: var(--color-card);
+  }
+
+  /* type */
+  .d {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+  }
+  .h1 {
+    font-size: clamp(34px, 4.4vw, 56px);
+  }
+  .h2 {
+    font-size: clamp(27px, 3.2vw, 40px);
+  }
+  .lead {
+    font-size: clamp(17px, 1.5vw, 19px);
+    color: var(--color-ink2);
+  }
+  .m {
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+  .eb {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-mut);
+  }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* buttons and links */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .btn:hover {
+    opacity: 0.82;
+  }
+  .btn-p {
+    background: var(--color-acc);
+    color: var(--color-ink);
+  }
+  .btn-k {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-o {
+    background: var(--color-card);
+    border-color: var(--color-line);
+    color: var(--color-ink);
+  }
+  .btn-on-ink {
+    border-color: #ffffff59;
+    color: var(--color-paper);
+  }
+  .btn-lg {
+    min-height: 54px;
+    padding: 0 24px;
+    font-size: 17px;
+  }
+  .btn[aria-disabled="true"],
+  .btn:disabled {
+    background: var(--color-soft);
+    border-color: var(--color-line);
+    color: var(--color-mut);
+    cursor: not-allowed;
+    opacity: 1;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .more:hover {
+    opacity: 0.82;
+  }
+
+  /* the frame for a screenshot of the product */
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    background: var(--color-card);
+  }
+
+  /* the switcher: a group of radio buttons drawn as buttons */
+  .pick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .pick legend {
+    padding: 0 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .pick label {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+  .pick input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .pick label > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    background: var(--color-card);
+    font-weight: 700;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .pick input:checked + span {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .pick input:focus-visible + span {
+    outline: 2px solid var(--color-accd);
+    outline-offset: 2px;
+  }
+  .pick input:disabled + span {
+    color: var(--color-mut);
+    text-decoration: line-through;
+    background: var(--color-soft);
+    cursor: not-allowed;
+  }
+
+  /* questions */
+  .faq details {
+    border-top: 1px solid var(--color-line);
+  }
+  .faq details:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 60px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .faq summary::after {
+    content: "+";
+    flex: none;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .faq details[open] summary::after {
+    content: "\2212";
+  }
+  .faq details > p {
+    padding: 0 40px 18px 0;
+    max-width: 62ch;
+    color: var(--color-ink2);
+  }
+
+  /* the phone menu */
+  .mnav > summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    background: var(--color-card);
+    cursor: pointer;
+  }
+  .mnav > nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 5;
+    display: grid;
+    padding: 8px 20px 16px;
+    background: var(--color-card);
+    border-block: 1px solid var(--color-line);
+  }
+  .mnav > nav a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    border-top: 1px solid var(--color-line);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .mnav > nav a:first-child {
+    border-top: 0;
+  }
+
+  /* A switcher shows one panel of each group and hides the rest. It works
+     without script: the checked radio button decides, through :has(). The
+     radio buttons carry data-group "a" or "b" and a value of 0, 1 or 2;
+     a panel carries data-a and, when two groups decide together, data-b. */
+  .opt:has(input[data-group="a"][value="0"]:checked) [data-a]:not([data-a="0"]),
+  .opt:has(input[data-group="a"][value="1"]:checked) [data-a]:not([data-a="1"]),
+  .opt:has(input[data-group="a"][value="2"]:checked) [data-a]:not([data-a="2"]),
+  .opt:has(input[data-group="b"][value="0"]:checked) [data-b]:not([data-b="0"]),
+  .opt:has(input[data-group="b"][value="1"]:checked) [data-b]:not([data-b="1"]),
+  .opt:has(input[data-group="b"][value="2"]:checked)
+    [data-b]:not([data-b="2"]) {
+    display: none;
+  }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .skip {
+    position: absolute;
+    left: 12px;
+    top: -100px;
+    z-index: 10;
+  }
+  .skip:focus {
+    top: 12px;
+  }
+}
+
+mark {
+  background: linear-gradient(transparent 62%, var(--color-hl) 62%);
+  color: inherit;
+  padding: 0 0.06em;
+}

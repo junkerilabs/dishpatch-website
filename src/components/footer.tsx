@@ -1,0 +1,51 @@
+import Link from "next/link";
+import { FOOTER_LINKS, type NavLink, TAGLINE } from "@/content/site";
+import { Logo } from "./logo";
+
+/**
+ * The footer. It links only to pages that exist. Privacy and terms pages are
+ * not designed yet, so they are not here.
+ */
+export function Footer({
+  links = FOOTER_LINKS,
+  year = new Date().getFullYear(),
+}: {
+  links?: NavLink[];
+  year?: number;
+}) {
+  return (
+    <footer className="border-t border-line bg-card">
+      <div className="wrap pt-[clamp(32px,4vw,56px)] pb-6">
+        <div className="flex flex-wrap gap-x-[clamp(24px,6vw,96px)] gap-y-7">
+          <div className="flex-[1_1_280px]">
+            <Logo size={20} mark={24} />
+            <p className="mt-3 max-w-[26em] text-[16px] text-ink2">{TAGLINE}</p>
+          </div>
+          {links.length > 0 && (
+            <nav
+              aria-label="Dishpatch"
+              className="max-w-[200px] flex-[1_1_140px]"
+            >
+              <h2 className="eb">Dishpatch</h2>
+              <ul className="mt-2 list-none p-0">
+                {links.map(({ label, href }) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className="inline-flex min-h-[40px] items-center text-[16px] font-semibold no-underline hover:opacity-80"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+        </div>
+        <p className="mt-7 border-t border-line pt-4 text-[14px] text-mut">
+          © {year} Dishpatch
+        </p>
+      </div>
+    </footer>
+  );
+}

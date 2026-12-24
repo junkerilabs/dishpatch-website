@@ -21,6 +21,8 @@
     "check:links": "node scripts/check-links.ts"
   },
   "dependencies": {
+    "@fontsource-variable/red-hat-display": "5.3.1",
+    "@fontsource-variable/red-hat-text": "5.3.1",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"

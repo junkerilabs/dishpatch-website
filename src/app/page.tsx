@@ -1,11 +1,14 @@
+import { Header } from "@/components/header";
+import { TAGLINE } from "@/content/site";
+
 export default function HomePage() {
   return (
-    <main className="mx-auto max-w-2xl px-5 py-16">
-      <h1 className="text-4xl font-bold">Dishpatch</h1>
-      <p className="mt-4 text-lg">
-        A website, online ordering and rewards for independent restaurants, with
-        no commission on food.
-      </p>
-    </main>
+    <>
+      <Header />
+      <main id="main" className="wrap sec">
+        <h1 className="d h1">Dishpatch</h1>
+        <p className="lead mt-4 max-w-[31em]">{TAGLINE}</p>
+      </main>
+    </>
   );
 }
