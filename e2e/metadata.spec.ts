@@ -1,0 +1,117 @@
+import { expect, test } from "@playwright/test";
+
+const PAGES = [
+  ["/", /^Dishpatch: online ordering on your own website/],
+  ["/pricing", /^Pricing · Dishpatch$/],
+  ["/demo", /^Book a demo · Dishpatch$/],
+  ["/demo/booked", /^Demo booked · Dishpatch$/],
+] as const;
+
+test.beforeEach(({ isMobile }) => {
+  test.skip(isMobile, "tags and files are the same at every width");
+});
+
+test("each page has its own title, description and social tags", async ({
+  page,
+}) => {
+  const seen = new Set<string>();
+  for (const [path, title] of PAGES) {
+    await page.goto(path);
+    await expect(page).toHaveTitle(title);
+    const description = await page
+      .locator('meta[name="description"]')
+      .getAttribute("content");
+    expect(description?.length).toBeGreaterThan(40);
+    seen.add(`${await page.title()}|${description}`);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      "content",
+      title,
+    );
+    await expect(
+      page.locator('meta[property="og:description"]'),
+    ).toHaveAttribute("content", description as string);
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+      "content",
+      "summary_large_image",
+    );
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      new RegExp(`${path === "/" ? "" : path}/?$`),
+    );
+  }
+  expect(seen.size).toBe(PAGES.length);
+});
+
+test("the social image and the icons are real files of the right size", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  const image = await page
+    .locator('meta[property="og:image"]')
+    .getAttribute("content");
+  expect(image).toBeTruthy();
+  const response = await request.get(
+    new URL(image as string).pathname + new URL(image as string).search,
+  );
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toBe("image/png");
+  await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute(
+    "content",
+    "1200",
+  );
+  await expect(
+    page.locator('meta[property="og:image:height"]'),
+  ).toHaveAttribute("content", "630");
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
+    "content",
+    /^Dishpatch\. Online ordering/,
+  );
+
+  for (const selector of ['link[rel="icon"]', 'link[rel="apple-touch-icon"]']) {
+    const href = await page.locator(selector).first().getAttribute("href");
+    expect((await request.get(href as string)).status()).toBe(200);
+  }
+});
+
+test("the sitemap lists every page but the booked page", async ({
+  request,
+}) => {
+  const response = await request.get("/sitemap.xml");
+  expect(response.status()).toBe(200);
+  const xml = await response.text();
+  const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    (match) => new URL(match[1]).pathname,
+  );
+  expect(paths).toEqual(["/", "/pricing", "/demo"]);
+  // Every address in the sitemap opens.
+  for (const path of paths)
+    expect((await request.get(path)).status()).toBe(200);
+});
+
+test("until launch, search engines are told to stay out", async ({
+  page,
+  request,
+}) => {
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toMatch(/User-Agent: \*\s+Disallow: \/\s*$/i);
+  for (const [path] of PAGES) {
+    await page.goto(path);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      /noindex/,
+    );
+  }
+});
+
+test("a page that is not there says so in its title and has no address of its own", async ({
+  page,
+}) => {
+  await page.goto("/no-such-page");
+  await expect(page).toHaveTitle("Page not found · Dishpatch");
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    "content",
+    /noindex/,
+  );
+});

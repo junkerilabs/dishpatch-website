@@ -5,11 +5,10 @@ import { AboutTheBill } from "@/components/pricing/about-the-bill";
 import { InEveryPlan } from "@/components/pricing/in-every-plan";
 import { Plans } from "@/components/pricing/plans";
 import { WhichPlan } from "@/components/pricing/which-plan";
+import { pageMetadata } from "@/content/pages";
 import { DEMO_HREF } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "Pricing · Dishpatch",
-};
+export const metadata: Metadata = pageMetadata("pricing");
 
 export default function PricingPage() {
   return (

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ClosingCall } from "@/components/closing-call";
 import { Header } from "@/components/header";
 import { AdminScreens } from "@/components/home/admin-screens";
@@ -11,7 +12,10 @@ import { Questions } from "@/components/home/questions";
 import { Rewards } from "@/components/home/rewards";
 import { Website } from "@/components/home/website";
 import { WhatIsIncluded } from "@/components/home/what-is-included";
+import { pageMetadata } from "@/content/pages";
 import { DEMO_HREF, PRICING_HREF } from "@/content/site";
+
+export const metadata: Metadata = pageMetadata("home");
 
 export default function HomePage() {
   return (

@@ -2,12 +2,9 @@ import type { Metadata } from "next";
 import { Booked } from "@/components/demo/booked";
 import { Header } from "@/components/header";
 import { Shot } from "@/components/shot";
+import { pageMetadata } from "@/content/pages";
 
-export const metadata: Metadata = {
-  title: "Demo booked · Dishpatch",
-  // A page about one owner's call has no place in search results.
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = pageMetadata("booked");
 
 const LOOK_AROUND = [
   {

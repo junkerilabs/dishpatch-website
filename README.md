@@ -64,3 +64,17 @@ Every pull request runs the same steps as `npm run check` in GitHub Actions
 green. `npm run check:links` fails the run when a page links to a page, file or
 `#anchor` that is not in the built site, or to another site that is not on the
 allowed list in `scripts/check-links.ts`.
+
+## Launch settings
+
+Two settings, read at build time. Neither is set yet.
+
+- `NEXT_PUBLIC_SITE_URL`: the site's address, such as `https://www.example.com`.
+  It goes into the sitemap, the canonical links and the social tags. The
+  address is not chosen yet, so nothing in the code has one typed in.
+- `NEXT_PUBLIC_ALLOW_SEARCH=true`: lets search engines in. Without it,
+  `robots.txt` turns every crawler away and every page says `noindex`. The
+  build refuses this setting when the site's address is missing.
+
+`node scripts/make-social-image.ts` draws the social preview image and the
+touch icon again, for when the headline changes.

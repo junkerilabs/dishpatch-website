@@ -1,0 +1,107 @@
+import type { Metadata, MetadataRoute } from "next";
+import { CALL_MINUTES } from "@/lib/booking";
+import { ORDER_FEE_CENTS, PLAN_CENTS, price, usd } from "@/lib/pricing";
+import { SITE_NAME } from "./site";
+import { LOCAL_SITE_URL, searchAllowed, siteUrl } from "./site-settings";
+
+type Env = Record<string, string | undefined>;
+
+type PageInfo = {
+  path: string;
+  /** The full title, as a browser tab and a search result show it. */
+  title: string;
+  description: string;
+  /** False for a page that should never be in search results or the sitemap. */
+  listed: boolean;
+};
+
+/** Each page's own title and description. No claim here that the page does not make. */
+export const PAGES = {
+  home: {
+    path: "/",
+    title: `${SITE_NAME}: online ordering on your own website, with no commission`,
+    description:
+      "Dishpatch builds an independent restaurant its own website with pickup and delivery ordering, a rewards programme and a live list of orders for the kitchen. No commission on food.",
+    listed: true,
+  },
+  pricing: {
+    path: "/pricing",
+    title: `Pricing · ${SITE_NAME}`,
+    description: `Start with no monthly fee and ${usd(ORDER_FEE_CENTS)} per card order, paid by the guest. Or pay a flat ${price(PLAN_CENTS.monthly)} a month, or ${price(PLAN_CENTS.annual)} a month paid yearly. Every plan has the whole product.`,
+    listed: true,
+  },
+  demo: {
+    path: "/demo",
+    title: `Book a demo · ${SITE_NAME}`,
+    description: `A ${CALL_MINUTES}-minute video call with someone who knows the product: a restaurant’s site, an order from checkout to the kitchen ticket, and the admin.`,
+    listed: true,
+  },
+  booked: {
+    path: "/demo/booked",
+    title: `Demo booked · ${SITE_NAME}`,
+    description: "The day and time of your Dishpatch demo call.",
+    listed: false,
+  },
+} as const satisfies Record<string, PageInfo>;
+
+export type PageId = keyof typeof PAGES;
+
+/** The metadata for one page: its title, description, address and social tags. */
+export function pageMetadata(id: PageId, env: Env = process.env): Metadata {
+  const page: PageInfo = PAGES[id];
+  const indexed = page.listed && searchAllowed(env);
+  return {
+    title: { absolute: page.title },
+    description: page.description,
+    alternates: { canonical: page.path },
+    robots: indexed
+      ? { index: true, follow: true }
+      : { index: false, follow: false },
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      title: page.title,
+      description: page.description,
+      url: page.path,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: page.title,
+      description: page.description,
+    },
+  };
+}
+
+/** The page shown for an address that is not there. It has no address of its own. Next.js keeps it out of search itself. */
+export const NOT_FOUND_METADATA: Metadata = {
+  title: { absolute: `Page not found · ${SITE_NAME}` },
+  description: "This page is not here.",
+};
+
+/** What every page shares: the address that relative links in the tags are made absolute with. */
+export function baseMetadata(env: Env = process.env): Metadata {
+  return { metadataBase: new URL(siteUrl(env) ?? LOCAL_SITE_URL) };
+}
+
+/** robots.txt: everyone stays out until launch. One setting lets them in. */
+export function robotsRules(env: Env = process.env): MetadataRoute.Robots {
+  if (!searchAllowed(env)) return { rules: { userAgent: "*", disallow: "/" } };
+  return {
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: Object.values(PAGES)
+        .filter((page: PageInfo) => !page.listed)
+        .map((page) => page.path),
+    },
+    sitemap: `${siteUrl(env)}/sitemap.xml`,
+  };
+}
+
+/** The sitemap: every listed page, with the site's address from the one setting. */
+export function sitemapEntries(env: Env = process.env): MetadataRoute.Sitemap {
+  const base = siteUrl(env) ?? LOCAL_SITE_URL;
+  return Object.values(PAGES)
+    .filter((page: PageInfo) => page.listed)
+    .map((page) => ({ url: `${base}${page.path}` }));
+}

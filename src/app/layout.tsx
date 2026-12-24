@@ -2,13 +2,10 @@ import "./globals.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/footer";
-import { SITE_NAME, TAGLINE } from "@/content/site";
+import { baseMetadata } from "@/content/pages";
 import { redHatDisplay, redHatText } from "./fonts";
 
-export const metadata: Metadata = {
-  title: SITE_NAME,
-  description: TAGLINE,
-};
+export const metadata: Metadata = baseMetadata();
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
