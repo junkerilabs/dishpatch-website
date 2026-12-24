@@ -89,7 +89,7 @@ test.describe("home: opening, cost figures and ordering", () => {
     isMobile,
   }) => {
     await page.goto("/");
-    if (isMobile) await page.getByLabel("Menu").click();
+    if (isMobile) await page.getByRole("banner").getByLabel("Menu").click();
     await page.getByRole("link", { name: "Product" }).click();
     await expect(page).toHaveURL(/#product$/);
     await expect(
@@ -107,7 +107,7 @@ test.describe("the phone menu", () => {
   test("opens and closes with the keyboard and returns focus to its button", async ({
     page,
   }) => {
-    const button = page.getByLabel("Menu");
+    const button = page.getByRole("banner").getByLabel("Menu");
     const link = page
       .getByRole("navigation", { name: "Main, phone" })
       .getByRole("link", { name: "Product" });
@@ -126,7 +126,7 @@ test.describe("the phone menu", () => {
   test("closes when a link is chosen or the page is tapped", async ({
     page,
   }) => {
-    const button = page.getByLabel("Menu");
+    const button = page.getByRole("banner").getByLabel("Menu");
     const nav = page.getByRole("navigation", { name: "Main, phone" });
     await button.click();
     await nav.getByRole("link", { name: "Product" }).click();
@@ -155,5 +155,5 @@ test("at desktop width the header shows its links and no menu button", async ({
       .getByRole("navigation", { name: "Main", exact: true })
       .getByRole("link", { name: "Product" }),
   ).toBeVisible();
-  await expect(page.getByLabel("Menu")).toBeHidden();
+  await expect(page.getByRole("banner").getByLabel("Menu")).toBeHidden();
 });
