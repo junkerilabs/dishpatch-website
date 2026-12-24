@@ -1,0 +1,100 @@
+import { render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+afterEach(() => {
+  vi.resetModules();
+  vi.doUnmock("@/lib/pricing");
+});
+
+describe("Hero", () => {
+  it("says what Dishpatch is in one heading", async () => {
+    const { Hero } = await import("./hero");
+    render(<Hero demoHref={null} />);
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Online ordering on your own website. No commission.",
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it("makes Book a demo the main button, and the only one", async () => {
+    const { Hero } = await import("./hero");
+    render(<Hero demoHref="/demo" />);
+    const links = screen.getAllByRole("link");
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAccessibleName("Book a demo");
+    expect(links[0]).toHaveAttribute("href", "/demo");
+    expect(links[0]).toHaveClass("btn-p", "btn-lg");
+  });
+
+  it("does not link to a restaurant's site, because no live sample exists", async () => {
+    const { Hero } = await import("./hero");
+    render(<Hero demoHref="/demo" />);
+    expect(screen.queryByText(/see a restaurant/i)).toBeNull();
+  });
+
+  it("captions the restaurant in the screenshot as a sample, and loads that picture first", async () => {
+    const { Hero } = await import("./hero");
+    render(<Hero demoHref={null} />);
+    const image = screen.getByRole("img");
+    expect(image).toHaveAccessibleName(/home page of a restaurant site/);
+    expect(image).toHaveAttribute("loading", "eager");
+    expect(image.closest("figure")).toHaveTextContent(
+      "Namche Kitchen, a sample restaurant",
+    );
+  });
+});
+
+describe("CostStrip", () => {
+  it("shows the three figures from the shared prices", async () => {
+    const { CostStrip } = await import("./cost-strip");
+    render(<CostStrip />);
+    const strip = screen.getByRole("region", { name: "What it costs" });
+    const figures = within(strip)
+      .getAllByRole("definition")
+      .map((node) => node.textContent);
+    expect(figures).toEqual(["$0", "$0 a month", "2.9% + 30¢"]);
+    expect(strip).toHaveTextContent("to start, with $1.00 per card order");
+  });
+
+  it("follows the shared prices when one changes", async () => {
+    vi.doMock("@/lib/pricing", async (original) => ({
+      ...(await original<typeof import("@/lib/pricing")>()),
+      ORDER_FEE_CENTS: 125,
+      PROCESSING_LABEL: "3.1% + 35¢",
+    }));
+    const { CostStrip } = await import("./cost-strip");
+    render(<CostStrip />);
+    const strip = screen.getByRole("region", { name: "What it costs" });
+    expect(strip).toHaveTextContent("to start, with $1.25 per card order");
+    expect(strip).toHaveTextContent("3.1% + 35¢");
+    expect(strip).not.toHaveTextContent("$1.00");
+  });
+});
+
+describe("Ordering", () => {
+  it("has its heading, four points and two described phone pictures", async () => {
+    const { Ordering } = await import("./ordering");
+    render(<Ordering />);
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: "A site your guests can order from",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem")).toHaveLength(4);
+    const images = screen.getAllByRole("img");
+    expect(images).toHaveLength(2);
+    for (const image of images) {
+      expect(image.getAttribute("alt")?.length).toBeGreaterThan(20);
+      expect(image).toHaveAttribute("loading", "lazy");
+    }
+  });
+
+  it("has no link to a checkout walk-through that does not exist", async () => {
+    const { Ordering } = await import("./ordering");
+    render(<Ordering />);
+    expect(screen.queryByRole("link")).toBeNull();
+  });
+});

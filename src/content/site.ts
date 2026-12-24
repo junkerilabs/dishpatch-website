@@ -8,7 +8,7 @@ export const TAGLINE =
 export type NavLink = { label: string; href: string };
 
 /** The header's links, in order. */
-export const NAV_LINKS: NavLink[] = [];
+export const NAV_LINKS: NavLink[] = [{ label: "Product", href: "/#product" }];
 
 /** The footer's "Dishpatch" column. */
 export const FOOTER_LINKS: NavLink[] = [];
