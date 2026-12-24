@@ -373,3 +373,66 @@ mark {
     }
   }
 }
+
+@layer components {
+  /* form fields */
+  .lb {
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .in {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 1px solid #8f8679;
+    border-radius: 6px;
+    background: var(--color-card);
+    color: var(--color-ink);
+    font-size: 16px;
+    font-weight: 400;
+  }
+  .in[aria-invalid="true"] {
+    border-color: var(--color-badtx);
+    border-width: 2px;
+  }
+  .err {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-badtx);
+  }
+  /* A definition list in two columns that stacks on a phone. */
+  .spec {
+    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 130px) minmax(0, 1fr);
+    font-size: 16px;
+  }
+  .spec dt,
+  .spec dd {
+    margin: 0;
+    padding: 12px 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .spec dt {
+    font-weight: 700;
+    padding-right: 20px;
+  }
+  .spec dd {
+    color: var(--color-ink2);
+  }
+  @media (max-width: 700px) {
+    .spec {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .spec dd {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .spec dt {
+      padding-bottom: 4px;
+    }
+  }
+}

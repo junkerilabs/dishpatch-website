@@ -1,0 +1,56 @@
+import type { Metadata } from "next";
+import { DemoForm } from "@/components/demo/demo-form";
+import { Header } from "@/components/header";
+import { CaptionedShot } from "@/components/shot";
+import { CALL_MINUTES } from "@/lib/booking";
+
+export const metadata: Metadata = {
+  title: "Book a demo · Dishpatch",
+};
+
+export default function DemoPage() {
+  return (
+    <>
+      <Header />
+      <main
+        id="main"
+        className="wrap flex flex-wrap items-start gap-[clamp(28px,5.6vw,80px)] pt-[clamp(28px,5vw,64px)] pb-[clamp(44px,6.4vw,88px)]"
+      >
+        <div className="min-w-0 flex-[1_1_360px]">
+          <h1 className="d h1">Book a demo</h1>
+          <p className="lead mt-4 max-w-[30em]">
+            A {CALL_MINUTES}-minute video call with someone who knows the
+            product. It is also how you get an account: we set it up with you.
+          </p>
+          <dl className="spec mt-6">
+            <dt>We show you</dt>
+            <dd>
+              A restaurant’s site, an order from checkout to the kitchen ticket,
+              and the admin.
+            </dd>
+            <dt>You bring</dt>
+            <dd>
+              Your menu, and your questions about delivery, payouts or your
+              current set-up.
+            </dd>
+            <dt>Afterwards</dt>
+            <dd>
+              If you want to go ahead, we open your account, build your site and
+              set it up with you.
+            </dd>
+          </dl>
+          <CaptionedShot
+            className="mt-7"
+            file="admin-dashboard.jpg"
+            alt="The admin’s Today screen: sales, orders, sales by hour and the live orders list."
+            width={1280}
+            height={800}
+            sizes="(min-width: 1280px) 500px, (min-width: 981px) 42vw, 90vw"
+            caption="The admin’s Today screen, shown on the call"
+          />
+        </div>
+        <DemoForm />
+      </main>
+    </>
+  );
+}
