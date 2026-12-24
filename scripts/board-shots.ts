@@ -1,6 +1,7 @@
 // Puts a page of the built site beside its design board, for pull requests.
 //   node scripts/board-shots.ts <board> <path> <width> [name]
 //   node scripts/board-shots.ts SiteHome / 1280
+//   SESSION="dishpatch-demo-booked=2026-12-29T19:00:00.000Z" node scripts/board-shots.ts SiteDemoBooked /demo/booked 1280
 // The boards are not in this repository. BOARDS_DIR says where they are.
 // Start `npm run preview` first. Pictures go to docs/board-checks/.
 import { readFileSync } from "node:fs";
@@ -24,6 +25,21 @@ const context = await browser.newContext({
   viewport: { width, height: 900 },
   deviceScaleFactor: 1,
 });
+
+// SESSION="key=value" puts one value in the tab's storage first, for pages that
+// show something kept there (the booked page shows the booking just made).
+const [sessionKey, sessionValue] = (process.env.SESSION ?? "").split("=");
+if (sessionKey)
+  await context.addInitScript(
+    ([key, value]) => {
+      try {
+        window.sessionStorage.setItem(key, value);
+      } catch {
+        // A file:// board has no storage to write to.
+      }
+    },
+    [sessionKey, sessionValue],
+  );
 
 async function capture(url: string) {
   const page = await context.newPage();

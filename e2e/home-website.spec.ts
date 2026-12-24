@@ -87,7 +87,13 @@ test.describe("home: we build the website, and what is included", () => {
 });
 
 test("no page shows the word “theme”", async ({ page }) => {
-  for (const path of ["/", "/pricing", "/demo", "/no-such-page"]) {
+  for (const path of [
+    "/",
+    "/pricing",
+    "/demo",
+    "/demo/booked",
+    "/no-such-page",
+  ]) {
     await page.goto(path);
     expect(await page.content()).not.toMatch(/theme/i);
   }

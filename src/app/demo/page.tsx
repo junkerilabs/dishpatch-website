@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DemoForm } from "@/components/demo/demo-form";
+import { BookDemo } from "@/components/demo/book-demo";
 import { Header } from "@/components/header";
 import { CaptionedShot } from "@/components/shot";
 import { CALL_MINUTES } from "@/lib/booking";
@@ -50,7 +50,7 @@ export default function DemoPage() {
             first
           />
         </div>
-        <DemoForm />
+        <BookDemo />
       </main>
     </>
   );
