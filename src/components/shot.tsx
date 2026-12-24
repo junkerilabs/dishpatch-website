@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 export type ShotProps = {
-  /** A file in `public/shots`, without its folder: "store-home.jpg". */
+  /** A file in `public/shots`, without its folder: "store-home.webp". */
   file: string;
   /** What the picture shows. Empty only when the text beside it says the same. */
   alt: string;
@@ -33,6 +33,7 @@ export function Shot({
       height={height}
       sizes={sizes}
       preload={first}
+      fetchPriority={first ? "high" : "auto"}
       loading={first ? "eager" : "lazy"}
       className={`shot ${className}`.trim()}
     />

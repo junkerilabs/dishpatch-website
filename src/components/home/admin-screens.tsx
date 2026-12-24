@@ -4,21 +4,21 @@ import { Panel, Pick, Switcher } from "@/components/switcher";
 export const ADMIN_SCREENS = [
   {
     name: "Menu",
-    file: "admin-menu.jpg",
+    file: "admin-menu.webp",
     height: 860,
     alt: "The menu editor: categories on the left and a table of items with prices and sold-out switches.",
     text: "Categories, items, option groups and photos. One switch marks an item sold out for the day.",
   },
   {
     name: "Reports",
-    file: "admin-reports.jpg",
+    file: "admin-reports.webp",
     height: 900,
     alt: "The reports screen: sales for the period, best-selling items, busy hours and orders from returning guests.",
     text: "Sales and orders for each day.",
   },
   {
     name: "Payments",
-    file: "admin-payments.jpg",
+    file: "admin-payments.webp",
     height: 900,
     alt: "The payments screen: payouts from Stripe with their dates and amounts, and the orders inside them.",
     text: "Card payments go to your own Stripe account. Refund a whole order or a single item.",

@@ -5,6 +5,9 @@
 // fails when a sentence is on the site and not in this file, or in this file
 // and no longer on the site. So a new claim cannot be added without a source.
 //
+// The test reads each page as it is served. Text that appears only after a
+// click or a load in the browser is not read.
+//
 // Figures are written as "#": a price before "per card order" reads
 // "$# per card order" here. The figures themselves come from src/lib/pricing.ts and are tested there.
 //
@@ -609,6 +612,7 @@ export const NOT_CLAIMS: { why: string; says: string[] }[] = [
       "This form cannot send a booking yet.",
       "We do not take them yet",
       "Loading the days and times…",
+      "Picking a time needs scripts switched on in your browser.",
       "Times shown struck through are taken.",
       "No call is booked from this page yet",
       "This page shows your call right after you book it.",

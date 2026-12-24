@@ -135,3 +135,10 @@ test.describe("book a demo, on a built site", () => {
     expect(await fitsWidth(page)).toBe(true);
   });
 });
+
+test("with script on, the note about script is not shown", async ({ page }) => {
+  await page.goto("/demo");
+  await expect(
+    page.getByText("Picking a time needs scripts switched on in your browser."),
+  ).toHaveCount(0);
+});

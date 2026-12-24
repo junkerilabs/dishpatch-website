@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { checkPage, fitsWidth, watch } from "./support.ts";
+import { checkPage, fitsWidth, pressTab, watch } from "./support.ts";
 
 const MENU = /^The menu editor/;
 const REPORTS = /^The reports screen/;
@@ -86,7 +86,12 @@ test.describe("the admin switcher", () => {
 
   test("the arrow keys change it, and focus shows", async ({ page }) => {
     await page.goto("/");
+    // Arrive at the choices with the keyboard, as someone using one would:
+    // a browser shows the focus ring only after a key has been used.
     await page.getByRole("radio", { name: "Menu" }).focus();
+    await pressTab(page, "back");
+    await pressTab(page);
+    await expect(page.getByRole("radio", { name: "Menu" })).toBeFocused();
     await page.keyboard.press("ArrowRight");
     await page.keyboard.press("ArrowRight");
     await expect(page.getByRole("radio", { name: "Payments" })).toBeChecked();

@@ -37,6 +37,16 @@ describe("textBlocks", () => {
   });
 });
 
+describe("textBlocks and <noscript>", () => {
+  it("reads what a browser with script off would show", () => {
+    expect(
+      textBlocks(
+        page("<p>Loading…</p><noscript><p>Needs script.</p></noscript>"),
+      ),
+    ).toEqual(["Loading…", "Needs script."]);
+  });
+});
+
 describe("sentencesIn", () => {
   it("splits where one sentence ends and the next begins", () => {
     expect(sentencesIn("We build it. You run it. $99 once.")).toEqual([

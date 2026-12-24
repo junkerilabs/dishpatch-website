@@ -29,6 +29,29 @@ export default defineConfig({
       testIgnore: DEV_ONLY,
       use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 } },
     },
+    // The same tests in the other two browser engines: Firefox, and WebKit,
+    // which is the engine of Safari on a Mac and of every browser on an iPhone.
+    {
+      name: "firefox",
+      testIgnore: DEV_ONLY,
+      use: {
+        ...devices["Desktop Firefox"],
+        viewport: { width: 1280, height: 800 },
+      },
+    },
+    {
+      name: "safari",
+      testIgnore: DEV_ONLY,
+      use: {
+        ...devices["Desktop Safari"],
+        viewport: { width: 1280, height: 800 },
+      },
+    },
+    {
+      name: "safari-phone",
+      testIgnore: DEV_ONLY,
+      use: { ...devices["iPhone 14"], viewport: { width: 390, height: 664 } },
+    },
     {
       name: "local-development",
       testMatch: DEV_ONLY,

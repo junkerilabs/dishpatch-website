@@ -18,12 +18,16 @@ const STEPS = [
 /** Three sample restaurants, shown as sites Dishpatch builds. */
 export const SAMPLE_SITES = [
   {
-    file: "sample-corner.jpg",
+    file: "sample-corner.webp",
     restaurant: "Tony & Dee’s",
     kind: "Pizza, burgers and cheesesteaks",
   },
-  { file: "sample-smoke.jpg", restaurant: "Ash & Oak", kind: "Barbecue" },
-  { file: "sample-saigon.jpg", restaurant: "Saigon Steam", kind: "Noodle bar" },
+  { file: "sample-smoke.webp", restaurant: "Ash & Oak", kind: "Barbecue" },
+  {
+    file: "sample-saigon.webp",
+    restaurant: "Saigon Steam",
+    kind: "Noodle bar",
+  },
 ];
 
 /**
@@ -64,7 +68,7 @@ export function Website() {
           {SAMPLE_SITES.map(({ file, restaurant, kind }) => (
             <li key={file}>
               <a
-                href={`/shots/${file.replace(".jpg", "-1280.jpg")}`}
+                href={`/shots/${file.replace(".webp", "-1280.webp")}`}
                 className="block"
               >
                 <Shot

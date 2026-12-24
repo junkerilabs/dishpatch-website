@@ -30,7 +30,7 @@ export function Hero({ demoHref = DEMO_HREF }: { demoHref?: string | null }) {
       </div>
       <CaptionedShot
         className="flex-[1.2_1_440px]"
-        file="store-home.jpg"
+        file="store-home.webp"
         alt="The home page of a restaurant site on Dishpatch: a photo of dumplings, the headline “Momo folded by hand. Every morning.” and buttons to order pickup or delivery."
         width={1280}
         height={820}

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { checkPage, fitsWidth, watch } from "./support.ts";
+import { checkPage, fitsWidth, pressTab, watch } from "./support.ts";
 
 test("the home page opens, fits the screen and passes the accessibility scan", async ({
   page,
@@ -55,7 +55,7 @@ test("no page offers a sign-in link", async ({ page }) => {
 
 test("the keyboard reaches a skip link first", async ({ page }) => {
   await page.goto("/");
-  await page.keyboard.press("Tab");
+  await pressTab(page);
   const skip = page.getByRole("link", { name: "Skip to the content" });
   await expect(skip).toBeFocused();
   await expect(skip).toBeInViewport();
