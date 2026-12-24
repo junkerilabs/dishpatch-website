@@ -30,7 +30,7 @@ npm run check
 ```
 
 `check` runs, in order: Biome (lint and format), the TypeScript type check, the
-unit and component tests, the production build, the browser tests against the
+unit and component tests, the production build, the link check, the browser tests against the
 built site at desktop (1280 px) and phone (390 px) size with an accessibility
 scan, and `npm audit`. It stops at the first failure.
 
@@ -52,3 +52,11 @@ scan, and `npm audit`. It stops at the first failure.
 - The versions are the ones approved in the `stack-proof` project, and the
   lockfile started from its lockfile. This site leaves out the API client, the
   data packages, Stripe and charts.
+
+## CI
+
+Every pull request runs the same steps as `npm run check` in GitHub Actions
+(`.github/workflows/ci.yml`), and `main` only takes a pull request whose run is
+green. `npm run check:links` fails the run when a page links to a page, file or
+`#anchor` that is not in the built site, or to another site that is not on the
+allowed list in `scripts/check-links.ts`.

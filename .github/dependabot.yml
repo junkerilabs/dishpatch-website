@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # The package versions were approved together and are locked. Version bumps are
+  # a decision, so Dependabot opens none; it still raises security updates.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

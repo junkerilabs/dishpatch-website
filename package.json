@@ -17,7 +17,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --coverage",
     "test:browser": "playwright test",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run test:browser && npm audit"
+    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run check:links && npm run test:browser && npm audit",
+    "check:links": "node scripts/check-links.ts"
   },
   "dependencies": {
     "next": "16.5.3",
