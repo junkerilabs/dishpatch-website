@@ -80,7 +80,7 @@ describe("the site's address comes from one setting", () => {
 
   it("is used everywhere once set", () => {
     expect(siteUrl(LIVE)).toBe("https://www.example.com");
-    expect(String(baseMetadata(LIVE).metadataBase)).toBe(
+    expect(String(baseMetadata(LIVE, []).metadataBase)).toBe(
       "https://www.example.com/",
     );
     expect(sitemapEntries(LIVE).map((entry) => entry.url)).toEqual([

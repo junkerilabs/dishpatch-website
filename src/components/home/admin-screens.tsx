@@ -14,14 +14,14 @@ export const ADMIN_SCREENS = [
     file: "admin-reports.jpg",
     height: 900,
     alt: "The reports screen: sales for the period, best-selling items, busy hours and orders from returning guests.",
-    text: "Sales, best sellers, busy hours and how many orders come from regulars, for any period.",
+    text: "Sales and orders for each day.",
   },
   {
     name: "Payments",
     file: "admin-payments.jpg",
     height: 900,
     alt: "The payments screen: payouts from Stripe with their dates and amounts, and the orders inside them.",
-    text: "Every payout from Stripe with the orders inside it. Refund a whole order or a single item.",
+    text: "Card payments go to your own Stripe account. Refund a whole order or a single item.",
   },
 ] as const;
 
@@ -47,7 +47,7 @@ export function AdminScreens() {
         ))}
       </div>
       <div className="min-w-0 flex-[1_1_360px]">
-        <h2 className="d h2">Menu, reports and payouts in the same admin</h2>
+        <h2 className="d h2">Menu, reports and payments in the same admin</h2>
         <p className="lead mt-3 max-w-[32em]">
           One sign-in for the owner, the manager and the kitchen.
         </p>

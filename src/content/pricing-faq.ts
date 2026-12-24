@@ -49,7 +49,7 @@ export function pricingFaq({
       id: "faq-payouts",
       question: "When do I get the money from card orders?",
       answer:
-        "Stripe pays out to your bank account. The Payments screen in the admin lists each payout and the orders inside it.",
+        "Stripe pays out to your bank account. Each payout is listed in your Stripe account.",
     },
   ];
 }

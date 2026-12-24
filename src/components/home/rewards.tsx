@@ -2,7 +2,7 @@ import { Shot } from "@/components/shot";
 
 const POINTS = [
   "Points on every order, with tiers for regulars",
-  "A birthday reward that sends itself",
+  "Bonus points on a guest’s birthday",
   "Promo codes with limits and end dates",
   "See which codes were used, and export the list",
 ];

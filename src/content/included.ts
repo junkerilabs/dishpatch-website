@@ -61,7 +61,7 @@ export const INCLUDED: IncludedGroup[] = [
       },
       {
         name: "Rewards and promo codes",
-        text: "Points, tiers, a birthday reward, and codes with limits and end dates.",
+        text: "Points, tiers, birthday points, and codes with limits and end dates.",
       },
       {
         name: "Payments",
@@ -69,7 +69,7 @@ export const INCLUDED: IncludedGroup[] = [
       },
       {
         name: "Reports",
-        text: "Sales, best sellers, busy hours and how many orders come from regulars.",
+        text: "Sales and orders, day by day.",
       },
       {
         name: "Locations and team",
