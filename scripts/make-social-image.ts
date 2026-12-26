@@ -1,8 +1,10 @@
-// Draws the social preview image and the touch icon: plain type in the
-// Dishpatch look, no drawn product. Run it again if the headline changes.
+// Draws the social preview image and the touch icon, and writes the image's
+// description: plain type in the house look, no drawn product. Run it again if
+// the headline or the name changes.
 //   node scripts/make-social-image.ts
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
+import { SITE_NAME, SOCIAL_IMAGE_ALT } from "../src/content/site.ts";
 
 const font = (name: string) =>
   readFileSync(
@@ -25,9 +27,13 @@ body{margin:0;width:1200px;height:630px;background:#F6F2E9;color:#14110F;display
 .logo span{width:52px;height:52px;display:block}
 h1{margin:0;font:800 84px/1.06 Display;letter-spacing:-.025em}
 p{margin:0;font:500 32px/1.35 Text;color:#3D372F;max-width:22em}
-</style><div class="logo"><span>${MARK}</span>dishpatch</div><div><h1>Online ordering on your own website. No commission.</h1></div><p>A website, ordering and rewards for independent restaurants.</p>`);
+</style><div class="logo"><span>${MARK}</span>${SITE_NAME.toLowerCase()}</div><div><h1>Online ordering on your own website. No commission.</h1></div><p>A website, ordering and rewards for independent restaurants.</p>`);
 await social.evaluate(() => document.fonts.ready);
 await social.screenshot({ path: "src/app/opengraph-image.png" });
+// The same picture and words for both kinds of preview.
+await social.screenshot({ path: "src/app/twitter-image.png" });
+for (const kind of ["opengraph", "twitter"])
+  writeFileSync(`src/app/${kind}-image.alt.txt`, SOCIAL_IMAGE_ALT);
 
 const icon = await browser.newPage({ viewport: { width: 180, height: 180 } });
 await icon.setContent(
@@ -36,4 +42,6 @@ await icon.setContent(
 await icon.screenshot({ path: "src/app/apple-icon.png" });
 
 await browser.close();
-console.log("src/app/opengraph-image.png, src/app/apple-icon.png");
+console.log(
+  "src/app/opengraph-image.png, twitter-image.png, their .alt.txt, apple-icon.png",
+);

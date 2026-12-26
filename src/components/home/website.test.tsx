@@ -6,7 +6,7 @@ import { SAMPLE_SITES, Website } from "./website";
 import { WhatIsIncluded } from "./what-is-included";
 
 describe("Website", () => {
-  it("says Dishpatch builds the site, in three steps", () => {
+  it("says the platform builds the site, in three steps", () => {
     render(<Website />);
     expect(
       screen.getByRole("heading", {

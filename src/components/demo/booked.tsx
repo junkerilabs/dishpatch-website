@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ButtonLink, buttonClass } from "@/components/button";
 import { CheckIcon } from "@/components/icons";
+import { SITE_NAME } from "@/content/site";
 import {
   BOOKING_SENDS_INVITATION,
   CALL_MINUTES,
@@ -64,12 +65,12 @@ export function Booked({
       <p className="mt-[22px] flex flex-wrap gap-2">
         <a
           className={buttonClass("ink", "lg")}
-          download="dishpatch-demo-call.ics"
+          download={`${SITE_NAME.toLowerCase()}-demo-call.ics`}
           href={calendarFileHref({
             start,
             minutes: CALL_MINUTES,
-            title: "Dishpatch demo call",
-            description: `A ${CALL_MINUTES}-minute video call about Dishpatch. Bring your menu and your questions.`,
+            title: `${SITE_NAME} demo call`,
+            description: `A ${CALL_MINUTES}-minute video call about ${SITE_NAME}. Bring your menu and your questions.`,
           })}
         >
           Add to calendar

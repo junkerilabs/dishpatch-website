@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { SITE_NAME, SOCIAL_IMAGE_ALT } from "../src/content/site.ts";
 
 const PAGES = [
-  ["/", /^Dishpatch: online ordering on your own website/],
-  ["/pricing", /^Pricing · Dishpatch$/],
-  ["/demo", /^Book a demo · Dishpatch$/],
-  ["/demo/booked", /^Demo booked · Dishpatch$/],
+  ["/", new RegExp(`^${SITE_NAME}: online ordering on your own website`)],
+  ["/pricing", `Pricing · ${SITE_NAME}`],
+  ["/demo", `Book a demo · ${SITE_NAME}`],
+  ["/demo/booked", `Demo booked · ${SITE_NAME}`],
 ] as const;
 
 test.beforeEach(({ isMobile }) => {
@@ -65,7 +66,7 @@ test("the social image and the icons are real files of the right size", async ({
   ).toHaveAttribute("content", "630");
   await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
     "content",
-    /^Dishpatch\. Online ordering/,
+    SOCIAL_IMAGE_ALT,
   );
 
   for (const selector of ['link[rel="icon"]', 'link[rel="apple-touch-icon"]']) {
@@ -108,7 +109,7 @@ test("a page that is not there says so in its title and has no address of its ow
   page,
 }) => {
   await page.goto("/no-such-page");
-  await expect(page).toHaveTitle("Page not found · Dishpatch");
+  await expect(page).toHaveTitle(`Page not found · ${SITE_NAME}`);
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
     "content",

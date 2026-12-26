@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { SITE_NAME } from "@/content/site";
 import { Header } from "./header";
 
 const links = [
@@ -11,7 +12,7 @@ describe("Header", () => {
   it("links the logo to the home page", () => {
     render(<Header links={[]} demoHref={null} />);
     expect(
-      screen.getByRole("link", { name: "Dishpatch home" }),
+      screen.getByRole("link", { name: `${SITE_NAME} home` }),
     ).toHaveAttribute("href", "/");
   });
 

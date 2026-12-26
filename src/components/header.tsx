@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DEMO_HREF, NAV_LINKS, type NavLink } from "@/content/site";
+import { DEMO_HREF, NAV_LINKS, type NavLink, SITE_NAME } from "@/content/site";
 import { ButtonLink } from "./button";
 import { Logo } from "./logo";
 import { PhoneMenu } from "./phone-menu";
@@ -20,7 +20,11 @@ export function Header({
   return (
     <header className="relative border-b border-line bg-paper">
       <div className="wrap flex min-h-[68px] items-center gap-2 sm:gap-4">
-        <Link href="/" aria-label="Dishpatch home" className="no-underline">
+        <Link
+          href="/"
+          aria-label={`${SITE_NAME} home`}
+          className="no-underline"
+        >
           <Logo />
         </Link>
         {links.length > 0 && (

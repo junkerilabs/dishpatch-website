@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { SITE_NAME } from "../src/content/site.ts";
 import { checkPage, fitsWidth, pressTab, watch } from "./support.ts";
 
 test("the home page opens, fits the screen and passes the accessibility scan", async ({
@@ -7,23 +8,25 @@ test("the home page opens, fits the screen and passes the accessibility scan", a
   const problems = watch(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page).toHaveTitle(/Dishpatch/);
+  await expect(page).toHaveTitle(new RegExp(SITE_NAME));
   expect(await fitsWidth(page)).toBe(true);
   await checkPage(page, "home");
   expect(problems).toEqual([]);
 });
 
-test("the header and footer are on the page, in the Dishpatch look", async ({
+test("the header and footer are on the page, in the house look", async ({
   page,
 }) => {
   await page.goto("/");
   const header = page.getByRole("banner");
   await expect(
-    header.getByRole("link", { name: "Dishpatch home" }),
+    header.getByRole("link", { name: `${SITE_NAME} home` }),
   ).toBeVisible();
   const footer = page.getByRole("contentinfo");
   await expect(footer).toContainText("no commission on food");
-  await expect(footer).toContainText(`© ${new Date().getFullYear()} Dishpatch`);
+  await expect(footer).toContainText(
+    `© ${new Date().getFullYear()} ${SITE_NAME}`,
+  );
 
   // Tokens from the design source: paper behind, ink text, Red Hat type.
   const body = page.locator("body");

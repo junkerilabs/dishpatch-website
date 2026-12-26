@@ -67,7 +67,7 @@ describe("what a $40 order leaves", () => {
     expect(processingFeeCents(SAMPLE_ORDER_CENTS)).toBe(146);
   });
 
-  it("leaves $38.54 on a Dishpatch site", () => {
+  it("leaves $38.54 on the owner's own site", () => {
     expect(usd(dishpatchKeepsCents(SAMPLE_ORDER_CENTS))).toBe("$38.54");
   });
 

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { SITE_NAME } from "../src/content/site.ts";
 import { checkPage, fitsWidth, watch } from "./support.ts";
 
 test.describe("pricing: the plan boxes and what every plan includes", () => {
@@ -7,7 +8,7 @@ test.describe("pricing: the plan boxes and what every plan includes", () => {
   }) => {
     const problems = watch(page);
     await page.goto("/pricing");
-    await expect(page).toHaveTitle("Pricing · Dishpatch");
+    await expect(page).toHaveTitle(`Pricing · ${SITE_NAME}`);
     await expect(
       page.getByRole("heading", {
         level: 1,

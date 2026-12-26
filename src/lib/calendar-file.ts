@@ -2,6 +2,8 @@
 // Times are written in UTC, so every calendar shows the call at the right
 // time in its owner's own time zone, on either side of a clock change.
 
+import { SITE_NAME } from "@/content/site";
+
 const stamp = (instant: Date) =>
   instant
     .toISOString()
@@ -39,11 +41,11 @@ export function calendarFile({
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Dishpatch//Demo call//EN",
+    `PRODID:-//${SITE_NAME}//Demo call//EN`,
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:demo-${stamp(begins)}@dishpatch`,
+    `UID:demo-${stamp(begins)}@${SITE_NAME.toLowerCase()}`,
     `DTSTAMP:${stamp(now)}`,
     `DTSTART:${stamp(begins)}`,
     `DTEND:${stamp(ends)}`,

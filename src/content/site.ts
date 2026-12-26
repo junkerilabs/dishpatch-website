@@ -1,6 +1,16 @@
 // Names and links used on every page. A link is listed here only when the page
 // or section it points to exists: the link check in CI fails otherwise.
-export const SITE_NAME = "Dishpatch";
+/**
+ * The platform's name, written here and nowhere else. Every page, title, label
+ * and social tag reads it from here. After changing it, run
+ * `node scripts/make-social-image.ts` and `npm run claims`: they redraw the
+ * social image, its description and docs/claims.md with the new name.
+ * The repository, the package and names in the code keep the older name.
+ */
+export const SITE_NAME = "Coneeko";
+
+/** What the social preview image says, for people who cannot see it. */
+export const SOCIAL_IMAGE_ALT = `${SITE_NAME}. Online ordering on your own website. No commission. A website, ordering and rewards for independent restaurants.`;
 
 export const TAGLINE =
   "A website, online ordering and rewards for independent restaurants, with no commission on food.";
@@ -15,7 +25,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Questions", href: "/#faq" },
 ];
 
-/** The footer's "Dishpatch" column. */
+/** The footer's column of links, headed with the name. */
 export const FOOTER_LINKS: NavLink[] = [
   { label: "Pricing", href: "/pricing" },
   { label: "Book a demo", href: "/demo" },

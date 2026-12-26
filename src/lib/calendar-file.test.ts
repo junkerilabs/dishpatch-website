@@ -1,12 +1,14 @@
 // @vitest-environment node
+
 import { describe, expect, it } from "vitest";
+import { SITE_NAME } from "@/content/site";
 import { BOOKING_TIME_ZONE, zonedTimeToUtc } from "./booking";
 import { calendarFile, calendarFileHref } from "./calendar-file";
 
 const event = {
   start: "2026-12-29T19:00:00.000Z",
   minutes: 20,
-  title: "Dishpatch demo call",
+  title: `${SITE_NAME} demo call`,
   description: "A 20-minute video call; bring your menu, and your questions.",
   now: new Date("2026-12-24T06:00:00.000Z"),
 };
@@ -39,15 +41,15 @@ describe("calendarFile", () => {
     expect(file.split("\r\n")).toEqual([
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//Dishpatch//Demo call//EN",
+      `PRODID:-//${SITE_NAME}//Demo call//EN`,
       "CALSCALE:GREGORIAN",
       "METHOD:PUBLISH",
       "BEGIN:VEVENT",
-      "UID:demo-20261229T190000Z@dishpatch",
+      `UID:demo-20261229T190000Z@${SITE_NAME.toLowerCase()}`,
       "DTSTAMP:20261224T060000Z",
       "DTSTART:20261229T190000Z",
       "DTEND:20261229T192000Z",
-      "SUMMARY:Dishpatch demo call",
+      `SUMMARY:${SITE_NAME} demo call`,
       "DESCRIPTION:A 20-minute video call\\; bring your menu\\, and your questions.",
       "END:VEVENT",
       "END:VCALENDAR",
@@ -129,7 +131,7 @@ describe("calendarFile", () => {
 
   it("holds no personal detail", () => {
     expect(calendarFile(event)).not.toMatch(
-      /@(?!dishpatch)|ATTENDEE|ORGANIZER/,
+      new RegExp(`@(?!${SITE_NAME.toLowerCase()})|ATTENDEE|ORGANIZER`),
     );
   });
 });

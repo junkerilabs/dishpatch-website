@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { SITE_NAME } from "../src/content/site.ts";
 import { checkPage, pressTab, watch } from "./support.ts";
 
 // Runs against `next dev`, the only place a booking can be made while the
@@ -162,5 +163,7 @@ test("from the form to the booked page", async ({ page }) => {
 
   const download = page.waitForEvent("download");
   await page.getByRole("link", { name: "Add to calendar" }).click();
-  expect((await download).suggestedFilename()).toBe("dishpatch-demo-call.ics");
+  expect((await download).suggestedFilename()).toBe(
+    `${SITE_NAME.toLowerCase()}-demo-call.ics`,
+  );
 });

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { SITE_NAME } from "../src/content/site.ts";
 import { checkPage, fitsWidth, watch } from "./support.ts";
 
 test.describe("home: getting live, questions and the closing call", () => {
@@ -29,7 +30,7 @@ test.describe("home: getting live, questions and the closing call", () => {
     });
     await expect(answer).toBeHidden();
     const question = page.locator("summary", {
-      hasText: "Does Dishpatch deliver the food?",
+      hasText: `Does ${SITE_NAME} deliver the food?`,
     });
     await question.focus();
     await page.keyboard.press("Enter");

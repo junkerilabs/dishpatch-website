@@ -1,6 +1,6 @@
 import { ButtonLink } from "@/components/button";
 import { CaptionedShot } from "@/components/shot";
-import { DEMO_HREF } from "@/content/site";
+import { DEMO_HREF, SITE_NAME } from "@/content/site";
 
 /**
  * The opening: what Dishpatch is, the one call to action, and a real restaurant
@@ -16,9 +16,9 @@ export function Hero({ demoHref = DEMO_HREF }: { demoHref?: string | null }) {
           <span className="block">No commission.</span>
         </h1>
         <p className="lead mt-[18px] max-w-[31em]">
-          Dishpatch builds an independent restaurant its own website with pickup
-          and delivery ordering, a rewards programme, and a live list of orders
-          for the kitchen. Guests pay you directly.
+          {SITE_NAME} builds an independent restaurant its own website with
+          pickup and delivery ordering, a rewards programme, and a live list of
+          orders for the kitchen. Guests pay you directly.
         </p>
         {demoHref && (
           <p className="mt-6 flex flex-wrap gap-2">
@@ -31,7 +31,7 @@ export function Hero({ demoHref = DEMO_HREF }: { demoHref?: string | null }) {
       <CaptionedShot
         className="flex-[1.2_1_440px]"
         file="store-home.webp"
-        alt="The home page of a restaurant site on Dishpatch: a photo of dumplings, the headline “Momo folded by hand. Every morning.” and buttons to order pickup or delivery."
+        alt={`The home page of a restaurant site on ${SITE_NAME}: a photo of dumplings, the headline “Momo folded by hand. Every morning.” and buttons to order pickup or delivery.`}
         width={1280}
         height={820}
         sizes="(min-width: 1280px) 590px, (min-width: 981px) 46vw, 90vw"

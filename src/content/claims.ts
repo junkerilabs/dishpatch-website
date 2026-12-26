@@ -16,6 +16,8 @@
 // contract on 2026-12-23, and Jira card DWEB-22, checked against the contract
 // on 2026-12-24. Anything neither of them covers is marked "waiting".
 
+import { SITE_NAME } from "./site.ts";
+
 export type ClaimStatus =
   /** Checked, and it holds. */
   | "true"
@@ -59,7 +61,7 @@ export const CLAIMS: Claim[] = [
     source: `${BRIEF}, the opening, and ${HAS}`,
     says: [
       "Online ordering on your own website.",
-      "Dishpatch builds an independent restaurant its own website with pickup and delivery ordering, a rewards programme, and a live list of orders for the kitchen.",
+      `${SITE_NAME} builds an independent restaurant its own website with pickup and delivery ordering, a rewards programme, and a live list of orders for the kitchen.`,
       "A site your guests can order from",
       "Every order in one list",
       "Rewards and promo codes that bring guests back",
@@ -135,7 +137,7 @@ export const CLAIMS: Claim[] = [
     source: "Nothing in the brief or DWEB-22 says who delivers.",
     waitsFor: NOT_CHECKED,
     says: [
-      "Does Dishpatch deliver the food?",
+      `Does ${SITE_NAME} deliver the food?`,
       "Delivery is by your own drivers.",
     ],
   },
@@ -192,7 +194,7 @@ export const CLAIMS: Claim[] = [
       "Open orders from every location, new ones first, in a browser or on a tablet by the pass.",
       "Every open order in one list, from new to out for delivery, in a browser or on a tablet.",
       "Do I have to change my point of sale?",
-      "Dishpatch does not plug into your till.",
+      `${SITE_NAME} does not plug into your till.`,
       "Orders arrive in the live orders list in a browser or on a tablet, and the ticket prints on a kitchen printer.",
     ],
   },
@@ -322,7 +324,7 @@ export const CLAIMS: Claim[] = [
   {
     id: "we-build-the-website",
     status: "true",
-    source: `${DECIDED}, decisions 1 and 2: Dishpatch sells a custom-built website`,
+    source: `${DECIDED}, decisions 1 and 2: ${SITE_NAME} sells a custom-built website`,
     says: [
       "We build the website.",
       "You run it.",
@@ -330,7 +332,7 @@ export const CLAIMS: Claim[] = [
       "We design and build it",
       "From your menu, your photos and your brand colour, on your own domain name.",
       "You see it before it goes live.",
-      "Designed and built for your restaurant by Dishpatch, on your own domain name.",
+      `Designed and built for your restaurant by ${SITE_NAME}, on your own domain name.`,
       "Do I build the website myself?",
       "We design and build it from your menu, your photos and your brand, and you see it before it goes live.",
       "We build it.",
@@ -340,7 +342,7 @@ export const CLAIMS: Claim[] = [
   {
     id: "not-a-template",
     status: "waiting",
-    source: `${DECIDED}, decisions 1 to 3: the site is built from presets over one section library, chosen by Dishpatch`,
+    source: `${DECIDED}, decisions 1 to 3: the site is built from presets over one section library, chosen by ${SITE_NAME}`,
     waitsFor:
       "Manish to confirm the wording. The owner does not pick a template, but the site is built from a set of designs.",
     says: ["You do not pick a template and fill it in."],
@@ -362,7 +364,7 @@ export const CLAIMS: Claim[] = [
   {
     id: "design-change-request",
     status: "waiting",
-    source: `${LACKS}, row 3: no endpoint for a note from an owner to Dishpatch`,
+    source: `${LACKS}, row 3: no endpoint for a note from an owner to ${SITE_NAME}`,
     waitsFor:
       "An endpoint for a design-change note, and the Website screen in the admin.",
     says: [
@@ -374,7 +376,7 @@ export const CLAIMS: Claim[] = [
   {
     id: "own-domain",
     status: "changed",
-    source: `${CARD}: only a Dishpatch operator can add a domain. ${HAS}, Platform: domains verified by a TXT record`,
+    source: `${CARD}: only a ${SITE_NAME} operator can add a domain. ${HAS}, Platform: domains verified by a TXT record`,
     was: "“Add the domain in the admin.”",
     says: [
       "Can the site use my own domain name?",
@@ -435,7 +437,7 @@ export const CLAIMS: Claim[] = [
   {
     id: "plans-have-everything",
     status: "true",
-    source: `${BRIEF}, section 3: every plan, Pay per order too, gets a website built by Dishpatch`,
+    source: `${BRIEF}, section 3: every plan, Pay per order too, gets a website built by ${SITE_NAME}`,
     says: [
       "Every plan has all of it.",
       "Plans differ in how you pay, not in what you get.",
@@ -495,7 +497,7 @@ export const CLAIMS: Claim[] = [
   {
     id: "most-restaurants-switch",
     status: "waiting",
-    source: "The pricing board. Dishpatch has no restaurants to count yet.",
+    source: `The pricing board. ${SITE_NAME} has no restaurants to count yet.`,
     waitsFor:
       "Manish to confirm or reword. “Most restaurants switch” reads as a fact about customers.",
     says: [
@@ -515,7 +517,7 @@ export const CLAIMS: Claim[] = [
       "Ads, sponsored listings and promotions are charged on top.",
       "Some apps also charge for a tablet, for joining, or a higher rate on orders that came through an ad.",
       "On a marketplace the guest belongs to the app.",
-      "A marketplace also brings new guests and drivers; Dishpatch is for the guests who already know your name.",
+      `A marketplace also brings new guests and drivers; ${SITE_NAME} is for the guests who already know your name.`,
     ],
   },
   {
@@ -532,7 +534,7 @@ export const CLAIMS: Claim[] = [
       "src/lib/pricing.ts: dishpatchKeepsCents, marketplaceKeepsCents and dishpatchAdvantageCents, each with unit tests",
     says: [
       "What a $# order leaves you",
-      "That is $# more from every $# card order, on any Dishpatch plan.",
+      `That is $# more from every $# card order, on any ${SITE_NAME} plan.`,
       "Tax and tip are left out to keep the sums short.",
     ],
   },
@@ -574,7 +576,7 @@ export const NOT_CLAIMS: { why: string; says: string[] }[] = [
       "Rewards and promo codes",
       "Commission you pay a marketplace",
       "If you spend this on its ads and promotions",
-      "On your Dishpatch site",
+      `On your ${SITE_NAME} site`,
       "On a marketplace app",
       "Set hours and switch on",
       "Then take orders.",

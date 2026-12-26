@@ -98,7 +98,7 @@ describe("the home page's questions", () => {
     for (const id of ids) expect(id).toMatch(/^faq-[a-z-]+$/);
   });
 
-  it("says Dishpatch connects the domain, not that the owner adds it in the admin", () => {
+  it("says the platform connects the domain, not that the owner adds it in the admin", () => {
     const domain = HOME_FAQ.find((item) => item.id === "faq-own-domain");
     expect(domain?.answer).toBe(
       "Yes. We connect your domain with you: you add one TXT record at your domain provider, and the site moves to your domain once the record is found.",
