@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { LiveResult } from "@/components/live-result";
 import { Panel, Pick, Switcher } from "@/components/switcher";
+import { SITE_NAME } from "@/content/site";
 import {
   ADS_PERCENTS,
   COMMISSION_PERCENTS,
@@ -73,7 +74,7 @@ const adsLabel = (ads: number) => (ads === 0 ? "None" : percent(ads));
 export const announcement = (combination: (typeof COMBINATIONS)[number]) =>
   `At ${percent(combination.commission)} commission and ${
     combination.ads === 0 ? "no" : percent(combination.ads)
-  } ads and promotions, a marketplace app leaves you ${usd(combination.keeps)}. Your Dishpatch site leaves you ${usd(dishpatchKeepsCents(ORDER))}, which is ${usd(combination.more)} more.`;
+  } ads and promotions, a marketplace app leaves you ${usd(combination.keeps)}. Your ${SITE_NAME} site leaves you ${usd(dishpatchKeepsCents(ORDER))}, which is ${usd(combination.more)} more.`;
 
 /**
  * What one order leaves the owner: their own site beside a marketplace app.
@@ -114,7 +115,7 @@ export function Comparison() {
             <Panel key={`${a}-${b}`} a={a} b={b}>
               <p className="mt-5 max-w-[30em]">
                 That is <b>{usd(more)} more</b> from every {price(ORDER)} card
-                order, on any Dishpatch plan.
+                order, on any {SITE_NAME} plan.
               </p>
             </Panel>
           ))}
@@ -128,14 +129,14 @@ export function Comparison() {
           />
           <p className="mt-[14px] max-w-[32em] text-[15px] text-mut">
             Tax and tip are left out to keep the sums short. A marketplace also
-            brings new guests and drivers; Dishpatch is for the guests who
+            brings new guests and drivers; {SITE_NAME} is for the guests who
             already know your name.
           </p>
         </div>
         <div className="grid min-w-0 flex-[1.3_1_420px] grid-cols-[repeat(auto-fit,minmax(min(230px,100%),1fr))] gap-[clamp(16px,2.4vw,28px)] text-[16px]">
           <div>
             <Receipt
-              title="On your Dishpatch site"
+              title={`On your ${SITE_NAME} site`}
               rows={[
                 { label: "Food", value: usd(ORDER) },
                 { label: "Commission", value: usd(0) },

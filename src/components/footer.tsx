@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FOOTER_LINKS, type NavLink, TAGLINE } from "@/content/site";
+import { FOOTER_LINKS, type NavLink, SITE_NAME, TAGLINE } from "@/content/site";
 import { Logo } from "./logo";
 
 /**
@@ -23,10 +23,10 @@ export function Footer({
           </div>
           {links.length > 0 && (
             <nav
-              aria-label="Dishpatch"
+              aria-label={SITE_NAME}
               className="max-w-[200px] flex-[1_1_140px]"
             >
-              <h2 className="eb">Dishpatch</h2>
+              <h2 className="eb">{SITE_NAME}</h2>
               <ul className="mt-2 list-none p-0">
                 {links.map(({ label, href }) => (
                   <li key={href}>
@@ -43,7 +43,7 @@ export function Footer({
           )}
         </div>
         <p className="mt-7 border-t border-line pt-4 text-[14px] text-mut">
-          © {year} Dishpatch
+          © {year} {SITE_NAME}
         </p>
       </div>
     </footer>

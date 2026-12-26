@@ -1,3 +1,5 @@
+import { SITE_NAME } from "./site";
+
 // What the product does, by who uses it. Written once: the home page and the
 // pricing page both show this list.
 export type IncludedGroup = {
@@ -53,7 +55,7 @@ export const INCLUDED: IncludedGroup[] = [
     items: [
       {
         name: "Website",
-        text: "Designed and built for your restaurant by Dishpatch, on your own domain name. You change the photos, text and pop-ups.",
+        text: `Designed and built for your restaurant by ${SITE_NAME}, on your own domain name. You change the photos, text and pop-ups.`,
       },
       {
         name: "Menu",

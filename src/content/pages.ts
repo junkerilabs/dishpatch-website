@@ -21,8 +21,7 @@ export const PAGES = {
   home: {
     path: "/",
     title: `${SITE_NAME}: online ordering on your own website, with no commission`,
-    description:
-      "Dishpatch builds an independent restaurant its own website with pickup and delivery ordering, a rewards programme and a live list of orders for the kitchen. No commission on food.",
+    description: `${SITE_NAME} builds an independent restaurant its own website with pickup and delivery ordering, a rewards programme and a live list of orders for the kitchen. No commission on food.`,
     listed: true,
   },
   pricing: {
@@ -40,7 +39,7 @@ export const PAGES = {
   booked: {
     path: "/demo/booked",
     title: `Demo booked · ${SITE_NAME}`,
-    description: "The day and time of your Dishpatch demo call.",
+    description: `The day and time of your ${SITE_NAME} demo call.`,
     listed: false,
   },
 } as const satisfies Record<string, PageInfo>;

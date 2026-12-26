@@ -1,5 +1,7 @@
 // @vitest-environment node
+
 import { describe, expect, it } from "vitest";
+import { SITE_NAME } from "@/content/site";
 import {
   baseMetadata,
   PAGES,
@@ -25,9 +27,9 @@ describe("each page's title and description", () => {
     expect(new Set(pages.map((page) => page.path)).size).toBe(pages.length);
   });
 
-  it("titles name Dishpatch and descriptions fit a search result", () => {
+  it("titles carry the name and descriptions fit a search result", () => {
     for (const page of Object.values(PAGES)) {
-      expect(page.title).toContain("Dishpatch");
+      expect(page.title).toContain(`${SITE_NAME}`);
       expect(page.title.length).toBeLessThanOrEqual(70);
       expect(page.description.length).toBeGreaterThan(40);
       expect(page.description.length).toBeLessThanOrEqual(200);
@@ -60,7 +62,7 @@ describe("each page's title and description", () => {
         title: PAGES[id].title,
         description: PAGES[id].description,
         url: PAGES[id].path,
-        siteName: "Dishpatch",
+        siteName: `${SITE_NAME}`,
       });
       expect(metadata.twitter).toMatchObject({
         card: "summary_large_image",

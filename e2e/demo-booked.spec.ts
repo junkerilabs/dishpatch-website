@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { SITE_NAME } from "../src/content/site.ts";
 import { checkPage, fitsWidth, watch } from "./support.ts";
 
 test.describe("demo booked, on a built site", () => {
@@ -7,7 +8,7 @@ test.describe("demo booked, on a built site", () => {
   }) => {
     const problems = watch(page);
     await page.goto("/demo/booked");
-    await expect(page).toHaveTitle("Demo booked · Dishpatch");
+    await expect(page).toHaveTitle(`Demo booked · ${SITE_NAME}`);
     await expect(
       page.getByRole("heading", {
         level: 1,
@@ -64,7 +65,9 @@ test.describe("demo booked, on a built site", () => {
     const download = page.waitForEvent("download");
     await page.getByRole("link", { name: "Add to calendar" }).click();
     const file = await download;
-    expect(file.suggestedFilename()).toBe("dishpatch-demo-call.ics");
+    expect(file.suggestedFilename()).toBe(
+      `${SITE_NAME.toLowerCase()}-demo-call.ics`,
+    );
     const stream = await file.createReadStream();
     let text = "";
     for await (const chunk of stream) text += chunk;

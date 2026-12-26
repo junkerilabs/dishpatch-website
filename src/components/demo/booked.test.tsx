@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { SITE_NAME } from "@/content/site";
 import { recallBooking, rememberBooking } from "@/lib/booking";
 import { calendarFile } from "@/lib/calendar-file";
 import { Booked } from "./booked";
@@ -40,13 +41,16 @@ describe("Booked", () => {
   it("“Add to calendar” is a standard calendar file for that time", async () => {
     render(<Booked recall={() => START} />);
     const link = await screen.findByRole("link", { name: "Add to calendar" });
-    expect(link).toHaveAttribute("download", "dishpatch-demo-call.ics");
+    expect(link).toHaveAttribute(
+      "download",
+      `${SITE_NAME.toLowerCase()}-demo-call.ics`,
+    );
     const file = decodeURIComponent(
       (link.getAttribute("href") as string).split(",")[1],
     );
     expect(file).toContain("DTSTART:20261229T190000Z");
     expect(file).toContain("DTEND:20261229T192000Z");
-    expect(file).toContain("SUMMARY:Dishpatch demo call");
+    expect(file).toContain(`SUMMARY:${SITE_NAME} demo call`);
     // The same file the calendar function makes, apart from the moment it was made.
     const made = file.match(/DTSTAMP:(\d{8}T\d{6}Z)/)?.[1] as string;
     const now = new Date(
@@ -59,9 +63,8 @@ describe("Booked", () => {
       calendarFile({
         start: START,
         minutes: 20,
-        title: "Dishpatch demo call",
-        description:
-          "A 20-minute video call about Dishpatch. Bring your menu and your questions.",
+        title: `${SITE_NAME} demo call`,
+        description: `A 20-minute video call about ${SITE_NAME}. Bring your menu and your questions.`,
         now,
       }),
     );

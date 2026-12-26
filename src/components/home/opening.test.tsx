@@ -7,7 +7,7 @@ afterEach(() => {
 });
 
 describe("Hero", () => {
-  it("says what Dishpatch is in one heading", async () => {
+  it("says what the platform is in one heading", async () => {
     const { Hero } = await import("./hero");
     render(<Hero demoHref={null} />);
     expect(

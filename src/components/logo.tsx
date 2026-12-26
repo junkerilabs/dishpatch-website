@@ -1,3 +1,5 @@
+import { SITE_NAME } from "@/content/site";
+
 /** The mark: an order ticket with its two notches. */
 export function Mark({ size = 26 }: { size?: number }) {
   return (
@@ -36,7 +38,7 @@ export function Logo({
       style={{ fontSize: size }}
     >
       <Mark size={mark} />
-      dishpatch
+      {SITE_NAME.toLowerCase()}
     </span>
   );
 }

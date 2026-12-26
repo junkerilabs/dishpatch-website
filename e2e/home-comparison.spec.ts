@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { SITE_NAME } from "../src/content/site.ts";
 import { checkPage, fitsWidth, pressTab, watch } from "./support.ts";
 
 test.describe("home: the marketplace comparison", () => {
@@ -73,7 +74,7 @@ test.describe("home: the marketplace comparison", () => {
       await expect(
         section.getByText(/^That is/).filter({ visible: true }),
       ).toHaveText(
-        `That is ${more} more from every $40 card order, on any Dishpatch plan.`,
+        `That is ${more} more from every $40 card order, on any ${SITE_NAME} plan.`,
       );
     }
   });
@@ -87,7 +88,7 @@ test.describe("home: the marketplace comparison", () => {
     await page.keyboard.press("ArrowRight");
     await expect(section.getByRole("radio", { name: "30%" })).toBeChecked();
     await expect(section.getByRole("status")).toHaveText(
-      "At 30% commission and no ads and promotions, a marketplace app leaves you $28.00. Your Dishpatch site leaves you $38.54, which is $10.54 more.",
+      `At 30% commission and no ads and promotions, a marketplace app leaves you $28.00. Your ${SITE_NAME} site leaves you $38.54, which is $10.54 more.`,
     );
     await pressTab(page);
     await page.keyboard.press("ArrowRight");

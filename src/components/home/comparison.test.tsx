@@ -1,6 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
+import { SITE_NAME } from "@/content/site";
 import { announcement, COMBINATIONS, Comparison } from "./comparison";
 
 const panels = (container: HTMLElement, a: number, b: number) => [
@@ -42,10 +43,10 @@ describe("Comparison", () => {
     expect(within(ads).getAllByRole("radio")).toHaveLength(3);
   });
 
-  it("the Dishpatch receipt keeps $38.54 of $40.00", () => {
+  it("the receipt for the owner's own site keeps $38.54 of $40.00", () => {
     render(<Comparison />);
     const receipt = screen
-      .getByRole("heading", { level: 3, name: "On your Dishpatch site" })
+      .getByRole("heading", { level: 3, name: `On your ${SITE_NAME} site` })
       .closest("div") as HTMLElement;
     expect(receipt).toHaveTextContent("Food$40.00");
     expect(receipt).toHaveTextContent("Commission$0.00");
@@ -137,7 +138,7 @@ describe("Comparison", () => {
       const { container } = render(<Comparison />);
       const [sentence, receipt] = panels(container, a, b);
       expect(sentence).toHaveTextContent(
-        `That is ${more} more from every $40 card order, on any Dishpatch plan.`,
+        `That is ${more} more from every $40 card order, on any ${SITE_NAME} plan.`,
       );
       expect(receipt).toHaveTextContent("On a marketplace app");
       expect(receipt).toHaveTextContent(commission);
@@ -179,7 +180,7 @@ describe("Comparison", () => {
     await user.keyboard("{ArrowRight}");
     expect(screen.getByRole("radio", { name: "30%" })).toBeChecked();
     expect(status).toHaveTextContent(
-      "At 30% commission and no ads and promotions, a marketplace app leaves you $28.00. Your Dishpatch site leaves you $38.54, which is $10.54 more.",
+      `At 30% commission and no ads and promotions, a marketplace app leaves you $28.00. Your ${SITE_NAME} site leaves you $38.54, which is $10.54 more.`,
     );
 
     await user.tab();
@@ -187,7 +188,7 @@ describe("Comparison", () => {
     await user.keyboard("{ArrowRight}{ArrowRight}");
     expect(screen.getByRole("radio", { name: "10%" })).toBeChecked();
     expect(status).toHaveTextContent(
-      "At 30% commission and 10% ads and promotions, a marketplace app leaves you $24.00. Your Dishpatch site leaves you $38.54, which is $14.54 more.",
+      `At 30% commission and 10% ads and promotions, a marketplace app leaves you $24.00. Your ${SITE_NAME} site leaves you $38.54, which is $14.54 more.`,
     );
   });
 

@@ -1,7 +1,8 @@
 # dishpatch-website
 
-Dishpatch's own marketing site: home, pricing and book a demo. It is a static
-Next.js site: `npm run build` writes every page to `out/`, and nothing needs a
+The marketing site for Coneeko: home, pricing and book a demo. The repository,
+the package and names in the code keep the platform's older name, Dishpatch. It
+is a static Next.js site: `npm run build` writes every page to `out/`, and nothing needs a
 server.
 
 ## Run it
@@ -52,7 +53,9 @@ Product pictures are WebP files in four widths, made by `scripts/make-shots.sh` 
 - `src/app`: the pages.
 - `src/lib/pricing.ts`: every price and every sum worked out from one, in whole
   cents. Pages never type a price; a test fails if one does.
-- `src/content/site.ts`: the header and footer links. A link goes in only when
+- `src/content/site.ts`: the platform's name, written there and nowhere else,
+  and the header and footer links. After changing the name, run
+  `node scripts/make-social-image.ts` and `npm run claims`. A link goes in only when
   its page exists.
 - `scripts/serve.ts`: a plain static file server for `out/`, used by the browser
   tests and `npm run preview`.
@@ -94,7 +97,7 @@ touch icon again, for when the headline changes.
 
 ## What the site claims
 
-`src/content/claims.ts` lists every sentence on the site. A sentence that says what Dishpatch does, costs or promises is a claim, and each claim has a status and where it was checked:
+`src/content/claims.ts` lists every sentence on the site. A sentence that says what the platform does, costs or promises is a claim, and each claim has a status and where it was checked:
 
 - **true**: checked, and it holds.
 - **changed**: it did not hold as first written, and the site now says what does.

@@ -1,12 +1,12 @@
 import type { FaqItem } from "@/components/faq";
+import { SITE_NAME } from "./site";
 
 /** "Questions owners ask" on the home page. The id is the question's own link: /#faq-point-of-sale. */
 export const HOME_FAQ: FaqItem[] = [
   {
     id: "faq-point-of-sale",
     question: "Do I have to change my point of sale?",
-    answer:
-      "No. Dishpatch does not plug into your till. Orders arrive in the live orders list in a browser or on a tablet, and the ticket prints on a kitchen printer.",
+    answer: `No. ${SITE_NAME} does not plug into your till. Orders arrive in the live orders list in a browser or on a tablet, and the ticket prints on a kitchen printer.`,
   },
   {
     id: "faq-who-builds",
@@ -16,7 +16,7 @@ export const HOME_FAQ: FaqItem[] = [
   },
   {
     id: "faq-delivery",
-    question: "Does Dishpatch deliver the food?",
+    question: `Does ${SITE_NAME} deliver the food?`,
     answer:
       "No. Delivery is by your own drivers. You draw the delivery zones and set the fee and minimum order for each one. Guests who choose pickup collect at the counter.",
   },

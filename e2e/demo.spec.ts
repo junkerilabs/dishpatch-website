@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { SITE_NAME } from "../src/content/site.ts";
 import { checkPage, fitsWidth, watch } from "./support.ts";
 
 // These run against the built site, where bookings are switched off.
@@ -8,7 +9,7 @@ test.describe("book a demo, on a built site", () => {
   }) => {
     const problems = watch(page);
     await page.goto("/demo");
-    await expect(page).toHaveTitle("Book a demo · Dishpatch");
+    await expect(page).toHaveTitle(`Book a demo · ${SITE_NAME}`);
     await expect(
       page.getByRole("heading", { level: 1, name: "Book a demo" }),
     ).toBeVisible();

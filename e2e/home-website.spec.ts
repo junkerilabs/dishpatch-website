@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { SITE_NAME } from "../src/content/site.ts";
 import { checkPage, fitsWidth, watch } from "./support.ts";
 
 test.describe("home: we build the website, and what is included", () => {
@@ -34,7 +35,7 @@ test.describe("home: we build the website, and what is included", () => {
       ).toBeVisible();
     await expect(
       page
-        .getByText("Designed and built for your restaurant by Dishpatch")
+        .getByText(`Designed and built for your restaurant by ${SITE_NAME}`)
         .filter({ visible: true }),
     ).toHaveCount(1);
   });

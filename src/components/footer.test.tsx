@@ -1,13 +1,13 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { TAGLINE } from "@/content/site";
+import { SITE_NAME, TAGLINE } from "@/content/site";
 import { Footer } from "./footer";
 
 describe("Footer", () => {
-  it("says what Dishpatch is and shows the year", () => {
+  it("says what the platform is and shows the year", () => {
     render(<Footer links={[]} year={2026} />);
     expect(screen.getByText(TAGLINE)).toBeInTheDocument();
-    expect(screen.getByText("© 2026 Dishpatch")).toBeInTheDocument();
+    expect(screen.getByText(`© 2026 ${SITE_NAME}`)).toBeInTheDocument();
   });
 
   it("lists the given links", () => {
