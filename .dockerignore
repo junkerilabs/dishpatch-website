@@ -1,0 +1,15 @@
+.git
+.github
+.next
+.shots
+out
+node_modules
+coverage
+playwright-report
+test-results
+docs
+e2e
+deploy/*
+!deploy/nginx.conf
+*.tsbuildinfo
+.env*

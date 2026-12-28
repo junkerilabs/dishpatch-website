@@ -1,0 +1,26 @@
+# The website beside the backend on one server. See README, "Staging".
+name: dishpatch-website-${DEPLOY_ENVIRONMENT:-staging}
+
+services:
+  website:
+    image: ${WEBSITE_IMAGE:?Run deploy.sh, which sets WEBSITE_IMAGE in .env}
+    # Published on the server's loopback interface only, so nothing reaches it
+    # past the web server or tunnel. It calls nothing: no backend, no database.
+    ports:
+      - "127.0.0.1:${WEBSITE_PORT:-3300}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/pricing"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "5" }
