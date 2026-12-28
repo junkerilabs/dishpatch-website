@@ -20,7 +20,7 @@ export const SAMPLE_SITES = [
   {
     file: "sample-corner.webp",
     restaurant: "Tony & Dee’s",
-    kind: "Pizza, burgers and cheesesteaks",
+    kind: "Pizza, burgers and sandwiches",
   },
   { file: "sample-smoke.webp", restaurant: "Ash & Oak", kind: "Barbecue" },
   {

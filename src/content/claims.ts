@@ -105,7 +105,7 @@ export const CLAIMS: Claim[] = [
     status: "waiting",
     source: "The storefront boards. The new storefront is being built.",
     waitsFor:
-      "The new storefront, checked on a phone and a laptop (DWEB-21 brings its real screenshots).",
+      "The new storefront, checked on a phone and a laptop. Its real screenshots came with DWEB-21.",
     says: [
       "Menu first, three steps to pay, and it reads the same on a phone as on a laptop.",
     ],
@@ -293,7 +293,7 @@ export const CLAIMS: Claim[] = [
     status: "changed",
     source: `${CARD}: the reports endpoint returns sales and orders for each day only`,
     was: "“Sales, best sellers, busy hours and how many orders come from regulars, for any period.”",
-    note: "The sample Reports screenshot still shows best sellers and busy hours. DWEB-21 replaces it.",
+    note: "The Reports screenshot is the real screen since DWEB-21. It shows busy hours, best sellers and orders from regulars, which the sentence no longer says. Manish decides whether the sentence says more again.",
     says: ["Sales and orders for each day.", "Sales and orders, day by day."],
   },
   {
@@ -301,7 +301,7 @@ export const CLAIMS: Claim[] = [
     status: "changed",
     source: `${CARD} and ${LACKS}, row 6: there is no list of payouts with their orders`,
     was: "“Every payout from Stripe with the orders inside it” and “The Payments screen in the admin lists each payout and the orders inside it.”",
-    note: "The sample Payments screenshot still shows payouts with orders. DWEB-21 replaces it.",
+    note: "The Payments screenshot is the real screen since DWEB-21. It lists each payout with its card sales, fees and refunds, read from Stripe, which is more than the sentence says. Manish decides whether the sentence says more again.",
     says: [
       "Menu, reports and payments in the same admin",
       "Each payout is listed in your Stripe account.",
@@ -566,7 +566,7 @@ export const NOT_CLAIMS: { why: string; says: string[] }[] = [
     why: "A label on a sample picture. The picture is marked as a sample.",
     says: [
       "Namche Kitchen, a sample restaurant",
-      "Pizza, burgers and cheesesteaks",
+      "Pizza, burgers and sandwiches",
       "Three sample restaurants.",
     ],
   },

@@ -31,7 +31,7 @@ export function Hero({ demoHref = DEMO_HREF }: { demoHref?: string | null }) {
       <CaptionedShot
         className="flex-[1.2_1_440px]"
         file="store-home.webp"
-        alt={`The home page of a restaurant site on ${SITE_NAME}: a photo of dumplings, the headline “Momo folded by hand. Every morning.” and buttons to order pickup or delivery.`}
+        alt={`The home page of a restaurant site on ${SITE_NAME}: a photo of rice and curry, the headline “Dal bhat, momo and sekuwa, cooked fresh every day” and a button to order pickup.`}
         width={1280}
         height={820}
         sizes="(min-width: 1280px) 590px, (min-width: 981px) 46vw, 90vw"

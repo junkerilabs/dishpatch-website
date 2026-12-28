@@ -27,7 +27,7 @@ describe("Website", () => {
       expect(picture).toHaveAccessibleName(/a sample restaurant site/);
     expect(screen.getByText(/^Three sample restaurants\./)).toBeInTheDocument();
     expect(SAMPLE_SITES.map((site) => site.kind)).toEqual([
-      "Pizza, burgers and cheesesteaks",
+      "Pizza, burgers and sandwiches",
       "Barbecue",
       "Noodle bar",
     ]);

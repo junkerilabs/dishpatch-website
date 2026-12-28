@@ -2,8 +2,10 @@ import { defineConfig, devices } from "@playwright/test";
 
 // This Mac runs three Dishpatch projects side by side. The website keeps to
 // ports 4321 (next dev) and 4322 (the built site).
+// A second copy of the website on this Mac can already hold 4321: DEV_PORT
+// moves this run's `next dev` to another port.
 const BUILT = 4322;
-const DEV = 4321;
+const DEV = Number(process.env.DEV_PORT ?? 4321);
 
 // Tests named *.dev.spec.ts run against `next dev`: bookings are open only in
 // local development, so the flow from the form onward can only be tested there.
