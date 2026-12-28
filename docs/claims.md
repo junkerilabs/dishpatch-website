@@ -16,7 +16,7 @@ with `allowedAtLaunch: true` in the list.
 
 Checked in: The storefront boards. The new storefront is being built..
 
-Waits for: The new storefront, checked on a phone and a laptop (DWEB-21 brings its real screenshots).
+Waits for: The new storefront, checked on a phone and a laptop. Its real screenshots came with DWEB-21.
 
 ### own-drivers
 
@@ -196,7 +196,7 @@ Checked in: Jira DWEB-22, checked against the backend's contract on 2026-12-24: 
 
 Before: “Sales, best sellers, busy hours and how many orders come from regulars, for any period.”
 
-Note: The sample Reports screenshot still shows best sellers and busy hours. DWEB-21 replaces it.
+Note: The Reports screenshot is the real screen since DWEB-21. It shows busy hours, best sellers and orders from regulars, which the sentence no longer says. Manish decides whether the sentence says more again.
 
 ### payouts
 
@@ -208,7 +208,7 @@ Checked in: Jira DWEB-22, checked against the backend's contract on 2026-12-24 a
 
 Before: “Every payout from Stripe with the orders inside it” and “The Payments screen in the admin lists each payout and the orders inside it.”
 
-Note: The sample Payments screenshot still shows payouts with orders. DWEB-21 replaces it.
+Note: The Payments screenshot is the real screen since DWEB-21. It lists each payout with its card sales, fees and refunds, read from Stripe, which is more than the sentence says. Manish decides whether the sentence says more again.
 
 ### own-domain
 
@@ -441,7 +441,7 @@ Checked in: src/lib/pricing.ts: dishpatchKeepsCents, marketplaceKeepsCents and d
 A label on a sample picture. The picture is marked as a sample.
 
 - “Namche Kitchen, a sample restaurant”
-- “Pizza, burgers and cheesesteaks”
+- “Pizza, burgers and sandwiches”
 - “Three sample restaurants.”
 
 A heading, a label or the name of a control.

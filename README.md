@@ -46,7 +46,7 @@ npm run check
 
 In Safari the tests move between controls with Option+Tab, which is Safari's own key for that. Plain Tab stops only at text boxes there unless the user changes a setting.
 
-Product pictures are WebP files in four widths, made by `scripts/make-shots.sh` (needs `brew install webp`).
+Product pictures are real screenshots of the storefront and its admin with made-up restaurants. `npm run shots` takes all of them again; [docs/shots.md](docs/shots.md) says what it needs, what is made up and where each food photo comes from. They are WebP files in four widths, made by `scripts/make-shots.sh` (needs `brew install webp`).
 
 ## What is where
 
@@ -67,7 +67,7 @@ Product pictures are WebP files in four widths, made by `scripts/make-shots.sh` 
   install.
 - `package.json` `allowScripts`: esbuild's install script is not allowed to run.
   Nothing here needs it.
-- Ports: 4321 for development and 4322 for the built site, so this project can
+- Ports: 4321 for development and 4322 for the built site (`DEV_PORT=4329 npm run check` when another copy holds 4321), so this project can
   run beside the storefront and the console.
 - The versions are the ones approved in the `stack-proof` project, and the
   lockfile started from its lockfile. This site leaves out the API client, the

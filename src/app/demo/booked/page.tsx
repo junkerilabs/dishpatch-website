@@ -24,7 +24,7 @@ const LOOK_AROUND = [
   {
     file: "admin-menu.webp",
     height: 860,
-    alt: "The menu editor: categories on the left and a table of items with prices and stock switches.",
+    alt: "The menu editor: categories on the left and a list of items with photos, prices and in-stock switches.",
     title: "The menu editor",
     text: "Where you add items, options and photos.",
   },
