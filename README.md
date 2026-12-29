@@ -60,6 +60,7 @@ Product pictures are real screenshots of the storefront and its admin with made-
 - `scripts/serve.ts`: a plain static file server for `out/`, used by the browser
   tests and `npm run preview`.
 - `e2e`: the browser tests.
+- `Dockerfile` and `deploy`: the staging container, see "Staging".
 
 ## Settings worth knowing
 
@@ -80,6 +81,60 @@ Every pull request runs the same steps as `npm run check` in GitHub Actions
 green. `npm run check:links` fails the run when a page links to a page, file or
 `#anchor` that is not in the built site, or to another site that is not on the
 allowed list in `scripts/check-links.ts`.
+
+## Staging
+
+Staging is one container on the same server as the backend: nginx with the
+built pages, and nothing else. It calls no backend and holds no secret. It is
+built on the server from a checkout of this repository, and nothing here
+deploys by itself: every step below is a command you run on the server.
+
+An image built this way always keeps search engines out, so the claims that are
+still waiting do not stop it. Book a demo shows its page but takes no booking,
+as on any built site.
+
+The server needs Docker with the compose plugin and git. Its Cloudflare tunnel
+(or a web server) holds the certificate.
+
+**First time**
+
+1. Clone this repository on the server and go into it.
+2. `cp deploy/.env.example deploy/.env`, then set `WEBSITE_URL` to the site's
+   `https://` address and `WEBSITE_PORT` to a free port.
+3. `sh deploy/deploy.sh`. It builds the image from the checked-out commit,
+   starts it, and waits until a page answers.
+4. Send the address to `http://127.0.0.1:<WEBSITE_PORT>`. In a Cloudflare
+   tunnel's `config.yml` that is one entry above the last, catch-all one:
+
+   ```yaml
+   - hostname: website.staging.example.test
+     service: http://127.0.0.1:3300
+   ```
+
+   For Caddy it is
+   `website.staging.example.test { reverse_proxy 127.0.0.1:3300 }`.
+   The container listens on loopback only, so nothing reaches it any other way.
+5. Point the address's DNS at the tunnel or the server.
+
+**Update**
+
+```sh
+git pull
+```
+
+```sh
+sh deploy/deploy.sh
+```
+
+If the new container does not come up healthy, the script starts the previous
+image again and exits with an error. `deploy/deploys.log` keeps one line for
+each deploy.
+
+**Go back**
+
+```sh
+sh deploy/deploy.sh rollback
+```
 
 ## Launch settings
 

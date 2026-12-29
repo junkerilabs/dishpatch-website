@@ -46,3 +46,7 @@ next-env.d.ts
 
 # the picture run: logs, raw screenshots, its local sign-ins
 /.shots/
+
+# deploys on the server
+!deploy/.env.example
+/deploy/deploys.log
