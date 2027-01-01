@@ -22,7 +22,6 @@ const SITE = "namche-kitchen";
 const PHONE = { phone: true, width: 390, height: 800 };
 
 export const SHOTS: Shot[] = [
-  { name: "store-home", site: SITE, path: "/", width: 1280, height: 820 },
   {
     name: "store-menu",
     site: SITE,

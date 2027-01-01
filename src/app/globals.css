@@ -21,7 +21,6 @@
   --font-sans: var(--font-red-hat-text), ui-sans-serif, system-ui, sans-serif;
   --font-display:
     var(--font-red-hat-display), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   /* One layout switch, as on the boards: phone up to 700 px, desktop above. */
   --breakpoint-md: 701px;
 }
@@ -79,6 +78,8 @@
     font-weight: 800;
     letter-spacing: -0.025em;
     line-height: 1.08;
+    /* No heading ends on a line with one word alone. */
+    text-wrap: balance;
   }
   .h1 {
     font-size: clamp(34px, 4.4vw, 56px);
@@ -89,10 +90,11 @@
   .lead {
     font-size: clamp(17px, 1.5vw, 19px);
     color: var(--color-ink2);
+    text-wrap: pretty;
   }
   .m {
-    font-family: var(--font-mono);
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
   .eb {
     font-size: 12px;

@@ -213,7 +213,7 @@ Before: “Add the domain in the admin.”
 ### what-it-is
 
 - “Online ordering on your own website.”
-- “Heyord builds an independent restaurant its own website with pickup and delivery ordering, a rewards programme, and a live list of orders for the kitchen.”
+- “Heyord builds an independent restaurant its own website with pickup and delivery ordering, a rewards program, and a live list of orders for the kitchen.”
 - “A site your guests can order from”
 - “Every order in one list”
 - “Rewards and promo codes that bring guests back”
@@ -353,7 +353,7 @@ Checked in: docs/dishpatch-build/README.md in makalu-web/frontend-next, section 
 - “You run it.”
 - “We design the site around your restaurant and hand it over ready to take orders.”
 - “We design and build it”
-- “From your menu, your photos and your brand colour, on your own domain name.”
+- “From your menu, your photos and your brand color, on your own domain name.”
 - “You see it before it goes live.”
 - “Designed and built for your restaurant by Heyord, on your own domain name.”
 - “Do I build the website myself?”
