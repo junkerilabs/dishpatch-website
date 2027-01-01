@@ -99,6 +99,74 @@ test.describe("home: opening and ordering", () => {
   });
 });
 
+test("the price, Book a demo and See pricing show without scrolling", async ({
+  page,
+  isMobile,
+}) => {
+  if (isMobile) await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto("/");
+  const main = page.getByRole("main");
+  for (const part of [
+    main
+      .getByText("from $149 a month for early adopters", { exact: false })
+      .first(),
+    main.getByRole("link", { name: "Book a demo" }).first(),
+    main.getByRole("link", { name: "See pricing" }).first(),
+  ])
+    await expect(part).toBeInViewport({ ratio: 1 });
+});
+
+test.describe("the bar at the bottom of a phone", () => {
+  const bar = (page: import("@playwright/test").Page) =>
+    page.getByRole("navigation", { name: "Pricing and demo" });
+
+  test("stays away from the opening, shows after it, and never covers the closing call", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, "phones only");
+    for (const width of [360, 390]) {
+      await page.setViewportSize({ width, height: 740 });
+      await page.goto("/");
+      await expect(bar(page)).not.toBeInViewport();
+      await page.evaluate(() =>
+        document
+          .querySelector("#cost")
+          ?.scrollIntoView({ behavior: "instant" }),
+      );
+      // A phone rounds the last part of a pixel away, so not quite all of it.
+      await expect(bar(page)).toBeInViewport({ ratio: 0.98 });
+      await expect(
+        bar(page).getByRole("link", { name: "See pricing" }),
+      ).toHaveAttribute("href", "/pricing");
+      for (const link of await bar(page).getByRole("link").all()) {
+        const box = await link.boundingBox();
+        expect(box?.height).toBeGreaterThanOrEqual(44);
+      }
+      await page.evaluate(() =>
+        window.scrollTo({
+          top: document.body.scrollHeight,
+          behavior: "instant",
+        }),
+      );
+      // At the end of the page the bar stays where its part of the page ends.
+      const closing = await page
+        .getByRole("heading", { name: "See it running before you decide" })
+        .boundingBox();
+      const last = await bar(page).boundingBox();
+      expect((last?.y ?? 0) + (last?.height ?? 0)).toBeLessThan(
+        closing?.y ?? 0,
+      );
+    }
+  });
+
+  test("is not there on a wide screen", async ({ page, isMobile }) => {
+    test.skip(isMobile, "wide screens only");
+    await page.goto("/");
+    await expect(bar(page)).toBeHidden();
+  });
+});
+
 test.describe("the phone menu", () => {
   test.beforeEach(async ({ page, isMobile }) => {
     test.skip(!isMobile, "the menu button shows only at phone width");

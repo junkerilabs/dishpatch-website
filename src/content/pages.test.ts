@@ -38,7 +38,7 @@ describe("each page's title and description", () => {
 
   it("the pricing description takes its prices from the shared prices", () => {
     expect(PAGES.pricing.description).toBe(
-      "Start with no monthly fee and $1.00 per card order, paid by the guest. Or pay a flat $149 a month, or $139 a month paid yearly.",
+      "Start with no monthly fee and $1.00 per card order, paid by the guest. Or pay a flat $149 a month as an early adopter.",
     );
   });
 

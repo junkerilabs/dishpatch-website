@@ -1,7 +1,16 @@
 import type { FaqItem } from "@/components/faq";
-import { ORDER_FEE_CENTS, price, SETUP_FEE_CENTS, usd } from "@/lib/pricing";
+import {
+  FLAT_PLAN_NAMES,
+  ORDER_FEE_CENTS,
+  price,
+  SETUP_CENTS,
+  type SetupPrices,
+  setupFeeCents,
+  setupPlanNames,
+  usd,
+} from "@/lib/pricing";
 
-type Prices = { orderFeeCents: number; setupFeeCents: number };
+type Prices = { orderFeeCents: number; setup: SetupPrices };
 
 /**
  * "About the bill" on the pricing page. The prices inside the questions and
@@ -10,14 +19,14 @@ type Prices = { orderFeeCents: number; setupFeeCents: number };
  */
 export function pricingFaq({
   orderFeeCents = ORDER_FEE_CENTS,
-  setupFeeCents = SETUP_FEE_CENTS,
+  setup = SETUP_CENTS,
 }: Partial<Prices> = {}): FaqItem[] {
+  const { withFee, without } = setupPlanNames(setup);
   return [
     {
       id: "faq-order-fee",
       question: `Who pays the ${usd(orderFeeCents)} order fee?`,
-      answer:
-        "On Pay per order, the guest. It shows as a service fee line at checkout on orders paid by card; cash orders carry none. On the Monthly and Annual plans there is no order fee, so your guests see no service fee at all.",
+      answer: `On Pay per order, the guest. It shows as a service fee line at checkout on orders paid by card; cash orders carry none. On ${FLAT_PLAN_NAMES} there is no order fee, so your guests see no service fee at all.`,
     },
     {
       id: "faq-switch-plan",
@@ -27,9 +36,8 @@ export function pricingFaq({
     },
     {
       id: "faq-set-up-fee",
-      question: `What does the ${price(setupFeeCents)} set-up fee cover?`,
-      answer:
-        "We open your account, build your website and set everything up with you: menu, payouts, domain and kitchen printer. It is charged once, on the Monthly and Annual plans. Pay per order has no set-up fee.",
+      question: `What does the ${price(setupFeeCents(setup))} set-up fee cover?`,
+      answer: `We open your account, build your website and set everything up with you: menu, payouts, domain and kitchen printer. It is charged once, on ${withFee}. The same work is done on ${without}, with no set-up fee.`,
     },
     {
       id: "faq-get-account",

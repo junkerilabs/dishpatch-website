@@ -47,6 +47,13 @@ export const CONTACT_EMAIL: string | null = null;
  */
 export const SHOW_COST_STRIP: boolean = false;
 
+/**
+ * A live sample restaurant where an owner can place a test order. None exists
+ * yet, so the opening shows no "See a live sample" button. Put its address here
+ * and in ALLOWED_EXTERNAL (scripts/check-links.ts) and the button shows.
+ */
+export const LIVE_SAMPLE_HREF: string | null = null;
+
 /** The pricing page. */
 export const PRICING_HREF: string | null = "/pricing";
 

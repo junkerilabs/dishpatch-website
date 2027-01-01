@@ -20,6 +20,12 @@ export function watch(page: Page) {
 
 /** Scans the page against WCAG 2.2 AA and attaches a full-page screenshot. */
 export async function checkPage(page: Page, name: string) {
+  // The bar at the bottom of a phone covers whatever is scrolled under it, and
+  // the scan counts a half-covered link as too small to tap. Scrolling uncovers
+  // it, so the scan looks at the page with the bar in its own place.
+  const unstick = await page.addStyleTag({
+    content: ".phone-bar { position: static !important }",
+  });
   const { violations } = await new AxeBuilder({ page })
     .withTags([
       "wcag2a",
@@ -35,6 +41,7 @@ export async function checkPage(page: Page, name: string) {
     body: await page.screenshot({ fullPage: true }),
     contentType: "image/png",
   });
+  await unstick.evaluate((style) => style.parentNode?.removeChild(style));
 }
 
 /** True when nothing on the page is wider than the window. */

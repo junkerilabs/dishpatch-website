@@ -16,6 +16,7 @@
 // contract on 2026-12-23, and Jira card DWEB-22, checked against the contract
 // on 2026-12-24. Anything neither of them covers is marked "waiting".
 
+import { FLAT_PLAN_NAMES, OFFER_ANNUAL } from "../lib/pricing.ts";
 import { SHOW_COST_STRIP, SITE_NAME } from "./site.ts";
 
 export type ClaimStatus =
@@ -49,7 +50,9 @@ const DECIDED = `${BRIEF}, section 3 “Decisions Manish has made”`;
 const PLAN = "docs/DISHPATCH_UI_PLAN.md in makalu-web/frontend-next, section 6";
 const CARD =
   "Jira DWEB-22, checked against the backend's contract on 2026-12-24";
-const PRICES = `src/lib/pricing.ts. Prices decided by Manish; fees as seeded in the backend (${HAS}, Fees)`;
+const CHECKLIST =
+  "Manish’s checklist for the website and his messages after it, January 1, 2027";
+const PRICES = `src/lib/pricing.ts. Prices from ${CHECKLIST}; fees as seeded in the backend (${HAS}, Fees)`;
 const NOT_CHECKED =
   "A check against the running backend and the new storefront. Neither the brief nor DWEB-22 covers it.";
 
@@ -194,8 +197,9 @@ export const CLAIMS: Claim[] = [
       "Open orders from every location, new ones first, in a browser or on a tablet by the pass.",
       "Every open order in one list, from new to out for delivery, in a browser or on a tablet.",
       "Do I have to change my point of sale?",
-      `${SITE_NAME} does not plug into your till.`,
-      "Orders arrive in the live orders list in a browser or on a tablet, and the ticket prints on a kitchen printer.",
+      "Keep your current POS.",
+      "Keep the POS you already have: there is nothing to rip out or replace.",
+      "Orders arrive in a browser or on a tablet, and the ticket prints in the kitchen.",
     ],
   },
   {
@@ -422,20 +426,27 @@ export const CLAIMS: Claim[] = [
           ]
         : []),
       "Start with no monthly fee.",
-      "Nothing to pay each month and nothing to pay up front.",
+      "Website, online ordering and rewards from $# a month for early adopters.",
+      "No #% guest fee.",
+      "Nothing to pay each month, and no contract.",
+      "You pay the set-up once.",
+      "Your guest pays a $# service fee on a card order",
+      "#% + #¢ card processing, charged by Stripe, on each plan.",
       "The $# is added to the guest’s bill as a service fee on card orders.",
       "Cash orders carry no fee and no card processing.",
       "Or pay a flat price, with no order fee",
       "#% + #¢ card processing",
       "No order fee for you or your guests",
-      "$# less a year than paying monthly",
+      ...(OFFER_ANNUAL ? ["$# less a year than paying monthly"] : []),
+      "$# a month after the early adopter offer ends.",
+      "Early adopters keep $# for as long as they stay.",
+      "Monthly is counted at the early adopter price.",
       "Card processing is Stripe’s charge on card payments, the same on every plan, taken before the payout reaches your bank.",
       "Additional card processing fees may apply.",
-      "On Pay per order the guest also pays a $# service fee at checkout.",
       "Who pays the $# order fee?",
       "On Pay per order, the guest.",
       "It shows as a service fee line at checkout on orders paid by card; cash orders carry none.",
-      "On the Monthly and Annual plans there is no order fee, so your guests see no service fee at all.",
+      `On ${FLAT_PLAN_NAMES} there is no order fee, so your guests see no service fee at all.`,
     ],
   },
   {
@@ -452,13 +463,12 @@ export const CLAIMS: Claim[] = [
   {
     id: "switching-plans",
     status: "waiting",
-    source: `${HAS}, Fees and Platform: a flat plan gives a location its own fee tier, set by an operator`,
+    source: `${HAS}, Fees and Platform: a flat plan gives a location its own fee tier, set by an operator. In the backend a plan’s price is “per location and billing period” and each location has its own subscription (Plan.java, V427), read on 2027-01-01`,
     waitsFor:
       "Manish to confirm the terms: switching at any time, stopping Monthly at any time, and one plan for each location.",
     says: [
       "Switch when it pays to.",
-      "The way to begin.",
-      "Switch to Monthly or Annual whenever you like.",
+      `Switch to ${FLAT_PLAN_NAMES.replace(" and ", " or ")} whenever you like.`,
       "Billed each month.",
       "Stop whenever you like.",
       "Can I start on Pay per order and switch later?",
@@ -467,6 +477,7 @@ export const CLAIMS: Claim[] = [
       "I have several locations.",
       "What do I pay?",
       "Each location is on its own plan, and they do not have to match.",
+      "Prices are for one location, and each location is on its own plan.",
     ],
   },
   {
@@ -476,12 +487,12 @@ export const CLAIMS: Claim[] = [
     waitsFor:
       "Manish to confirm how Annual and the set-up fee are billed until the backend has them.",
     says: [
-      "One year paid up front: $#.",
-      "The $# set-up fee is paid once and is not in these sums.",
+      ...(OFFER_ANNUAL ? ["One year paid up front: $#."] : []),
+      "The $# set-up fee on Pay per order is paid once and is not in these sums.",
       "What does the $# set-up fee cover?",
       "We open your account, build your website and set everything up with you: menu, payouts, domain and kitchen printer.",
-      "It is charged once, on the Monthly and Annual plans.",
-      "Pay per order has no set-up fee.",
+      "It is charged once, on Pay per order.",
+      `The same work is done on ${FLAT_PLAN_NAMES}, with no set-up fee.`,
     ],
   },
   {
@@ -491,10 +502,10 @@ export const CLAIMS: Claim[] = [
       "src/lib/pricing.ts: planCosts, lowestPlans, planVerdict and breakEvenOrders, each with unit tests",
     says: [
       "It depends on how many card orders you take.",
-      "On Pay per order your guests cover the cost; on the others you do.",
-      "At this volume Pay per order costs least, and none of it comes from you.",
+      `On Pay per order your guests cover the cost; on ${FLAT_PLAN_NAMES} you do.`,
+      "At this volume Pay per order costs least each month, and your guests pay all of it.",
       "At this volume a flat plan costs less in all than Pay per order once the $# your guests would pay in fees is counted, and their bill has no service fee on it.",
-      "A flat plan passes Pay per order at # card orders a month on Monthly and # on Annual.",
+      `Monthly passes Pay per order at # card orders a month${OFFER_ANNUAL ? ", and Annual at #" : ""}.`,
       "A flat plan costs less in all once the fees your guests pay in a month come to more than the plan.",
       "The table above shows where that point is.",
     ],
@@ -505,13 +516,23 @@ export const CLAIMS: Claim[] = [
     id: "marketplace-commission",
     status: "waiting",
     source: `${BRIEF}, section 3: the comparison’s three commission choices`,
-    waitsFor:
-      "Manish to confirm the figures and a public source for the range of commission and for the other charges.",
+    note: "One large app’s own price page lists the same three rates for delivery, with card processing inside, and a lower one for pickup (merchants.doordash.com/en-US/pricing, read on 2027-01-01).",
+    waitsFor: "Manish to confirm the figures.",
     says: [
-      "A marketplace app takes a commission on each order.",
-      "Some apps also charge for a tablet, for joining, or a higher rate on orders that came through an ad.",
       "On a marketplace the guest belongs to the app.",
       `A marketplace also brings new guests and drivers; ${SITE_NAME} is for the guests who already know your name.`,
+    ],
+  },
+  {
+    id: "typical-competitor",
+    status: "true",
+    source:
+      "The company’s own price page, www.owner.com/pricing, read on 2027-01-01: a monthly price, a restaurant fee and a guest fee on each order, as in COMPETITOR in src/lib/pricing.ts, with set-up included. It is not named on the site",
+    note: "Its price page does not give a card processing rate. The page counts the same rate as ours and says so.",
+    says: [
+      "$# a month and #% of sales",
+      "Every order is counted as a card order, with the same card processing rate outside the marketplace.",
+      "The typical competitor is a company that builds restaurant websites, at its published price on January #, #, when its guests also paid #%.",
     ],
   },
   {
@@ -519,17 +540,18 @@ export const CLAIMS: Claim[] = [
     status: "waiting",
     source: `${BRIEF}, section 3: the two “ads and promotions” options above “None” are placeholders`,
     waitsFor: "Manish to confirm the two figures.",
-    says: ["Ads and promotions, #%"],
+    says: ["What you spend on its ads"],
   },
   {
     id: "comparison-sums",
     status: "true",
     source:
-      "src/lib/pricing.ts: dishpatchKeepsCents, marketplaceKeepsCents and dishpatchAdvantageCents, each with unit tests",
+      "src/lib/pricing.ts: monthColumns and ordersToCoverMonthly, each with unit tests",
     says: [
-      "What a $# order leaves you",
-      `That is $# more from every $# card order, on any ${SITE_NAME} plan.`,
-      "Tax and tip are left out to keep the sums short.",
+      "What a month of orders costs you",
+      "At #% marketplace commission and a $# order, the Monthly plan at the early adopter price of $# pays for itself in about # orders a month.",
+      "At # orders it leaves you $# more each month than the marketplace.",
+      "Tax and tip are left out.",
     ],
   },
 
@@ -567,9 +589,12 @@ export const NOT_CLAIMS: { why: string; says: string[] }[] = [
     says: [
       "Rewards and promo codes",
       "Commission you pay a marketplace",
-      "If you spend this on its ads and promotions",
-      `On your ${SITE_NAME} site`,
-      "On a marketplace app",
+      "You pay in a month",
+      "Guests pay in fees",
+      `${SITE_NAME}, Pay per order`,
+      "Guests pay the order fee",
+      "Commission on each order",
+      "set by the app",
       "Set hours and switch on",
       "Then take orders.",
       "Link to this question",
@@ -585,7 +610,10 @@ export const NOT_CLAIMS: { why: string; says: string[] }[] = [
   {
     why: "A call to act or a pointer to another part of the site.",
     says: [
-      "Set what you pay and compare.",
+      "Put in your own month and compare.",
+      "Everything in each plan",
+      "Choose Pay per order",
+      "See pricingBook a demo",
       "Reach out to get set up",
       "Not answered here?",
       "Ask on a call.",
@@ -603,6 +631,8 @@ export const NOT_CLAIMS: { why: string; says: string[] }[] = [
     why: "It says what this page or form is doing, not what the product does.",
     says: [
       "You cannot book a call here yet.",
+      "This is an example month.",
+      "Changing it needs JavaScript.",
       "No call is booked from this page yet",
       "This page shows your call right after you book it.",
       "Pick a day and time on the Book a demo page.",

@@ -40,8 +40,8 @@ test.describe("book a demo, on a built site", () => {
     page,
   }) => {
     await page.goto("/pricing");
-    await page.getByRole("link", { name: "Choose Annual" }).click();
-    await expect(page).toHaveURL("/demo?plan=annual");
+    await page.getByRole("link", { name: "Choose Monthly" }).click();
+    await expect(page).toHaveURL("/demo?plan=monthly");
   });
 
   test("every call to action on the home and pricing pages leads to Book a demo", async ({
@@ -50,7 +50,7 @@ test.describe("book a demo, on a built site", () => {
     for (const path of ["/", "/pricing"]) {
       await page.goto(path);
       const demoLinks = page.getByRole("link", {
-        name: /^(Book a demo|Reach out to get set up|Start on Pay per order|Choose Monthly|Choose Annual)$/,
+        name: /^(Book a demo|Reach out to get set up|Start on Pay per order|Choose Pay per order|Choose Monthly)$/,
       });
       const hrefs = await demoLinks.evaluateAll((links) =>
         links.map((link) => link.getAttribute("href")),

@@ -1,85 +1,72 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { SITE_NAME } from "../src/content/site.ts";
-import { checkPage, fitsWidth, pressTab, watch } from "./support.ts";
+import { checkPage, fitsWidth, watch } from "./support.ts";
 
-test.describe("home: the marketplace comparison", () => {
-  test("opens on 25% commission and no ads, and passes the accessibility scan", async ({
+const column = (page: Page, id: string) =>
+  page.locator(`#cost [data-column="${id}"]`);
+
+test.describe("home: what it costs", () => {
+  test("answers what it costs with nothing to click, and passes the accessibility scan", async ({
     page,
   }) => {
     const problems = watch(page);
     await page.goto("/#cost");
     const section = page.locator("#cost");
     await expect(
-      section.getByRole("heading", { name: "What a $40 order leaves you" }),
+      section.getByRole("heading", { name: `What ${SITE_NAME} costs` }),
     ).toBeVisible();
-    await expect(section.getByRole("radio", { name: "25%" })).toBeChecked();
-    await expect(section.getByRole("radio", { name: "None" })).toBeChecked();
     await expect(
-      section.getByText("You keep$38.54").filter({ visible: true }),
-    ).toHaveCount(1);
-    await expect(
-      section.getByText("You keep$30.00").filter({ visible: true }),
-    ).toHaveCount(1);
-    await expect(
-      section
-        .getByText("That is $8.54 more from every $40 card order")
-        .filter({ visible: true }),
-    ).toHaveCount(1);
-    // Only one marketplace receipt and one sentence show at a time.
-    await expect(
-      section
-        .getByRole("heading", { name: "On a marketplace app" })
-        .filter({ visible: true }),
-    ).toHaveCount(1);
-    await expect(
-      section.getByText(/^That is/).filter({ visible: true }),
-    ).toHaveCount(1);
+      section.getByText("Prices are for one location.", { exact: false }),
+    ).toBeVisible();
+    for (const [plan, texts] of Object.entries({
+      payPerOrder: ["$0 a month", "$1.00 service fee", "$500 set-up, once"],
+      monthly: [
+        "$149 a month",
+        "Early adopter price",
+        "$199 a month after the early adopter offer ends.",
+        "No set-up fee",
+      ],
+    }))
+      for (const text of texts)
+        await expect(section.locator(`[data-plan="${plan}"]`)).toContainText(
+          text,
+        );
+
+    await expect(section.getByRole("status")).toHaveText(
+      "At 25% marketplace commission and a $40 order, the Monthly plan at the early adopter price of $149 pays for itself in about 18 orders a month. At 300 orders it leaves you $2,413 more each month than the marketplace.",
+    );
+    await expect(column(page, "monthly")).toContainText(
+      "You pay in a month$587",
+    );
+    await expect(column(page, "competitor")).toContainText(
+      "Guests pay in fees$600",
+    );
+    await expect(column(page, "marketplace")).toContainText(
+      "You pay in a month$3,000",
+    );
     expect(await fitsWidth(page)).toBe(true);
-    await checkPage(page, "home-comparison");
+    await checkPage(page, "home-cost");
     expect(problems).toEqual([]);
   });
 
-  test("every pair of choices shows its own receipt and sentence", async ({
-    page,
-  }) => {
+  test("another month works out all four columns again", async ({ page }) => {
     await page.goto("/#cost");
     const section = page.locator("#cost");
-    const expected: Record<string, [string, string]> = {
-      "15%|None": ["$34.00", "$4.54"],
-      "15%|5%": ["$32.00", "$6.54"],
-      "15%|10%": ["$30.00", "$8.54"],
-      "25%|None": ["$30.00", "$8.54"],
-      "25%|5%": ["$28.00", "$10.54"],
-      "25%|10%": ["$26.00", "$12.54"],
-      "30%|None": ["$28.00", "$10.54"],
-      "30%|5%": ["$26.00", "$12.54"],
-      "30%|10%": ["$24.00", "$14.54"],
-    };
-    const commission = section.getByRole("group", {
-      name: "Commission you pay a marketplace",
-    });
-    const ads = section.getByRole("group", {
-      name: "If you spend this on its ads and promotions",
-    });
-    for (const [pair, [keeps, more]] of Object.entries(expected)) {
-      const [rate, spend] = pair.split("|");
-      await commission.getByRole("radio", { name: rate, exact: true }).check();
-      await ads.getByRole("radio", { name: spend, exact: true }).check();
-      const receipt = section
-        .locator("[data-a][data-b]")
-        .filter({ visible: true })
-        .filter({ hasText: "On a marketplace app" });
-      await expect(receipt).toHaveCount(1);
-      await expect(receipt).toContainText(`You keep${keeps}`);
-      await expect(
-        section.getByText(/^That is/).filter({ visible: true }),
-      ).toHaveText(
-        `That is ${more} more from every $40 card order, on any ${SITE_NAME} plan.`,
-      );
-    }
+    await section.getByLabel("Orders a month").fill("100");
+    await section.getByLabel("Average order ($)").fill("20");
+    await section.getByRole("radio", { name: "15%" }).check();
+    for (const [id, pays] of Object.entries({
+      monthly: "$237",
+      payPerOrder: "$88",
+      competitor: "$437",
+      marketplace: "$300",
+    }))
+      await expect(column(page, id)).toContainText(`You pay in a month${pays}`);
+    await expect(column(page, "monthly")).toContainText("Plan$149");
+    await expect(column(page, "payPerOrder")).toContainText("Set-up, once$500");
   });
 
-  test("the arrow keys change the choice and the result is announced", async ({
+  test("the arrow keys change the commission and the result is announced", async ({
     page,
   }) => {
     await page.goto("/#cost");
@@ -87,41 +74,25 @@ test.describe("home: the marketplace comparison", () => {
     await section.getByRole("radio", { name: "25%" }).focus();
     await page.keyboard.press("ArrowRight");
     await expect(section.getByRole("radio", { name: "30%" })).toBeChecked();
-    await expect(section.getByRole("status")).toHaveText(
-      `At 30% commission and no ads and promotions, a marketplace app leaves you $28.00. Your ${SITE_NAME} site leaves you $38.54, which is $10.54 more.`,
+    await expect(section.getByRole("status")).toContainText(
+      "At 30% marketplace commission and a $40 order, the Monthly plan at the early adopter price of $149 pays for itself in about 15 orders a month.",
     );
-    await pressTab(page);
-    await page.keyboard.press("ArrowRight");
-    await expect(
-      section.getByRole("radio", { name: "5%", exact: true }),
-    ).toBeChecked();
-    await expect(
-      section.getByText("You keep$26.00").filter({ visible: true }),
-    ).toHaveCount(1);
   });
 
-  test("the default reads, and the choices work, with script switched off", async ({
+  test("the prices and the example month read with script switched off", async ({
     browser,
   }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
     await page.goto("/#cost");
-    const section = page.locator("#cost");
-    await expect(
-      section.getByText("You keep$30.00").filter({ visible: true }),
-    ).toHaveCount(1);
-    await expect(
-      section
-        .getByText("That is $8.54 more from every $40 card order")
-        .filter({ visible: true }),
-    ).toHaveCount(1);
-    await section.getByRole("radio", { name: "15%" }).check();
-    await expect(
-      section.getByText("You keep$34.00").filter({ visible: true }),
-    ).toHaveCount(1);
-    await expect(
-      section.getByText("You keep$30.00").filter({ visible: true }),
-    ).toHaveCount(0);
+    await expect(column(page, "monthly")).toContainText(
+      "You pay in a month$587",
+    );
+    // getByText does not look inside <noscript>.
+    await expect(page.locator("#cost noscript p")).toBeVisible();
+    await expect(page.locator("#cost noscript p")).toContainText(
+      "This is an example month.",
+    );
     await context.close();
   });
 
@@ -137,14 +108,16 @@ test.describe("home: the marketplace comparison", () => {
       .click();
     await expect(page).toHaveURL(/#cost$/);
     await expect(
-      page.getByRole("heading", { name: "What a $40 order leaves you" }),
+      page.getByRole("heading", { name: `What ${SITE_NAME} costs` }),
     ).toBeInViewport();
   });
 
-  test("no marketplace is named anywhere on the page", async ({ page }) => {
+  test("no marketplace or competitor is named anywhere on the page", async ({
+    page,
+  }) => {
     await page.goto("/");
     expect(await page.locator("body").innerText()).not.toMatch(
-      /doordash|uber ?eats|grubhub|postmates|seamless|deliveroo/i,
+      /doordash|uber ?eats|grubhub|postmates|seamless|deliveroo|owner\.com|chownow/i,
     );
   });
 });

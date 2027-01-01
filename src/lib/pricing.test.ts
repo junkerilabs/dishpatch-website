@@ -8,22 +8,30 @@ import {
   count,
   DEFAULT_ADS_PERCENT,
   DEFAULT_COMMISSION_PERCENT,
+  DEFAULT_MONTH,
   DEFAULT_ORDER_VOLUME,
   dishpatchAdvantageCents,
   dishpatchKeepsCents,
+  earlyPriceNote,
+  FLAT_PLAN_NAMES,
   lowestPlans,
   marketplaceKeepsCents,
   minus,
+  monthColumns,
   ORDER_FEE_CENTS,
   ORDER_VOLUMES,
+  ordersToCoverMonthly,
   PLAN_CENTS,
+  PLANS_ON_OFFER,
   PROCESSING_LABEL,
   planCosts,
   planVerdict,
   price,
   processingFeeCents,
-  SAMPLE_ORDER_CENTS,
-  SETUP_FEE_CENTS,
+  SETUP_CENTS,
+  setupFeeCents,
+  setupLine,
+  setupPlanNames,
   usd,
 } from "./pricing";
 
@@ -32,18 +40,31 @@ describe("the decided prices", () => {
     expect(usd(ORDER_FEE_CENTS)).toBe("$1.00");
   });
 
-  it("Monthly is $149 and Annual is $139 a month", () => {
+  it("Monthly is $149 a month, for early adopters, and $199 after that offer", () => {
     expect(price(PLAN_CENTS.monthly)).toBe("$149");
-    expect(price(PLAN_CENTS.annual)).toBe("$139");
+    expect(earlyPriceNote()).toBe(
+      "$199 a month after the early adopter offer ends. Early adopters keep $149 for as long as they stay.",
+    );
+    expect(earlyPriceNote(14900, null)).toBeNull();
   });
 
-  it("Annual is $1,668 a year, $120 less than paying monthly", () => {
-    expect(price(annualTotalCents())).toBe("$1,668");
-    expect(price(annualSavingCents())).toBe("$120");
+  it("Annual is not on offer, and its sums still work for when it is", () => {
+    expect(PLANS_ON_OFFER).toEqual(["payPerOrder", "monthly"]);
+    expect(FLAT_PLAN_NAMES).toBe("Monthly");
+    const plans = { monthly: 10000, annual: 9000 };
+    expect(price(annualTotalCents(plans))).toBe("$1,080");
+    expect(price(annualSavingCents(plans))).toBe("$120");
   });
 
-  it("set-up is $99", () => {
-    expect(price(SETUP_FEE_CENTS)).toBe("$99");
+  it("set-up is $500 on Pay per order and nothing on Monthly", () => {
+    expect(SETUP_CENTS).toEqual({ payPerOrder: 50000, monthly: 0, annual: 0 });
+    expect(price(setupFeeCents())).toBe("$500");
+    expect(setupLine(SETUP_CENTS.payPerOrder)).toBe("$500 set-up, once");
+    expect(setupLine(SETUP_CENTS.monthly)).toBe("No set-up fee");
+    expect(setupPlanNames()).toEqual({
+      withFee: "Pay per order",
+      without: "Monthly",
+    });
   });
 
   it("card processing is 2.9% + 30 cents", () => {
@@ -64,18 +85,18 @@ describe("the decided prices", () => {
 
 describe("what a $40 order leaves", () => {
   it("card processing on $40.00 is $1.46", () => {
-    expect(processingFeeCents(SAMPLE_ORDER_CENTS)).toBe(146);
+    expect(processingFeeCents(DEFAULT_MONTH.orderCents)).toBe(146);
   });
 
   it("leaves $38.54 on the owner's own site", () => {
-    expect(usd(dishpatchKeepsCents(SAMPLE_ORDER_CENTS))).toBe("$38.54");
+    expect(usd(dishpatchKeepsCents(DEFAULT_MONTH.orderCents))).toBe("$38.54");
   });
 
   it("leaves $30.00 at 25% commission with no ads, $8.54 less", () => {
-    expect(usd(marketplaceKeepsCents(SAMPLE_ORDER_CENTS, 25, 0))).toBe(
+    expect(usd(marketplaceKeepsCents(DEFAULT_MONTH.orderCents, 25, 0))).toBe(
       "$30.00",
     );
-    expect(usd(dishpatchAdvantageCents(SAMPLE_ORDER_CENTS, 25, 0))).toBe(
+    expect(usd(dishpatchAdvantageCents(DEFAULT_MONTH.orderCents, 25, 0))).toBe(
       "$8.54",
     );
   });
@@ -95,10 +116,10 @@ describe("what a $40 order leaves", () => {
     "%i%% commission and %i%% ads leaves %s, %s less",
     (commission, ads, keeps, more) => {
       expect(
-        usd(marketplaceKeepsCents(SAMPLE_ORDER_CENTS, commission, ads)),
+        usd(marketplaceKeepsCents(DEFAULT_MONTH.orderCents, commission, ads)),
       ).toBe(keeps);
       expect(
-        usd(dishpatchAdvantageCents(SAMPLE_ORDER_CENTS, commission, ads)),
+        usd(dishpatchAdvantageCents(DEFAULT_MONTH.orderCents, commission, ads)),
       ).toBe(more);
     },
   );
@@ -135,18 +156,17 @@ describe("sums use whole cents", () => {
 });
 
 describe("which plan costs least", () => {
-  it("a flat plan passes Pay per order at 149 card orders on Monthly and 139 on Annual", () => {
+  it("Monthly passes Pay per order at 149 card orders", () => {
     expect(breakEvenOrders("monthly")).toBe(149);
-    expect(breakEvenOrders("annual")).toBe(139);
   });
 
   it("at 60 orders Pay per order is lowest", () => {
     expect(lowestPlans(60)).toEqual(["payPerOrder"]);
   });
 
-  it("at 150 and 400 orders Annual is lowest", () => {
-    expect(lowestPlans(150)).toEqual(["annual"]);
-    expect(lowestPlans(400)).toEqual(["annual"]);
+  it("at 150 and 400 orders Monthly is lowest", () => {
+    expect(lowestPlans(150)).toEqual(["monthly"]);
+    expect(lowestPlans(400)).toEqual(["monthly"]);
   });
 
   it("the table for 150 orders matches the board", () => {
@@ -160,8 +180,7 @@ describe("which plan costs least", () => {
       ]),
     ).toEqual([
       ["payPerOrder", "$0.00", "$150.00", "$150.00", false],
-      ["monthly", "$149.00", "$0.00", "$149.00", false],
-      ["annual", "$139.00", "$0.00", "$139.00", true],
+      ["monthly", "$149.00", "$0.00", "$149.00", true],
     ]);
   });
 
@@ -169,19 +188,17 @@ describe("which plan costs least", () => {
     expect(planCosts(60).map((row) => usd(row.togetherCents))).toEqual([
       "$60.00",
       "$149.00",
-      "$139.00",
     ]);
     expect(planCosts(400).map((row) => usd(row.togetherCents))).toEqual([
       "$400.00",
       "$149.00",
-      "$139.00",
     ]);
   });
 
-  it("just around 139 orders: Pay per order below, a tie at, Annual above", () => {
-    expect(lowestPlans(138)).toEqual(["payPerOrder"]);
-    expect(lowestPlans(139)).toEqual(["payPerOrder", "annual"]);
-    expect(lowestPlans(140)).toEqual(["annual"]);
+  it("just around 149 orders: Pay per order below, a tie at, Monthly above", () => {
+    expect(lowestPlans(148)).toEqual(["payPerOrder"]);
+    expect(lowestPlans(149)).toEqual(["payPerOrder", "monthly"]);
+    expect(lowestPlans(150)).toEqual(["monthly"]);
   });
 
   it("just around 149 orders: Monthly costs more than Pay per order below, the same at, less above", () => {
@@ -195,15 +212,89 @@ describe("which plan costs least", () => {
 
   it("says which costs least in a sentence, worked out from the prices", () => {
     expect(planVerdict(60)).toBe(
-      "At this volume Pay per order costs least, and none of it comes from you.",
+      "At this volume Pay per order costs least each month, and your guests pay all of it.",
     );
     expect(planVerdict(150)).toBe(
       "At this volume a flat plan costs less in all than Pay per order once the $150 your guests would pay in fees is counted, and their bill has no service fee on it.",
     );
     expect(planVerdict(400)).toContain("the $400 your guests would pay");
-    expect(planVerdict(139)).toContain(
-      "Pay per order and Annual cost the same",
+    expect(planVerdict(149)).toContain(
+      "Pay per order and Monthly cost the same",
     );
+  });
+});
+
+describe("a month of orders, four ways", () => {
+  const month = {
+    ...DEFAULT_MONTH,
+    commissionPercent: 25,
+    adsPercent: 0,
+  };
+  const columns = (change: Partial<typeof month> = {}) =>
+    Object.fromEntries(
+      monthColumns({ ...month, ...change }).map((column) => [
+        column.id,
+        column,
+      ]),
+    );
+
+  it("300 orders of $40 on Monthly cost the $149 plan and $438 card processing", () => {
+    expect(columns().monthly).toMatchObject({
+      planCents: 14900,
+      fromSalesCents: 0,
+      processingCents: 43800,
+      ownerCents: 58700,
+      guestCents: 0,
+      setupCents: 0,
+    });
+  });
+
+  it("on Pay per order guests pay $300, and the $500 set-up stays apart", () => {
+    expect(columns().payPerOrder).toMatchObject({
+      planCents: 0,
+      ownerCents: 43800,
+      guestCents: 30000,
+      setupCents: 50000,
+    });
+  });
+
+  it("the typical competitor takes $249 and $600 from the owner and $600 from guests", () => {
+    const { competitor } = columns();
+    expect(competitor.planCents + competitor.fromSalesCents).toBe(84900);
+    expect(competitor.ownerCents).toBe(84900 + 43800);
+    expect(competitor.guestCents).toBe(60000);
+  });
+
+  it("the marketplace takes its commission and ads, with card processing inside", () => {
+    expect(columns().marketplace).toMatchObject({
+      fromSalesCents: 300000,
+      processingCents: null,
+      ownerCents: 300000,
+      guestCents: null,
+      setupCents: null,
+    });
+    expect(columns({ adsPercent: 10 }).marketplace.ownerCents).toBe(420000);
+  });
+
+  it("no orders leaves only the plans", () => {
+    expect(
+      Object.values(columns({ orders: 0 })).map((c) => c.ownerCents),
+    ).toEqual([14900, 0, 24900, 0]);
+  });
+
+  it("Monthly is covered by 18 orders of $40 at 25%, and by more at 15%", () => {
+    expect(ordersToCoverMonthly(month)).toBe(18);
+    expect(ordersToCoverMonthly({ ...month, commissionPercent: 15 })).toBe(33);
+  });
+
+  it("a very small order saves nothing, so no number of them covers the plan", () => {
+    expect(
+      ordersToCoverMonthly({
+        orderCents: 200,
+        commissionPercent: 15,
+        adsPercent: 0,
+      }),
+    ).toBeNull();
   });
 });
 

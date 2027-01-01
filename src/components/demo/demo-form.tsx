@@ -6,9 +6,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { buttonClass } from "@/components/button";
 import {
-  LOCATION_CHOICES,
   ORDERS_TODAY_CHOICES,
-  PLAN_CHOICES,
   PLAN_UNSURE,
   planFromAddress,
 } from "@/content/demo-form";
@@ -32,15 +30,14 @@ const schema = z.object({
     .trim()
     .refine(
       (value) =>
-        value.replace(/\D/g, "").length >= 7 && /^[\d\s()+.-]+$/.test(value),
-      "Enter a mobile number we can reach you on.",
+        value === "" ||
+        (value.replace(/\D/g, "").length >= 7 && /^[\d\s()+.-]+$/.test(value)),
+      "Enter a mobile number we can reach you on, or leave it empty.",
     ),
-  locations: z.enum(LOCATION_CHOICES),
   ordersToday: z.enum(ORDERS_TODAY_CHOICES),
-  plan: z.enum(PLAN_CHOICES),
+  plan: z.string(),
   day: z.string({ error: "Pick a day." }).min(1, "Pick a day."),
   start: z.string({ error: "Pick a time." }).min(1, "Pick a time."),
-  productNews: z.boolean(),
 });
 type Values = z.infer<typeof schema>;
 
@@ -79,17 +76,16 @@ export function DemoForm({
       restaurant: "",
       email: "",
       mobile: "",
-      locations: LOCATION_CHOICES[0],
       ordersToday: ORDERS_TODAY_CHOICES[0],
       plan: PLAN_UNSURE,
       day: "",
       start: "",
-      productNews: false,
     },
     shouldFocusError: true,
   });
 
-  // The plan in mind is filled in when the owner came from a plan box.
+  // The plan whose button the owner pressed goes along with the booking. It is
+  // not asked: the form keeps to what the call needs.
   useEffect(() => {
     setValue("plan", planFromAddress(window.location.search));
   }, [setValue]);
@@ -162,7 +158,7 @@ export function DemoForm({
     </div>
   );
   const choice = (
-    name: "locations" | "ordersToday" | "plan",
+    name: "ordersToday",
     label: string,
     choices: readonly string[],
   ) => (
@@ -213,13 +209,9 @@ export function DemoForm({
       </div>
       <div className={pair}>
         {text("email", "Email", "email", "email")}
-        {text("mobile", "Mobile number", "tel", "tel")}
+        {text("mobile", "Mobile number (optional)", "tel", "tel")}
       </div>
-      <div className={pair}>
-        {choice("locations", "Locations", LOCATION_CHOICES)}
-        {choice("ordersToday", "Online orders today", ORDERS_TODAY_CHOICES)}
-      </div>
-      {choice("plan", "Plan you have in mind", PLAN_CHOICES)}
+      {choice("ordersToday", "Online orders today", ORDERS_TODAY_CHOICES)}
 
       <h2 className="mt-[6px] border-t border-line pt-4 text-[20px] font-bold">
         Pick a time{" "}
@@ -283,14 +275,6 @@ export function DemoForm({
         </>
       )}
 
-      <label className="flex min-h-[44px] cursor-pointer items-start gap-[10px] text-[15px]">
-        <input
-          type="checkbox"
-          className="mt-[2px] size-5 flex-none accent-ink"
-          {...register("productNews")}
-        />
-        Also send me occasional product news by email.
-      </label>
       {failure && (
         <p role="alert" className="err">
           {failure}

@@ -18,20 +18,39 @@ describe("Hero", () => {
     ).toBeInTheDocument();
   });
 
-  it("makes Book a demo the main button, and the only one", async () => {
+  it("says the price, no 5% guest fee and keep your POS", async () => {
+    const { Hero } = await import("./hero");
+    render(<Hero demoHref={null} />);
+    expect(
+      screen.getByText(
+        "Website, online ordering and rewards from $149 a month for early adopters. No commission. No 5% guest fee. Keep your current POS.",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("makes Book a demo the main button, with See pricing beside it", async () => {
     const { Hero } = await import("./hero");
     render(<Hero demoHref="/demo" />);
     const links = screen.getAllByRole("link");
-    expect(links).toHaveLength(1);
+    expect(links.map((link) => link.textContent)).toEqual([
+      "Book a demo",
+      "See pricing",
+    ]);
+    expect(links[1]).toHaveAttribute("href", "/pricing");
     expect(links[0]).toHaveAccessibleName("Book a demo");
     expect(links[0]).toHaveAttribute("href", "/demo");
     expect(links[0]).toHaveClass("btn-p", "btn-lg");
   });
 
-  it("does not link to a restaurant's site, because no live sample exists", async () => {
+  it("links to a live sample only when there is one", async () => {
     const { Hero } = await import("./hero");
-    render(<Hero demoHref="/demo" />);
-    expect(screen.queryByText(/see a restaurant/i)).toBeNull();
+    const { unmount } = render(<Hero demoHref="/demo" />);
+    expect(screen.queryByText(/live sample/i)).toBeNull();
+    unmount();
+    render(<Hero demoHref="/demo" sampleHref="https://sample.example.com" />);
+    expect(
+      screen.getByRole("link", { name: "See a live sample" }),
+    ).toHaveAttribute("href", "https://sample.example.com");
   });
 
   it("shows a cook at work in a kitchen, with no caption, and loads that photo first", async () => {

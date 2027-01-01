@@ -8,8 +8,9 @@ import {
   annualSavingCents,
   annualTotalCents,
   breakEvenOrders,
+  LATER_MONTHLY_CENTS,
   PLAN_CENTS,
-  SETUP_FEE_CENTS,
+  setupFeeCents,
 } from "./pricing";
 
 const FOLDERS = ["src/app", "src/components", "src/content"];
@@ -24,13 +25,14 @@ function sources(dir: string): string[] {
   });
 }
 
-/** The decided numbers, as digits someone might type: 149, 139, 1668 or 1,668, 120, 99. */
+/** The decided numbers, as digits someone might type: 149, 199, 500. */
 const decided = [
   PLAN_CENTS.monthly / 100,
   PLAN_CENTS.annual / 100,
   annualTotalCents() / 100,
   annualSavingCents() / 100,
-  SETUP_FEE_CENTS / 100,
+  (LATER_MONTHLY_CENTS ?? 0) / 100,
+  setupFeeCents() / 100,
   breakEvenOrders("monthly"),
   breakEvenOrders("annual"),
 ].flatMap((n) => [String(n), n.toLocaleString("en-US")]);
@@ -53,8 +55,8 @@ describe("no typed prices", () => {
       "a 25% commission",
       "2.9% +",
       "149 a month",
-      "1,668 a year",
-      "save 120",
+      "199 later",
+      "save 500",
     ])
       expect(text, text).toMatch(TYPED_PRICE);
   });
@@ -77,6 +79,8 @@ describe("no typed prices", () => {
       readFileSync(file, "utf8")
         .split("\n")
         .map((line, index) => ({ line, at: `${file}:${index + 1}` }))
+        // The logo's outline is a long row of numbers, none of them a price.
+        .filter(({ line }) => !/^\s*d="M/.test(line))
         .filter(({ line }) => TYPED_PRICE.test(line))
         .map(({ line, at }) => `${at} ${line.trim()}`),
     );
