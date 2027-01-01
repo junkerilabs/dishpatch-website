@@ -13,9 +13,6 @@ const PAGES = [
   "/blog/delivery-app-commission-cost",
   "/about",
   "/contact",
-  "/privacy",
-  "/terms",
-  "/partner-terms",
 ];
 
 /** What Tab should stop at: one stop per link, button, field or question, and one per set of choices. */

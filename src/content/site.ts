@@ -10,10 +10,10 @@
 export const SITE_NAME = "Heyord";
 
 /** What the social preview image says, for people who cannot see it. */
-export const SOCIAL_IMAGE_ALT = `${SITE_NAME}. Online ordering on your own website. No commission. A website, ordering and rewards for independent restaurants.`;
+export const SOCIAL_IMAGE_ALT = `${SITE_NAME}. Online ordering on your own website. No commission. A website, ordering and rewards for your restaurant.`;
 
 export const TAGLINE =
-  "A website, online ordering and rewards for independent restaurants, with no commission on food.";
+  "A website, online ordering and rewards for your restaurant, with no commission on food.";
 
 export type NavLink = { label: string; href: string };
 
@@ -33,26 +33,6 @@ export const FOOTER_LINKS: NavLink[] = [
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
-];
-
-/** The pages of terms, in a row at the foot of every page. Asked for by Manish on January 1, 2027. */
-export const LEGAL_LINKS: NavLink[] = [
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms and Conditions", href: "/terms" },
-  { label: "Partner Terms and Conditions", href: "/partner-terms" },
-];
-
-/** The day the three pages of terms last changed. Change it with any of them. */
-export const LEGAL_UPDATED = "2027-01-01";
-
-/**
- * The notice at the foot of every page, in Manish's words, with Facebook's
- * company by its name today. "May" is right as long as no pixel is on the
- * site: see docs/legal-pages.md before adding one.
- */
-export const FOOTER_NOTICE = [
-  "This website is not part of the Facebook website or of Meta Platforms, Inc. Furthermore, this website is in no way endorsed by Facebook. Facebook is a trademark of Meta Platforms, Inc.",
-  "We may use Google remarketing pixels or cookies on this website to re-engage with visitors and ensure we can reach them with relevant news and information in the future. Google may place our ads on third-party websites across the internet to communicate our message and reach the right people who have previously shown interest in our information.",
 ];
 
 /** Where "Book a demo" leads. */

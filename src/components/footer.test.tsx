@@ -20,7 +20,9 @@ describe("Footer", () => {
 
   it("has no link column when no page exists to link to", () => {
     render(<Footer links={[]} />);
-    expect(screen.queryByRole("navigation", { name: SITE_NAME })).toBeNull();
+    expect(screen.queryByRole("navigation")).toBeNull();
+    // Only the address to write to.
+    expect(screen.getAllByRole("link")).toHaveLength(1);
   });
 
   it("shows the address to write to", () => {
@@ -31,25 +33,8 @@ describe("Footer", () => {
     );
   });
 
-  it("links to the privacy page and both pages of terms, and not to a sign-in", () => {
-    render(<Footer />);
-    for (const [name, href] of [
-      ["Privacy Policy", "/privacy"],
-      ["Terms and Conditions", "/terms"],
-      ["Partner Terms and Conditions", "/partner-terms"],
-      ["Contact", "/contact"],
-    ])
-      expect(screen.getByRole("link", { name })).toHaveAttribute("href", href);
-    expect(screen.queryByText(/sign in/i)).toBeNull();
-  });
-
-  it("carries the notice about Facebook and Google, which says only what may happen", () => {
-    render(<Footer />);
-    expect(
-      screen.getByText(/not part of the Facebook website/),
-    ).toHaveTextContent("Facebook is a trademark of Meta Platforms, Inc.");
-    const google = screen.getByText(/Google remarketing/);
-    expect(google).toHaveTextContent(/^We may use Google remarketing pixels/);
-    expect(google).toHaveTextContent("Google may place our ads");
+  it("does not link to sign-in, privacy or terms pages", () => {
+    render(<Footer links={[{ label: "Pricing", href: "/pricing" }]} />);
+    expect(screen.queryByText(/sign in|privacy|terms/i)).toBeNull();
   });
 });

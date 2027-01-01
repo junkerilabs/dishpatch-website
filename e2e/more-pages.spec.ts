@@ -8,9 +8,6 @@ const PATHS = [
   "/blog",
   "/about",
   "/contact",
-  "/privacy",
-  "/terms",
-  "/partner-terms",
   ...Object.values(ARTICLES).map(articlePath),
 ];
 
@@ -27,15 +24,7 @@ for (const path of PATHS)
   });
 
 test("the footer leads to every new page", async ({ page }) => {
-  for (const name of [
-    "Calculator",
-    "Blog",
-    "About",
-    "Contact",
-    "Privacy Policy",
-    "Terms and Conditions",
-    "Partner Terms and Conditions",
-  ]) {
+  for (const name of ["Calculator", "Blog", "About", "Contact"]) {
     await page.goto("/");
     const link = page
       .getByRole("contentinfo")

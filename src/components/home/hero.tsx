@@ -63,9 +63,9 @@ export function Hero({
           </p>
         )}
         <p className="lead mt-5 max-w-[31em]">
-          {SITE_NAME} builds an independent restaurant its own website with
-          pickup and delivery ordering, a rewards program, and a live list of
-          orders for the kitchen. Guests pay you directly.
+          {SITE_NAME} builds your restaurant its own website with pickup and
+          delivery ordering, a rewards program, and a live list of orders for
+          the kitchen. Guests pay you directly.
         </p>
       </div>
       <div className="relative min-w-0 max-md:aspect-[5/4]">

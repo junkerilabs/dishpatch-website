@@ -15,9 +15,6 @@ const PAGES = [
   "/blog/phone-orders-with-fewer-mistakes",
   "/about",
   "/contact",
-  "/privacy",
-  "/terms",
-  "/partner-terms",
 ];
 
 test.beforeEach(({ isMobile }) => {
