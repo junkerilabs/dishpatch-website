@@ -477,7 +477,8 @@ Checked in: src/lib/pricing.ts: monthColumns, shareCents, processingFeeCents.
 - “It is not a marketplace.”
 - “It does not list you beside other restaurants, and it has no drivers to send.”
 - “A delivery app does both, and you can keep one beside your own site.”
-- “It does not ask you to change your till.”
+- “It does not ask you to change your POS.”
+- “Keep the one you already have: there is nothing to rip out or replace.”
 - “The site is on your own domain name, with your menu, your photos and your brand color.”
 - “Every price is on the pricing page: the plans, the set-up, what your guests pay, and what Monthly costs once the early adopter offer ends.”
 - “The prices are on our pricing page, and the rest you can ask on a call.”
@@ -490,13 +491,13 @@ Checked in: docs/dishpatch-build/README.md in makalu-web/frontend-next, section 
 - “Prices from each company’s own pages, with the day we read them, and what each one does better than we do.”
 - “Heyord costs less, and on Monthly your guests pay no fee.”
 - “Heyord includes the rewards program at a lower monthly price.”
-- “Heyord is your own ordering website, and the till you have stays where it is.”
+- “Heyord is your own ordering website, and the POS you have stays where it is.”
 - “Card processing comes on top on every line, and so does our set-up fee on Pay per order, which is paid once.”
 - “We are not connected to it, and it has not reviewed this page.”
 - “Choose Heyord if you want your own ordering site at a lower price, and no percentage on your guests’ bill.”
 - “Choose Heyord if you want rewards included, no set-up fee on Monthly, and a site built around your restaurant.”
-- “Choose Heyord if your till does its job and all you are missing is a way for guests to order from you online.”
-- “Choose Heyord if your till does its job and all you are missing is a way for guests to order from you online, with rewards.”
+- “Choose Heyord if your POS does its job and all you are missing is a way for guests to order from you online.”
+- “Choose Heyord if your POS does its job and all you are missing is a way for guests to order from you online, with rewards.”
 
 Checked in: Each company’s own pages, listed with the day they were read in src/content/sources.ts; the figures are in src/lib/market.ts. What we do not have yet is item 12 of Manish’s checklist.
 
@@ -609,8 +610,8 @@ The heading of a comparison.
 
 - “Heyord or Owner.com: prices side by side”
 - “Heyord or ChowNow: prices side by side”
-- “Heyord beside Toast: add ordering, keep your till”
-- “Heyord beside Lightspeed: add ordering, keep your till”
+- “Heyord beside Toast: add ordering, keep your POS”
+- “Heyord beside Lightspeed: add ordering, keep your POS”
 - “What Owner.com has that we do not”
 - “What ChowNow has that we do not”
 - “What Toast has that we do not”

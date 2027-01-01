@@ -30,8 +30,8 @@ for (const path of PATHS)
 
 test("the footer leads to every new page", async ({ page }) => {
   for (const name of [
-    "Commission calculator",
-    "Compare with others",
+    "Calculator",
+    "Comparisons",
     "Blog",
     "About",
     "Contact",

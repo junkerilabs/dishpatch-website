@@ -560,7 +560,7 @@ mark {
     vertical-align: top;
     font-weight: 400;
   }
-  .prose thead th {
+  .prose thead > tr > * {
     border-top: 0;
     font-size: 14px;
     font-weight: 700;

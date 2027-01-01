@@ -86,7 +86,7 @@ export const COMPARISONS = {
     name: CHOWNOW.name,
     title: `${SITE_NAME} or ${CHOWNOW.name}: prices side by side`,
     description: `What ${CHOWNOW.name} and ${SITE_NAME} charge a restaurant, which plan includes rewards, and what ${CHOWNOW.name} has that we do not.`,
-    short: `Both let guests order from you with no commission. ${CHOWNOW.name} connects to many tills and can send a driver. ${SITE_NAME} includes the rewards program at a lower monthly price.`,
+    short: `Both let guests order from you with no commission. ${CHOWNOW.name} connects to many POS systems and can send a driver. ${SITE_NAME} includes the rewards program at a lower monthly price.`,
     rows: [
       {
         what: "Monthly price",
@@ -116,22 +116,22 @@ export const COMPARISONS = {
       },
     ],
     theyHave: [
-      "Connections to more than thirty tills",
+      "Connections to thirty or more POS systems",
       "Drivers you can call when yours are busy",
       "A mobile app with your restaurant’s name on it",
       "Email and text campaigns",
       "Support around the clock",
     ],
-    chooseThem: `Choose ${CHOWNOW.name} if orders must land in the till you have, or you need drivers. Its ${price(CHOWNOW.liteCents)} offer is also cheaper than ours if you can do without rewards.`,
+    chooseThem: `Choose ${CHOWNOW.name} if orders must land in the POS you have, or you need drivers. Its ${price(CHOWNOW.liteCents)} offer is also cheaper than ours if you can do without rewards.`,
     chooseUs: `Choose ${SITE_NAME} if you want rewards included, no set-up fee on Monthly, and a site built around your restaurant.`,
     sources: ["chownow", "chownowLite"],
   },
   toast: {
     slug: "toast",
     name: TOAST.name,
-    title: `${SITE_NAME} beside ${TOAST.name}: add ordering, keep your till`,
-    description: `${TOAST.name} is a till with online ordering, ${SITE_NAME} is an ordering site that leaves your till alone. What each one costs and when to pick which.`,
-    short: `These are two different things. ${TOAST.name} is a full point of sale that can also take online orders. ${SITE_NAME} is your own ordering website, and the till you have stays where it is.`,
+    title: `${SITE_NAME} beside ${TOAST.name}: add ordering, keep your POS`,
+    description: `${TOAST.name} is a POS with online ordering, ${SITE_NAME} is an ordering site that leaves your POS alone. What each one costs and when to pick which.`,
+    short: `These are two different things. ${TOAST.name} is a full point of sale that can also take online orders. ${SITE_NAME} is your own ordering website, and the POS you have stays where it is.`,
     rows: [
       {
         what: "What it is",
@@ -160,21 +160,21 @@ export const COMPARISONS = {
       },
     ],
     theyHave: [
-      "The whole till: counter, tables, staff and payroll",
+      "The whole POS: counter, tables, staff and payroll",
       "Online orders and counter orders in one system",
       "Hardware that comes with it",
       "Support around the clock by chat",
     ],
-    chooseThem: `Choose ${TOAST.name} if you are opening, or need a new till anyway. One system for everything is simpler than two.`,
-    chooseUs: `Choose ${SITE_NAME} if your till does its job and all you are missing is a way for guests to order from you online.`,
+    chooseThem: `Choose ${TOAST.name} if you are opening, or need a new POS anyway. One system for everything is simpler than two.`,
+    chooseUs: `Choose ${SITE_NAME} if your POS does its job and all you are missing is a way for guests to order from you online.`,
     sources: ["toast", "toastVsLightspeed"],
   },
   lightspeed: {
     slug: "lightspeed",
     name: LIGHTSPEED.name,
-    title: `${SITE_NAME} beside Lightspeed: add ordering, keep your till`,
-    description: `Lightspeed Restaurant is a till with online ordering, ${SITE_NAME} is an ordering site that leaves your till alone. What each costs and when to pick which.`,
-    short: `These are two different things. ${LIGHTSPEED.name} is a point of sale that can also take online orders. ${SITE_NAME} is your own ordering website, and the till you have stays where it is.`,
+    title: `${SITE_NAME} beside Lightspeed: add ordering, keep your POS`,
+    description: `Lightspeed Restaurant is a POS with online ordering, ${SITE_NAME} is an ordering site that leaves your POS alone. What each costs and when to pick which.`,
+    short: `These are two different things. ${LIGHTSPEED.name} is a point of sale that can also take online orders. ${SITE_NAME} is your own ordering website, and the POS you have stays where it is.`,
     rows: [
       {
         what: "What it is",
@@ -203,13 +203,13 @@ export const COMPARISONS = {
       },
     ],
     theyHave: [
-      "The whole till: counter, tables and staff",
+      "The whole POS: counter, tables and staff",
       "Online orders and counter orders in one system",
       "Table reservations, as an extra",
     ],
     chooseThem:
-      "Choose Lightspeed if you need a till as well, above all for table service. Online ordering is then already in the price.",
-    chooseUs: `Choose ${SITE_NAME} if your till does its job and all you are missing is a way for guests to order from you online, with rewards.`,
+      "Choose Lightspeed if you need a POS as well, above all for table service. Online ordering is then already in the price.",
+    chooseUs: `Choose ${SITE_NAME} if your POS does its job and all you are missing is a way for guests to order from you online, with rewards.`,
     sources: ["lightspeed"],
   },
 } as const satisfies Record<string, Comparison>;
