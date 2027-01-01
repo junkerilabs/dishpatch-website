@@ -31,7 +31,7 @@ export function Rewards() {
           alt="The rewards and promos screen: members, promo codes with how often each was used, and the rewards program settings."
           width={1280}
           height={860}
-          sizes="(min-width: 1280px) 620px, 50vw"
+          sizes="(min-width: 1600px) 41vw, (min-width: 1280px) 620px, 50vw"
         />
       </div>
     </div>

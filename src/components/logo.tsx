@@ -6,10 +6,10 @@ import { SITE_NAME } from "@/content/site";
  * word for word, without the empty border around it.
  */
 export function Logo({
-  className = "h-[1.875rem]",
+  className = "h-[1.875rem] w-[6.25rem]",
   onDark = false,
 }: {
-  /** Its height, in rem, so that it grows with the text on a large screen. */
+  /** Its size, in rem, so that it grows with the text on a large screen. */
   className?: string;
   /** The white word, for a dark background. */
   onDark?: boolean;
@@ -19,7 +19,7 @@ export function Logo({
       viewBox="34 34 838 252"
       role="img"
       aria-label={SITE_NAME}
-      className={`block w-auto flex-none ${className}`}
+      className={`block flex-none ${className}`}
     >
       <g transform="translate(16 16) scale(0.5625)">
         <rect x="32" y="32" width="448" height="448" rx="112" fill="#E94E1B" />

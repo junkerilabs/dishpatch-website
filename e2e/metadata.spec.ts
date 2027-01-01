@@ -3,20 +3,21 @@ import { ARTICLES, articlePath } from "../src/content/articles.ts";
 import { SITE_NAME, SOCIAL_IMAGE_ALT } from "../src/content/site.ts";
 
 const PAGES = [
-  ["/", new RegExp(`^${SITE_NAME}: online ordering on your own website`)],
-  ["/pricing", `Pricing · ${SITE_NAME}`],
-  ["/demo", `Book a demo · ${SITE_NAME}`],
+  ["/", `Online ordering for small, independent restaurants · ${SITE_NAME}`],
+  ["/pricing", `Restaurant online ordering prices · ${SITE_NAME}`],
+  ["/demo", `Book a demo of restaurant online ordering · ${SITE_NAME}`],
   ["/demo/booked", `Demo booked · ${SITE_NAME}`],
   [
     "/commission-calculator",
     `Delivery app commission calculator for restaurants · ${SITE_NAME}`,
   ],
-  ["/blog", `Blog for restaurant owners · ${SITE_NAME}`],
-  ["/about", `About ${SITE_NAME}`],
+  ["/blog", `Guides for independent restaurant owners · ${SITE_NAME}`],
+  ["/about", `About ${SITE_NAME}, online ordering for small restaurants`],
   ["/contact", `Contact ${SITE_NAME}`],
+  // A long title goes without the name, so the start is what counts.
   ...Object.values(ARTICLES).map(
     (article) =>
-      [articlePath(article), `${article.title} · ${SITE_NAME}`] as const,
+      [articlePath(article), new RegExp(`^${article.title}`)] as const,
   ),
 ] as const;
 

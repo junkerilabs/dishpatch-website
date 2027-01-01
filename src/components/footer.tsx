@@ -24,7 +24,7 @@ export function Footer({
       <div className="wrap pt-[clamp(2rem,4vw,3.5rem)] pb-6">
         <div className="flex flex-wrap gap-x-[clamp(1.5rem,6vw,6rem)] gap-y-7">
           <div className="flex-[1_1_17.5rem]">
-            <Logo className="h-7" />
+            <Logo className="h-7 w-[5.8125rem]" />
             <p className="mt-3 max-w-[26em] text-[1rem] text-ink2">{TAGLINE}</p>
             <a
               href={`mailto:${CONTACT_EMAIL}`}

@@ -78,7 +78,7 @@ export function Website() {
                   alt={`The home page of ${restaurant}, a sample restaurant site. Opens the picture on its own.`}
                   width={1280}
                   height={800}
-                  sizes="(min-width: 1280px) 360px, (min-width: 701px) 28vw, 78vw"
+                  sizes="(min-width: 1600px) 24vw, (min-width: 1280px) 360px, (min-width: 701px) 28vw, 78vw"
                 />
               </a>
               <b className="mt-[0.625rem] block">{kind}</b>

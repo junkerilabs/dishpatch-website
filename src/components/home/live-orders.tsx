@@ -28,7 +28,7 @@ export function LiveOrders() {
             alt="The live orders list: one row for each open order with its number, guest, items, total, status and a button for the next step. Opens the picture on its own."
             width={1280}
             height={830}
-            sizes="(min-width: 1280px) 1136px, (min-width: 701px) 89vw, 620px"
+            sizes="(min-width: 1600px) 75vw, (min-width: 1280px) 1136px, (min-width: 701px) 89vw, 620px"
           />
         </a>
       </div>

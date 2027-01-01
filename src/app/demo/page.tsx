@@ -45,7 +45,7 @@ export default function DemoPage() {
             alt="The admin’s Today screen: sales, orders, the average order, sales by hour and the day’s best sellers."
             width={1280}
             height={800}
-            sizes="(min-width: 1280px) 500px, (min-width: 981px) 42vw, 90vw"
+            sizes="(min-width: 1600px) 33vw, (min-width: 1280px) 500px, (min-width: 981px) 42vw, 90vw"
             caption="The admin’s Today screen, shown on the call"
             first
           />

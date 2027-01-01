@@ -51,7 +51,7 @@ export default function DemoBookedPage() {
                   alt={alt}
                   width={1280}
                   height={height}
-                  sizes="(min-width: 1280px) 360px, (min-width: 701px) 30vw, 90vw"
+                  sizes="(min-width: 1600px) 24vw, (min-width: 1280px) 360px, (min-width: 701px) 30vw, 90vw"
                   first={at === 0}
                   className="rounded-none border-0"
                 />

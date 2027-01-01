@@ -41,7 +41,7 @@ export function AdminScreens() {
               alt={screen.alt}
               width={1280}
               height={screen.height}
-              sizes="(min-width: 1280px) 620px, 50vw"
+              sizes="(min-width: 1600px) 41vw, (min-width: 1280px) 620px, 50vw"
             />
           </Panel>
         ))}

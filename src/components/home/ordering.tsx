@@ -10,7 +10,7 @@ const POINTS = [
 /** "A site your guests can order from", with two phone screenshots. */
 export function Ordering() {
   const phone = "w-[46%] max-w-[15.625rem] rounded-[0.875rem]";
-  const sizes = "(min-width: 701px) 250px, 42vw";
+  const sizes = "(min-width: 1600px) 16vw, (min-width: 701px) 250px, 42vw";
   return (
     <div className="flex flex-wrap items-center gap-[clamp(1.5rem,4.8vw,4rem)]">
       <figure className="m-0 min-w-0 flex-[1_1_20rem]">
