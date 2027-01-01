@@ -55,12 +55,12 @@ test.describe("home: opening, cost figures and ordering", () => {
         needed: image.getBoundingClientRect().width * window.devicePixelRatio,
       };
     });
-    // The saved file is the smallest of 360, 720, 1080 and 1280 px that is still sharp here.
+    // The saved file is the smallest of 360, 720, 828, 1080 and 1280 px that is still sharp here.
     const fileWidth = Number(
       drawn.file.match(/kitchen-flame-(\d+)\.webp$/)?.[1],
     );
     const wanted =
-      [360, 720, 1080, 1280].find((w) => w >= drawn.needed) ?? 1280;
+      [360, 720, 828, 1080, 1280].find((w) => w >= drawn.needed) ?? 1280;
     expect(fileWidth).toBe(wanted);
 
     // The pictures further down wait until they are needed.
