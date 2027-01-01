@@ -18,10 +18,16 @@ export type HeroPhoto = {
 };
 export function Hero({
   demoHref = DEMO_HREF,
-  photo,
+  photo = {
+    src: "/photos/kitchen-team.webp",
+    alt: "x",
+    width: 1280,
+    height: 853,
+    focus: "50% 50%",
+  },
 }: {
   demoHref?: string | null;
-  photo: HeroPhoto;
+  photo?: HeroPhoto;
 }) {
   return (
     <section className="grid grid-cols-[minmax(0,1fr)] md:min-h-[clamp(480px,43vw,680px)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
