@@ -42,12 +42,11 @@ export type BookingRequest = {
   restaurant: string;
   email: string;
   mobile: string;
-  locations: string;
   ordersToday: string;
+  /** The plan whose button led here, or "Not sure yet". */
   plan: string;
   /** The chosen slot's `start`. */
   start: string;
-  productNews: boolean;
 };
 
 export type BookingResult =

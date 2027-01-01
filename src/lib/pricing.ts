@@ -12,13 +12,29 @@ export const PROCESSING_PERCENT = 2.9;
 export const PROCESSING_FIXED_CENTS = 30;
 
 /** Flat plans, a month, for one location. Annual is paid a year up front. */
-export const PLAN_CENTS = { monthly: 14900, annual: 13900 } as const;
+export const PLAN_CENTS = { monthly: 9900, annual: 7900 } as const;
 
-/** Charged once on Monthly and Annual. Pay per order has none. */
-export const SETUP_FEE_CENTS = 9900;
+/** Set-up, charged once. Zero on a plan that has none. */
+export const SETUP_CENTS: SetupPrices = {
+  payPerOrder: 50000,
+  monthly: 0,
+  annual: 0,
+};
 
-/** The order used in the marketplace comparison. */
-export const SAMPLE_ORDER_CENTS = 4000;
+/** The month the calculator opens on. An owner changes both figures. */
+export const DEFAULT_MONTH = { orders: 300, orderCents: 4000 };
+
+/**
+ * An ordering company that builds restaurant websites, as an example to set
+ * beside ours. The page does not name it. The figures are from its own public
+ * price page, read on the date below; read it again before changing the date.
+ */
+export const COMPETITOR = {
+  planCents: 24900,
+  salesPercent: 5,
+  guestPercent: 5,
+  checkedOn: "January 1, 2027",
+} as const;
 
 /** Commission a marketplace app takes, in percent. The comparison opens on the default. */
 export const COMMISSION_PERCENTS = [15, 25, 30] as const;
@@ -40,6 +56,8 @@ export const DEFAULT_ORDER_VOLUME = 150;
 export type PlanPrices = { monthly: number; annual: number };
 
 export type PlanId = "payPerOrder" | "monthly" | "annual";
+
+export type SetupPrices = Record<PlanId, number>;
 
 export const PLAN_NAMES: Record<PlanId, string> = {
   payPerOrder: "Pay per order",
@@ -139,6 +157,99 @@ export function lowestPlans(cardOrders: number): PlanId[] {
     .map((row) => row.plan);
 }
 
+// ---------- a month, side by side ----------
+
+export type Month = {
+  /** Orders in the month, all paid by card. */
+  orders: number;
+  /** The average order, before tax and tip. */
+  orderCents: number;
+  commissionPercent: number;
+  adsPercent: number;
+};
+
+export type MonthColumn = {
+  id: "monthly" | "payPerOrder" | "competitor" | "marketplace";
+  planCents: number;
+  /** Taken from sales: commission, a share of sales, ads. */
+  fromSalesCents: number;
+  /** Null when it is inside the commission. */
+  processingCents: number | null;
+  /** Everything the owner pays in the month. Set-up is never in it. */
+  ownerCents: number;
+  /** What guests pay on top in fees, or null when the app decides it. */
+  guestCents: number | null;
+  /** Paid once, or null when it is not known. */
+  setupCents: number | null;
+};
+
+/** What a month of orders costs the owner and the guests, four ways. */
+export function monthColumns({
+  orders,
+  orderCents,
+  commissionPercent,
+  adsPercent,
+}: Month): MonthColumn[] {
+  const processing = orders * processingFeeCents(orderCents);
+  const share = (rate: number) => orders * shareCents(orderCents, rate);
+  const column = (values: Omit<MonthColumn, "ownerCents">): MonthColumn => ({
+    ...values,
+    ownerCents:
+      values.planCents + values.fromSalesCents + (values.processingCents ?? 0),
+  });
+  return [
+    column({
+      id: "monthly",
+      planCents: PLAN_CENTS.monthly,
+      fromSalesCents: 0,
+      processingCents: processing,
+      guestCents: 0,
+      setupCents: SETUP_CENTS.monthly,
+    }),
+    column({
+      id: "payPerOrder",
+      planCents: 0,
+      fromSalesCents: 0,
+      processingCents: processing,
+      guestCents: orders * ORDER_FEE_CENTS,
+      setupCents: SETUP_CENTS.payPerOrder,
+    }),
+    column({
+      id: "competitor",
+      planCents: COMPETITOR.planCents,
+      fromSalesCents: share(COMPETITOR.salesPercent),
+      processingCents: processing,
+      guestCents: share(COMPETITOR.guestPercent),
+      setupCents: 0,
+    }),
+    column({
+      id: "marketplace",
+      planCents: 0,
+      fromSalesCents: share(commissionPercent) + share(adsPercent),
+      processingCents: null,
+      guestCents: null,
+      setupCents: null,
+    }),
+  ];
+}
+
+/**
+ * How many orders a month cover the Monthly plan with what they save over a
+ * marketplace. Null when an order saves nothing, as a very small one can.
+ */
+export function ordersToCoverMonthly({
+  orderCents,
+  commissionPercent,
+  adsPercent,
+}: Omit<Month, "orders">): number | null {
+  const saved = dishpatchAdvantageCents(
+    orderCents,
+    commissionPercent,
+    adsPercent,
+  );
+  return saved > 0 ? Math.ceil(PLAN_CENTS.monthly / saved) : null;
+}
+
 // ---------- words ----------
 
 const dollars = (cents: number, digits: number) =>
@@ -169,12 +280,32 @@ export const PROCESSING_LABEL = `${percent(PROCESSING_PERCENT)} + ${PROCESSING_F
 /** The only thing cost comparisons say about card processing: Dishpatch does not charge or receive it. */
 export const PROCESSING_NOTE = "Additional card processing fees may apply.";
 
+const ALL_PLANS: PlanId[] = ["payPerOrder", "monthly", "annual"];
+
+/** The plans that have a set-up fee and those that have none, by name: "Monthly and Annual". */
+export function setupPlanNames(setup: SetupPrices = SETUP_CENTS) {
+  const names = (plans: PlanId[]) =>
+    plans.map((plan) => PLAN_NAMES[plan]).join(" and ");
+  return {
+    withFee: names(ALL_PLANS.filter((plan) => setup[plan] > 0)),
+    without: names(ALL_PLANS.filter((plan) => setup[plan] === 0)),
+  };
+}
+
+/** The set-up fee, where a plan has one. */
+export const setupFeeCents = (setup: SetupPrices = SETUP_CENTS): number =>
+  Math.max(...Object.values(setup));
+
+/** "$500 set-up, once" or "No set-up fee", as a plan box lists it. */
+export const setupLine = (cents: number): string =>
+  cents > 0 ? `${price(cents)} set-up, once` : "No set-up fee";
+
 /** The sentence under the plan table for a number of card orders. */
 export function planVerdict(cardOrders: number): string {
   const guestFees = cardOrders * ORDER_FEE_CENTS;
   const lowest = lowestPlans(cardOrders);
   if (lowest.length === 1 && lowest[0] === "payPerOrder")
-    return "At this volume Pay per order costs least, and none of it comes from you.";
+    return "At this volume Pay per order costs least each month, and your guests pay all of it.";
   if (lowest.includes("payPerOrder"))
     return `At this volume Pay per order and ${lowest
       .filter((plan) => plan !== "payPerOrder")

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ClosingCall } from "@/components/closing-call";
 import { Header } from "@/components/header";
+import { PhoneBarArea } from "@/components/phone-bar";
 import { AboutTheBill } from "@/components/pricing/about-the-bill";
 import { InEveryPlan } from "@/components/pricing/in-every-plan";
 import { Plans } from "@/components/pricing/plans";
@@ -16,9 +17,11 @@ export default function PricingPage() {
       <Header current="Pricing" />
       <main id="main">
         <Plans />
-        <WhichPlan />
-        <InEveryPlan />
-        <AboutTheBill />
+        <PhoneBarArea>
+          <WhichPlan />
+          <InEveryPlan />
+          <AboutTheBill />
+        </PhoneBarArea>
         <ClosingCall
           title="Not sure which plan fits?"
           text="Bring a month of your own order numbers to a 20-minute call and we will work it out with you. Then we set your account up."

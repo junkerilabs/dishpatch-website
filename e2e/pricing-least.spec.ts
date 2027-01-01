@@ -25,7 +25,7 @@ test.describe("pricing: which plan costs least", () => {
     ).toHaveText(["$0.00", "$150.00", "$150.00"]);
     await expect(
       page.getByText(
-        "A flat plan passes Pay per order at 149 card orders a month on Monthly and 139 on Annual.",
+        "A flat plan passes Pay per order at 99 card orders a month on Monthly and 79 on Annual.",
         { exact: false },
       ),
     ).toBeVisible();
@@ -52,7 +52,7 @@ test.describe("pricing: which plan costs least", () => {
     ]);
     await expect(
       page.getByText(
-        "At this volume Pay per order costs least, and none of it comes from you.",
+        "At this volume Pay per order costs least each month, and your guests pay all of it.",
         { exact: true },
       ),
     ).toBeVisible();
@@ -76,7 +76,7 @@ test.describe("pricing: which plan costs least", () => {
     await page.keyboard.press("ArrowLeft");
     await expect(page.getByRole("radio", { name: "60" })).toBeChecked();
     await expect(page.locator("main").getByRole("status")).toHaveText(
-      "60 card orders a month. At this volume Pay per order costs least, and none of it comes from you.",
+      "60 card orders a month. At this volume Pay per order costs least each month, and your guests pay all of it.",
     );
   });
 

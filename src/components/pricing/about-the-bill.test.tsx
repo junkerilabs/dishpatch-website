@@ -10,7 +10,7 @@ describe("the questions about the bill", () => {
     expect(questions).toEqual([
       "Who pays the $1.00 order fee?",
       "Can I start on Pay per order and switch later?",
-      "What does the $99 set-up fee cover?",
+      "What does the $500 set-up fee cover?",
       "How do I get an account?",
       "I have several locations. What do I pay?",
       "When do I get the money from card orders?",
@@ -20,11 +20,24 @@ describe("the questions about the bill", () => {
   it("takes its prices from the shared prices: a changed price changes the questions", () => {
     const questions = pricingFaq({
       orderFeeCents: 125,
-      setupFeeCents: 14900,
+      setup: { payPerOrder: 14900, monthly: 0, annual: 0 },
     }).map((item) => item.question);
     expect(questions).toContain("Who pays the $1.25 order fee?");
     expect(questions).toContain("What does the $149 set-up fee cover?");
-    expect(questions.join(" ")).not.toMatch(/\$1\.00|\$99/);
+    expect(questions.join(" ")).not.toMatch(/\$1\.00|\$500/);
+  });
+
+  it("says which plans have a set-up fee, whichever they are", () => {
+    const answer = (setup: Parameters<typeof pricingFaq>[0]) =>
+      pricingFaq(setup).find((item) => item.id === "faq-set-up-fee")?.answer;
+    expect(answer({})).toContain(
+      "It is charged once, on Pay per order. The same work is done on Monthly and Annual, with no set-up fee.",
+    );
+    expect(
+      answer({ setup: { payPerOrder: 0, monthly: 9900, annual: 9900 } }),
+    ).toContain(
+      "It is charged once, on Monthly and Annual. The same work is done on Pay per order, with no set-up fee.",
+    );
   });
 
   it("gives every question an id that no home page question uses", () => {

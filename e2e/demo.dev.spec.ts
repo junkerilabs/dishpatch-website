@@ -29,12 +29,8 @@ test.describe("book a demo, in local development", () => {
     await pressTab(page);
     await page.keyboard.type("555 010 0199");
     await pressTab(page);
-    await expect(form.getByLabel("Locations")).toBeFocused();
-    await form.getByLabel("Locations").selectOption("Two");
-    await pressTab(page);
-    await pressTab(page);
-    await expect(form.getByLabel("Plan you have in mind")).toBeFocused();
-    await form.getByLabel("Plan you have in mind").selectOption("Monthly");
+    await expect(form.getByLabel("Online orders today")).toBeFocused();
+    await form.getByLabel("Online orders today").selectOption("Both");
 
     // Day: Tab reaches the group, Space picks the focused day, arrows move on.
     await pressTab(page);
@@ -59,10 +55,6 @@ test.describe("book a demo, in local development", () => {
 
     await pressTab(page);
     await expect(
-      form.getByRole("checkbox", { name: /product news/ }),
-    ).toBeFocused();
-    await pressTab(page);
-    await expect(
       form.getByRole("button", { name: "Book the call" }),
     ).toBeFocused();
     await page.keyboard.press("Enter");
@@ -83,9 +75,6 @@ test.describe("book a demo, in local development", () => {
     await expect(form.getByText("Enter your restaurant’s name.")).toBeVisible();
     await expect(
       form.getByText("Enter an email address, like name@example.com."),
-    ).toBeVisible();
-    await expect(
-      form.getByText("Enter a mobile number we can reach you on."),
     ).toBeVisible();
     await expect(form.getByText("Pick a day.")).toBeVisible();
     await expect(form.getByText("Pick a time.")).toBeVisible();
@@ -133,7 +122,6 @@ test("from the form to the booked page", async ({ page }) => {
   await form.getByLabel("Restaurant name").fill("Namche Kitchen");
   await form.getByLabel("Email", { exact: true }).fill("asha@example.com");
   await form.getByLabel("Mobile number").fill("555 010 0199");
-  await expect(form.getByLabel("Plan you have in mind")).toHaveValue("Annual");
   const day = form
     .getByRole("group", { name: "Day" })
     .getByRole("radio")

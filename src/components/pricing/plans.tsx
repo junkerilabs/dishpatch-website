@@ -9,7 +9,9 @@ import {
   type PlanPrices,
   PROCESSING_LABEL,
   price,
-  SETUP_FEE_CENTS,
+  SETUP_CENTS,
+  type SetupPrices,
+  setupLine,
   usd,
 } from "@/lib/pricing";
 
@@ -20,7 +22,7 @@ type PlansProps = {
   // one and see it change in every box.
   plans?: PlanPrices;
   orderFeeCents?: number;
-  setupFeeCents?: number;
+  setup?: SetupPrices;
   processingLabel?: string;
 };
 
@@ -29,14 +31,14 @@ export function Plans({
   demoHref = DEMO_HREF,
   plans = PLAN_CENTS,
   orderFeeCents = ORDER_FEE_CENTS,
-  setupFeeCents = SETUP_FEE_CENTS,
+  setup = SETUP_CENTS,
   processingLabel = PROCESSING_LABEL,
 }: PlansProps) {
   const payPerOrderHref = demoHrefFor("payPerOrder", demoHref);
   const payPerOrder = [
     { figure: price(0), label: "a month" },
     { figure: usd(orderFeeCents), label: "per card order" },
-    { figure: price(0), label: "set-up" },
+    { figure: price(setup.payPerOrder), label: "set-up, once" },
     { figure: processingLabel, label: "card processing" },
   ];
   const flat = [
@@ -53,8 +55,8 @@ export function Plans({
       saving: `${price(annualSavingCents(plans))} less a year than paying monthly`,
     },
   ];
-  const flatLines = [
-    `${price(setupFeeCents)} set-up, once`,
+  const flatLines = (id: "monthly" | "annual") => [
+    setupLine(setup[id]),
     `${processingLabel} card processing`,
     "No order fee for you or your guests",
   ];
@@ -76,8 +78,8 @@ export function Plans({
         <div className="min-w-0 flex-[1_1_270px]">
           <h2 className="text-[22px] font-bold">{PLAN_NAMES.payPerOrder}</h2>
           <p className="mt-[6px] max-w-[32em] text-ink2">
-            The way to begin. Nothing to pay each month and nothing to pay up
-            front. Switch to Monthly or Annual whenever you like.
+            Nothing to pay each month, and no contract. You pay the set-up once.
+            Switch to Monthly or Annual whenever you like.
           </p>
         </div>
         <dl className="m-0 flex min-w-0 flex-[0_1_auto] flex-wrap justify-start gap-x-[clamp(14px,2vw,26px)] gap-y-3">
@@ -124,7 +126,7 @@ export function Plans({
               </p>
               <p className="text-[16px] text-ink2">{billing}</p>
               <ul className="m-0 list-none p-0 text-[16px]">
-                {flatLines.map((line) => (
+                {flatLines(id).map((line) => (
                   <li key={line} className="border-t border-line py-2">
                     {line}
                   </li>

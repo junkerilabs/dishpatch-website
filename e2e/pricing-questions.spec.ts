@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { SITE_NAME } from "../src/content/site.ts";
 import { checkPage, fitsWidth, watch } from "./support.ts";
 
 test.describe("pricing: questions about the bill and the closing call", () => {
@@ -19,7 +20,7 @@ test.describe("pricing: questions about the bill and the closing call", () => {
     ).toBeVisible();
     await expect(
       page.locator("summary", {
-        hasText: "What does the $99 set-up fee cover?",
+        hasText: "What does the $500 set-up fee cover?",
       }),
     ).toBeVisible();
     await expect(
@@ -52,7 +53,7 @@ test.describe("pricing: questions about the bill and the closing call", () => {
     await page.getByRole("link", { name: "See the comparison" }).click();
     await expect(page).toHaveURL("/#cost");
     await expect(
-      page.getByRole("heading", { name: "What a $40 order leaves you" }),
+      page.getByRole("heading", { name: `What ${SITE_NAME} costs` }),
     ).toBeInViewport();
   });
 

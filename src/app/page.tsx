@@ -12,6 +12,7 @@ import { Questions } from "@/components/home/questions";
 import { Rewards } from "@/components/home/rewards";
 import { Website } from "@/components/home/website";
 import { WhatIsIncluded } from "@/components/home/what-is-included";
+import { PhoneBarArea } from "@/components/phone-bar";
 import { pageMetadata } from "@/content/pages";
 import { DEMO_HREF, PRICING_HREF, SHOW_COST_STRIP } from "@/content/site";
 
@@ -24,21 +25,23 @@ export default function HomePage() {
       <main id="main">
         <Hero />
         {SHOW_COST_STRIP && <CostStrip />}
-        <section
-          id="product"
-          aria-label="The product"
-          className="wrap sec grid grid-cols-[minmax(0,1fr)] gap-[clamp(48px,7vw,96px)]"
-        >
-          <Ordering />
-          <LiveOrders />
-          <Rewards />
-          <AdminScreens />
-        </section>
-        <Website />
-        <WhatIsIncluded />
-        <Comparison />
-        <GettingLive />
-        <Questions />
+        <PhoneBarArea pricingHref={PRICING_HREF}>
+          <section
+            id="product"
+            aria-label="The product"
+            className="wrap sec grid grid-cols-[minmax(0,1fr)] gap-[clamp(48px,7vw,96px)]"
+          >
+            <Ordering />
+            <LiveOrders />
+            <Rewards />
+            <AdminScreens />
+          </section>
+          <Website />
+          <WhatIsIncluded />
+          <Comparison />
+          <GettingLive />
+          <Questions />
+        </PhoneBarArea>
         <ClosingCall
           title="See it running before you decide"
           text="A 20-minute call with someone who knows the product. We walk through a restaurant’s site, live orders and the admin, and answer what you ask."

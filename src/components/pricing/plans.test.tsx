@@ -9,7 +9,7 @@ const box = (container: HTMLElement, plan: string) =>
   container.querySelector(`[data-plan="${plan}"]`) as HTMLElement;
 
 describe("Plans", () => {
-  it("Pay per order: $0 a month, $1.00 per card order, $0 set-up", () => {
+  it("Pay per order: $0 a month, $1.00 per card order, $500 set-up", () => {
     const { container } = render(<Plans demoHref={null} />);
     const payPerOrder = box(container, "payPerOrder");
     expect(
@@ -24,28 +24,28 @@ describe("Plans", () => {
     expect(figures).toEqual([
       "a month: $0",
       "per card order: $1.00",
-      "set-up: $0",
+      "set-up, once: $500",
       "card processing: 2.9% + 30¢",
     ]);
   });
 
-  it("Monthly: $149 a month with $99 set-up", () => {
+  it("Monthly: $99 a month with no set-up fee", () => {
     const { container } = render(<Plans demoHref={null} />);
     const monthly = box(container, "monthly");
-    expect(monthly).toHaveTextContent("Monthly$149 a month");
-    expect(monthly).toHaveTextContent("$99 set-up, once");
+    expect(monthly).toHaveTextContent("Monthly$99 a month");
+    expect(monthly).toHaveTextContent("No set-up fee");
     expect(monthly).toHaveTextContent(
       "Billed each month. Stop whenever you like.",
     );
   });
 
-  it("Annual: $139 a month, $1,668 up front, $120 less a year, $99 set-up", () => {
+  it("Annual: $79 a month, $948 up front, $240 less a year, no set-up fee", () => {
     const { container } = render(<Plans demoHref={null} />);
     const annual = box(container, "annual");
-    expect(annual).toHaveTextContent("Annual$139 a month");
-    expect(annual).toHaveTextContent("One year paid up front: $1,668.");
-    expect(annual).toHaveTextContent("$120 less a year than paying monthly");
-    expect(annual).toHaveTextContent("$99 set-up, once");
+    expect(annual).toHaveTextContent("Annual$79 a month");
+    expect(annual).toHaveTextContent("One year paid up front: $948.");
+    expect(annual).toHaveTextContent("$240 less a year than paying monthly");
+    expect(annual).toHaveTextContent("No set-up fee");
   });
 
   it("every plan box lists “2.9% + 30¢ card processing”", () => {
@@ -77,9 +77,9 @@ describe("Plans", () => {
     const { container } = render(
       <Plans
         demoHref={null}
-        plans={{ monthly: 17900, annual: 15900 }}
+        plans={{ monthly: 17900, annual: 14900 }}
         orderFeeCents={125}
-        setupFeeCents={14900}
+        setup={{ payPerOrder: 0, monthly: 12900, annual: 12900 }}
         processingLabel="3.1% + 35¢"
       />,
     );
@@ -91,16 +91,16 @@ describe("Plans", () => {
     expect(payPerOrder).toHaveTextContent("3.1% + 35¢");
     const monthly = box(container, "monthly");
     expect(monthly).toHaveTextContent("$179 a month");
-    expect(monthly).toHaveTextContent("$149 set-up, once");
+    expect(monthly).toHaveTextContent("$129 set-up, once");
     expect(monthly).toHaveTextContent("3.1% + 35¢ card processing");
     const annual = box(container, "annual");
-    expect(annual).toHaveTextContent("$159 a month");
-    expect(annual).toHaveTextContent("One year paid up front: $1,908.");
-    expect(annual).toHaveTextContent("$240 less a year than paying monthly");
-    expect(annual).toHaveTextContent("$149 set-up, once");
+    expect(annual).toHaveTextContent("$149 a month");
+    expect(annual).toHaveTextContent("One year paid up front: $1,788.");
+    expect(annual).toHaveTextContent("$360 less a year than paying monthly");
+    expect(annual).toHaveTextContent("$129 set-up, once");
     // None of the old numbers is left behind.
     expect(container.textContent).not.toMatch(
-      /\$139|\$1,668|\$120|\$99|\$1\.00|2\.9%/,
+      /\$79|\$948|\$240|\$99|\$500|\$1\.00|2\.9%/,
     );
   });
 
