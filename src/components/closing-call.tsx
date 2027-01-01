@@ -18,10 +18,10 @@ export function ClosingCall({
 }: ClosingCallProps) {
   return (
     <section className="on-ink bg-ink text-paper">
-      <div className="wrap flex flex-wrap items-center justify-between gap-x-10 gap-y-5 py-[clamp(40px,5.6vw,72px)]">
-        <div className="min-w-0 flex-[1_1_420px]">
+      <div className="wrap flex flex-wrap items-center justify-between gap-x-10 gap-y-5 py-[clamp(2.5rem,5.6vw,4.5rem)]">
+        <div className="min-w-0 flex-[1_1_26.25rem]">
           <h2 className="d h2">{title}</h2>
-          <p className="mt-[10px] max-w-[34em] text-on-ink">{text}</p>
+          <p className="mt-[0.625rem] max-w-[34em] text-on-ink">{text}</p>
         </div>
         {(demoHref || secondary) && (
           <div className="flex flex-wrap gap-2">

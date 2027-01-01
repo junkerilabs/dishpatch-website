@@ -49,7 +49,7 @@ export function MoreLink({
   return (
     <Link href={href} className="more">
       {children}
-      <ArrowIcon size={16} />
+      <ArrowIcon className="size-4" />
     </Link>
   );
 }

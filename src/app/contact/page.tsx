@@ -12,7 +12,7 @@ export default function ContactPage() {
       <Header />
       <main
         id="main"
-        className="wrap pt-[clamp(28px,5vw,64px)] pb-[clamp(44px,6.4vw,88px)]"
+        className="wrap pt-[clamp(1.75rem,5vw,4rem)] pb-[clamp(2.75rem,6.4vw,5.5rem)]"
       >
         <h1 className="d h1">Contact us</h1>
         <p className="lead mt-4 max-w-[34em]">
@@ -21,12 +21,14 @@ export default function ContactPage() {
         <p className="mt-6">
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="d text-[clamp(24px,3.4vw,40px)] underline decoration-acc decoration-[3px] underline-offset-[8px]"
+            className="d text-[clamp(1.5rem,3.4vw,2.5rem)] underline decoration-acc decoration-[3px] underline-offset-[0.5rem]"
           >
             {CONTACT_EMAIL}
           </a>
         </p>
-        <h2 className="d h2 mt-[clamp(40px,5vw,64px)]">What to write about</h2>
+        <h2 className="d h2 mt-[clamp(2.5rem,5vw,4rem)]">
+          What to write about
+        </h2>
         <dl className="spec mt-5 max-w-[52em]">
           <dt>A demo</dt>
           <dd>
@@ -56,7 +58,7 @@ export default function ContactPage() {
             the restaurant’s name, and add a picture of the screen if you can.
           </dd>
         </dl>
-        <h2 className="mt-8 text-[20px] font-bold">
+        <h2 className="mt-8 text-[1.25rem] font-bold">
           Did you order from a restaurant?
         </h2>
         <p className="mt-2 max-w-[40em] text-ink2">

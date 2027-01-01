@@ -42,7 +42,7 @@ export function Booked({
           This page shows your call right after you book it. You can ask for one
           on the Book a demo page.
         </p>
-        <p className="mt-[22px]">
+        <p className="mt-[1.375rem]">
           <ButtonLink href="/demo" variant="primary" size="lg">
             Book a demo
           </ButtonLink>
@@ -56,13 +56,15 @@ export function Booked({
         <CheckIcon />
         Booked
       </p>
-      <h1 className="d h1 mt-[10px] max-w-[16em]">{describeStart(start)}</h1>
+      <h1 className="d h1 mt-[0.625rem] max-w-[16em]">
+        {describeStart(start)}
+      </h1>
       <p className="lead mt-4 max-w-[36em]">
         {invitationSent &&
           "We sent the video link and a calendar invitation to the email address you gave. "}
         The call takes about {CALL_MINUTES} minutes.
       </p>
-      <p className="mt-[22px] flex flex-wrap gap-2">
+      <p className="mt-[1.375rem] flex flex-wrap gap-2">
         <a
           className={buttonClass("ink", "lg")}
           download={`${SITE_NAME.toLowerCase()}-demo-call.ics`}

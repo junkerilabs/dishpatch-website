@@ -39,8 +39,7 @@ export const FOOTER_LINKS: NavLink[] = [
 export const DEMO_HREF: string | null = "/demo";
 
 /**
- * Where an owner writes: to book a demo, or about anything else. Cloudflare
- * Email Routing forwards it. Chosen by Manish on January 1, 2027.
+ * Where an owner writes: to book a demo, or about anything else. Chosen by Manish on January 1, 2027.
  */
 export const CONTACT_EMAIL = "hello@heyord.com";
 

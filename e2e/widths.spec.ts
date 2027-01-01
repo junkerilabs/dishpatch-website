@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 // Nothing may run off the side of the screen, from a small phone to a wide monitor.
-const WIDTHS = [360, 390, 768, 1280, 1920];
+const WIDTHS = [360, 390, 768, 1280, 1440, 1920, 2560, 3440];
 const PAGES = [
   "/",
   "/pricing",

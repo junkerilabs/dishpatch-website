@@ -14,14 +14,14 @@ export default function AboutPage() {
     <>
       <Header />
       <main id="main">
-        <div className="wrap pt-[clamp(28px,5vw,64px)] pb-[clamp(44px,6.4vw,88px)]">
+        <div className="wrap pt-[clamp(1.75rem,5vw,4rem)] pb-[clamp(2.75rem,6.4vw,5.5rem)]">
           <h1 className="d h1">About {SITE_NAME}</h1>
           <p className="lead mt-4 max-w-[38em]">
             {SITE_NAME} builds an independent restaurant its own website with
             pickup and delivery ordering, a rewards program, and a live list of
             orders for the kitchen.
           </p>
-          <div className="mt-[clamp(36px,5vw,64px)] grid gap-x-[clamp(32px,5vw,72px)] gap-y-10 md:grid-cols-2">
+          <div className="mt-[clamp(2.25rem,5vw,4rem)] grid gap-x-[clamp(2rem,5vw,4.5rem)] gap-y-10 md:grid-cols-2">
             <section aria-labelledby="who-for">
               <h2 id="who-for" className="d h2">
                 Who it is for
@@ -53,7 +53,7 @@ export default function AboutPage() {
           </div>
           <section
             aria-labelledby="hold-to"
-            className="mt-[clamp(40px,5.6vw,72px)]"
+            className="mt-[clamp(2.5rem,5.6vw,4.5rem)]"
           >
             <h2 id="hold-to" className="d h2">
               What we hold to
@@ -84,7 +84,7 @@ export default function AboutPage() {
           </section>
           <section
             aria-labelledby="how-start"
-            className="mt-[clamp(36px,5vw,64px)]"
+            className="mt-[clamp(2.25rem,5vw,4rem)]"
           >
             <h2 id="how-start" className="d h2">
               How it starts

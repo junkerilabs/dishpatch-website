@@ -31,7 +31,7 @@ export function GettingLive({
 }) {
   return (
     <section className="wrap sec" aria-labelledby="getting-live-heading">
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-[10px]">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-[0.625rem]">
         <div>
           <h2 id="getting-live-heading" className="d h2">
             Getting live
@@ -45,14 +45,14 @@ export function GettingLive({
           <MoreLink href={demoHref}>Reach out to get set up</MoreLink>
         )}
       </div>
-      <ol className="mt-[clamp(20px,3vw,36px)] mb-0 grid list-none grid-cols-1 gap-x-[clamp(16px,2.4vw,28px)] pl-0 md:grid-cols-4">
+      <ol className="mt-[clamp(1.25rem,3vw,2.25rem)] mb-0 grid list-none grid-cols-1 gap-x-[clamp(1rem,2.4vw,1.75rem)] pl-0 md:grid-cols-4">
         {STEPS.map(({ title, text }, index) => (
           <li key={title} className="border-t-2 border-ink pt-4 pb-5">
-            <span className="m text-[14px]" aria-hidden="true">
+            <span className="m text-[0.875rem]" aria-hidden="true">
               0{index + 1}
             </span>
-            <h3 className="mt-2 text-[19px] font-bold">{title}</h3>
-            <p className="mt-[6px] text-[16px] text-ink2">{text}</p>
+            <h3 className="mt-2 text-[1.1875rem] font-bold">{title}</h3>
+            <p className="mt-[0.375rem] text-[1rem] text-ink2">{text}</p>
           </li>
         ))}
       </ol>

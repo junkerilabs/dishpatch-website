@@ -25,9 +25,9 @@ export function EmailToBook() {
   return (
     <section
       aria-labelledby="booking-heading"
-      className="grid min-w-0 flex-[1.1_1_420px] gap-4 rounded-lg border border-line bg-card p-[clamp(18px,2.8vw,32px)]"
+      className="grid min-w-0 flex-[1.1_1_26.25rem] gap-4 rounded-lg border border-line bg-card p-[clamp(1.125rem,2.8vw,2rem)]"
     >
-      <h2 id="booking-heading" className="d text-[clamp(24px,2.6vw,32px)]">
+      <h2 id="booking-heading" className="d text-[clamp(1.5rem,2.6vw,2rem)]">
         Book by email
       </h2>
       <p>
@@ -47,7 +47,7 @@ export function EmailToBook() {
           </a>{" "}
           yourself and tell us:
         </p>
-        <ul className="grid list-disc gap-1 pl-5 text-[16px] text-ink2">
+        <ul className="grid list-disc gap-1 pl-5 text-[1rem] text-ink2">
           {[...DEMO_QUESTIONS, DEMO_TIMES_QUESTION].map((question) => (
             <li key={question}>{question}</li>
           ))}

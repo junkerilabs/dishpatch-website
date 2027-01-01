@@ -71,29 +71,29 @@ export function PlanCards({
       <p className="lead mt-3 max-w-[38em]">
         Prices are for one location. No plan takes a commission on your food.
       </p>
-      <div className="mt-[clamp(18px,2.4vw,28px)] grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] overflow-hidden rounded-lg border border-line">
+      <div className="mt-[clamp(1.125rem,2.4vw,1.75rem)] grid grid-cols-[repeat(auto-fit,minmax(min(16.25rem,100%),1fr))] overflow-hidden rounded-lg border border-line">
         {CARDS.map(({ id, cents, early, lines }) => {
           const href = demoHrefFor(id, demoHref);
           return (
             <div
               key={id}
               data-plan={id}
-              className="-mt-px -ml-px flex flex-col gap-[10px] border-t border-l border-line p-[clamp(18px,2.4vw,28px)]"
+              className="-mt-px -ml-px flex flex-col gap-[0.625rem] border-t border-l border-line p-[clamp(1.125rem,2.4vw,1.75rem)]"
             >
-              <h3 className="text-[19px] font-bold">{PLAN_NAMES[id]}</h3>
+              <h3 className="text-[1.1875rem] font-bold">{PLAN_NAMES[id]}</h3>
               <p>
                 {early && (
-                  <span className="block text-[15px] font-bold text-accd">
+                  <span className="block text-[0.9375rem] font-bold text-accd">
                     {EARLY_PRICE_LABEL}
                   </span>
                 )}
-                <span className="d text-[clamp(34px,3.6vw,44px)]">
+                <span className="d text-[clamp(2.125rem,3.6vw,2.75rem)]">
                   {price(cents)}
                 </span>
                 <span className="font-bold"> a month</span>
               </p>
-              {early && <p className="text-[16px] text-ink2">{early}</p>}
-              <ul className="m-0 list-none p-0 text-[16px]">
+              {early && <p className="text-[1rem] text-ink2">{early}</p>}
+              <ul className="m-0 list-none p-0 text-[1rem]">
                 {lines.map((line) => (
                   <li key={line} className="border-t border-line py-2">
                     {line}
@@ -109,7 +109,7 @@ export function PlanCards({
           );
         })}
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1 text-[15px] text-mut">
+      <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1 text-[0.9375rem] text-mut">
         <p>
           {PROCESSING_LABEL} card processing, charged by Stripe, on each plan.
         </p>

@@ -32,7 +32,7 @@ export default function HomePage() {
           <section
             id="product"
             aria-label="The product"
-            className="wrap sec grid grid-cols-[minmax(0,1fr)] gap-[clamp(48px,7vw,96px)]"
+            className="wrap sec grid grid-cols-[minmax(0,1fr)] gap-[clamp(3rem,7vw,6rem)]"
           >
             <Ordering />
             <LiveOrders />

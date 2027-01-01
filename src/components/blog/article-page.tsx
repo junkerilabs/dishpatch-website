@@ -26,7 +26,7 @@ export function ArticlePage({
       <JsonLd data={articleData(article)} />
       <Header />
       <main id="main">
-        <article className="wrap pt-[clamp(28px,5vw,64px)] pb-[clamp(44px,6.4vw,88px)]">
+        <article className="wrap pt-[clamp(1.75rem,5vw,4rem)] pb-[clamp(2.75rem,6.4vw,5.5rem)]">
           <p>
             <Link href="/blog" className="more">
               Blog
@@ -34,7 +34,7 @@ export function ArticlePage({
           </p>
           <h1 className="d h1 max-w-[18em]">{article.title}</h1>
           <p className="lead mt-4 max-w-[38em]">{article.description}</p>
-          <p className="mt-4 text-[15px] text-mut">
+          <p className="mt-4 text-[0.9375rem] text-mut">
             {SITE_NAME},{" "}
             <time dateTime={article.published}>
               {dayInWords(article.published)}

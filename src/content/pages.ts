@@ -26,23 +26,27 @@ type PageInfo = {
   ownPicture?: boolean;
 };
 
+/** A search result shows about this many characters, and cuts the rest. */
+export const TITLE_LIMIT = 60;
+export const DESCRIPTION_LIMIT = 160;
+
 /** Each page's own title and description. No claim here that the page does not make. */
 export const PAGES = {
   home: {
     path: "/",
-    title: `${SITE_NAME}: online ordering on your own website, with no commission`,
-    description: `${SITE_NAME} builds an independent restaurant its own website with pickup and delivery ordering, a rewards program and a live list of orders for the kitchen. No commission on food.`,
+    title: `Online ordering for small, independent restaurants · ${SITE_NAME}`,
+    description: `${SITE_NAME} gives small, independent restaurants their own website with pickup and delivery ordering, rewards and live kitchen orders. No commission on food.`,
     listed: true,
   },
   pricing: {
     path: "/pricing",
-    title: `Pricing · ${SITE_NAME}`,
+    title: `Restaurant online ordering prices · ${SITE_NAME}`,
     description: `Start with no monthly fee and ${usd(ORDER_FEE_CENTS)} per card order, paid by the guest. Or pay a flat ${price(PLAN_CENTS.monthly)} a month${LATER_MONTHLY_CENTS === null ? "" : " as an early adopter"}${OFFER_ANNUAL ? `, or ${price(PLAN_CENTS.annual)} a month paid yearly` : ""}.`,
     listed: true,
   },
   demo: {
     path: "/demo",
-    title: `Book a demo · ${SITE_NAME}`,
+    title: `Book a demo of restaurant online ordering · ${SITE_NAME}`,
     description: `A ${CALL_MINUTES}-minute video call with someone who knows the product: a restaurant’s site, an order from checkout to the kitchen ticket, and the admin.`,
     listed: true,
   },
@@ -56,7 +60,7 @@ export const PAGES = {
   },
   blog: {
     path: "/blog",
-    title: `Blog for restaurant owners · ${SITE_NAME}`,
+    title: `Guides for independent restaurant owners · ${SITE_NAME}`,
     description:
       "Short guides for independent restaurants: what delivery apps cost, taking orders on your own website, and phone orders with fewer mistakes.",
     listed: true,
@@ -64,8 +68,8 @@ export const PAGES = {
   },
   about: {
     path: "/about",
-    title: `About ${SITE_NAME}`,
-    description: `What ${SITE_NAME} is, who it is for and what it is not: websites with online ordering for independent restaurants, with no commission on food.`,
+    title: `About ${SITE_NAME}, online ordering for small restaurants`,
+    description: `What ${SITE_NAME} is, who it is for and what it is not: websites with online ordering for small, independent restaurants, with no commission on food.`,
     listed: true,
     ownPicture: true,
   },
@@ -95,10 +99,12 @@ export function articleMetadata(
   env: Env = process.env,
 ): Metadata {
   const article = ARTICLES[id];
+  // The name goes where there is room for it: a search result cuts a long title.
+  const named = `${article.title} · ${SITE_NAME}`;
   const metadata = metadataFor(
     {
       path: articlePath(article),
-      title: `${article.title} · ${SITE_NAME}`,
+      title: named.length <= TITLE_LIMIT ? named : article.title,
       description: article.description,
       listed: true,
       ownPicture: true,

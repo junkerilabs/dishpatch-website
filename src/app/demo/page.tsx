@@ -14,9 +14,9 @@ export default function DemoPage() {
       <Header />
       <main
         id="main"
-        className="wrap flex flex-wrap items-start gap-[clamp(28px,5.6vw,80px)] pt-[clamp(28px,5vw,64px)] pb-[clamp(44px,6.4vw,88px)]"
+        className="wrap flex flex-wrap items-start gap-[clamp(1.75rem,5.6vw,5rem)] pt-[clamp(1.75rem,5vw,4rem)] pb-[clamp(2.75rem,6.4vw,5.5rem)]"
       >
-        <div className="min-w-0 flex-[1_1_360px]">
+        <div className="min-w-0 flex-[1_1_22.5rem]">
           <h1 className="d h1">Book a demo</h1>
           <p className="lead mt-4 max-w-[30em]">
             A {CALL_MINUTES}-minute video call with someone who knows the
@@ -45,7 +45,7 @@ export default function DemoPage() {
             alt="The admin’s Today screen: sales, orders, the average order, sales by hour and the day’s best sellers."
             width={1280}
             height={800}
-            sizes="(min-width: 1280px) 500px, (min-width: 981px) 42vw, 90vw"
+            sizes="(min-width: 1600px) 33vw, (min-width: 1280px) 500px, (min-width: 981px) 42vw, 90vw"
             caption="The admin’s Today screen, shown on the call"
             first
           />

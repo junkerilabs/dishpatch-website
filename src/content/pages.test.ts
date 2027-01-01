@@ -6,10 +6,12 @@ import { ARTICLES, articlePath } from "./articles";
 import {
   articleMetadata,
   baseMetadata,
+  DESCRIPTION_LIMIT,
   PAGES,
   pageMetadata,
   robotsRules,
   sitemapEntries,
+  TITLE_LIMIT,
 } from "./pages";
 import { searchAllowed, siteUrl } from "./site-settings";
 
@@ -32,9 +34,9 @@ describe("each page's title and description", () => {
   it("titles carry the name and descriptions fit a search result", () => {
     for (const page of Object.values(PAGES)) {
       expect(page.title).toContain(`${SITE_NAME}`);
-      expect(page.title.length).toBeLessThanOrEqual(70);
+      expect(page.title.length).toBeLessThanOrEqual(TITLE_LIMIT);
       expect(page.description.length).toBeGreaterThan(40);
-      expect(page.description.length).toBeLessThanOrEqual(200);
+      expect(page.description.length).toBeLessThanOrEqual(DESCRIPTION_LIMIT);
     }
   });
 
@@ -84,6 +86,16 @@ describe("articles", () => {
       expect(article.description.length).toBeLessThanOrEqual(160);
       expect(article.sources.length).toBeGreaterThan(0);
       expect(article.updated >= article.published).toBe(true);
+    }
+  });
+
+  it("their tags fit a search result too", () => {
+    for (const id of Object.keys(ARTICLES) as (keyof typeof ARTICLES)[]) {
+      const { title, description } = articleMetadata(id, BEFORE_LAUNCH);
+      const { absolute } = title as { absolute: string };
+      expect(absolute).toContain(ARTICLES[id].title);
+      expect(absolute.length).toBeLessThanOrEqual(TITLE_LIMIT);
+      expect(description?.length).toBeLessThanOrEqual(DESCRIPTION_LIMIT);
     }
   });
 
