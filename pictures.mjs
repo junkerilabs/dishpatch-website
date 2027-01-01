@@ -9,6 +9,9 @@ for (const [n, o] of [["d1440", { viewport: { width: 1440, height: 900 } }], ["d
     await p.goto("http://localhost:4322" + path, { waitUntil: "networkidle" });
     await p.screenshot({ path: `pictures/${n}-${name}.png` });
     await p.screenshot({ path: `pictures/${n}-${name}-tall.png`, clip: { x: 0, y: 0, width: p.viewportSize().width, height: 1900 }, fullPage: true });
+    const m = p.getByRole("banner").getByLabel("Menu");
+    if (await m.isVisible()) { await m.click(); await p.screenshot({ path: `pictures/${n}-menu.png` }); }
+    await p.screenshot({ path: `pictures/${n}-foot.png`, clip: { x: 0, y: (await p.evaluate(() => document.body.scrollHeight)) - 420, width: p.viewportSize().width, height: 420 }, fullPage: true });
   }
 }
 await b.close();
