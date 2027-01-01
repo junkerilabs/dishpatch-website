@@ -35,10 +35,10 @@ export const FOOTER_LINKS: NavLink[] = [
 export const DEMO_HREF: string | null = "/demo";
 
 /**
- * Where an owner writes to book a demo while the form cannot send, such as
- * hello@example.com. Manish has not chosen one, so the page names none.
+ * Where an owner writes: to book a demo, or about anything else. Cloudflare
+ * Email Routing forwards it. Chosen by Manish on January 1, 2027.
  */
-export const CONTACT_EMAIL: string | null = null;
+export const CONTACT_EMAIL = "hello@heyord.com";
 
 /**
  * The three cost figures under the home page's opening. Hidden for now, as

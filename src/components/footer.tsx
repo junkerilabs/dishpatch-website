@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { FOOTER_LINKS, type NavLink, SITE_NAME, TAGLINE } from "@/content/site";
+import {
+  CONTACT_EMAIL,
+  FOOTER_LINKS,
+  type NavLink,
+  SITE_NAME,
+  TAGLINE,
+} from "@/content/site";
 import { Logo } from "./logo";
 
 /**
@@ -20,6 +26,12 @@ export function Footer({
           <div className="flex-[1_1_280px]">
             <Logo height={28} />
             <p className="mt-3 max-w-[26em] text-[16px] text-ink2">{TAGLINE}</p>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="mt-1 inline-flex min-h-[40px] items-center text-[16px] font-semibold"
+            >
+              {CONTACT_EMAIL}
+            </a>
           </div>
           {links.length > 0 && (
             <nav
