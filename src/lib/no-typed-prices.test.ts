@@ -8,6 +8,7 @@ import {
   annualSavingCents,
   annualTotalCents,
   breakEvenOrders,
+  LATER_MONTHLY_CENTS,
   PLAN_CENTS,
   setupFeeCents,
 } from "./pricing";
@@ -24,12 +25,13 @@ function sources(dir: string): string[] {
   });
 }
 
-/** The decided numbers, as digits someone might type: 99, 79, 948, 240, 500. */
+/** The decided numbers, as digits someone might type: 149, 199, 500. */
 const decided = [
   PLAN_CENTS.monthly / 100,
   PLAN_CENTS.annual / 100,
   annualTotalCents() / 100,
   annualSavingCents() / 100,
+  (LATER_MONTHLY_CENTS ?? 0) / 100,
   setupFeeCents() / 100,
   breakEvenOrders("monthly"),
   breakEvenOrders("annual"),
@@ -52,9 +54,9 @@ describe("no typed prices", () => {
       "30¢",
       "a 25% commission",
       "2.9% +",
-      "99 a month",
-      "948 a year",
-      "save 240",
+      "149 a month",
+      "199 later",
+      "save 500",
     ])
       expect(text, text).toMatch(TYPED_PRICE);
   });

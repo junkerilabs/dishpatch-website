@@ -104,7 +104,7 @@ Waits for: The new admin having a screen for each of the four jobs: menu, payout
 ### switching-plans
 
 - “Switch when it pays to.”
-- “Switch to Monthly or Annual whenever you like.”
+- “Switch to Monthly whenever you like.”
 - “Billed each month.”
 - “Stop whenever you like.”
 - “Can I start on Pay per order and switch later?”
@@ -121,12 +121,11 @@ Waits for: Manish to confirm the terms: switching at any time, stopping Monthly 
 
 ### annual-and-set-up-fee
 
-- “One year paid up front: $#.”
 - “The $# set-up fee on Pay per order is paid once and is not in these sums.”
 - “What does the $# set-up fee cover?”
 - “We open your account, build your website and set everything up with you: menu, payouts, domain and kitchen printer.”
 - “It is charged once, on Pay per order.”
-- “The same work is done on Monthly and Annual, with no set-up fee.”
+- “The same work is done on Monthly, with no set-up fee.”
 
 Checked in: docs/dishpatch-build/README.md in makalu-web/frontend-next, section 5 “What the backend does not have yet”, row 11: annual billing paid up front was not found in the plan model, and the set-up fee is charged outside the product.
 
@@ -226,7 +225,7 @@ Checked in: docs/dishpatch-build/README.md in makalu-web/frontend-next, the open
 - “No commission.”
 - “No plan takes a commission on your food.”
 
-Checked in: src/lib/pricing.ts. Prices from Manish’s checklist for the website, January 1, 2027; fees as seeded in the backend (docs/dishpatch-build/README.md in makalu-web/frontend-next, section 4 “What the backend gives you today”, Fees).
+Checked in: src/lib/pricing.ts. Prices from Manish’s checklist for the website and his messages after it, January 1, 2027; fees as seeded in the backend (docs/dishpatch-build/README.md in makalu-web/frontend-next, section 4 “What the backend gives you today”, Fees).
 
 ### guests-pay-the-restaurant
 
@@ -378,7 +377,7 @@ Checked in: docs/dishpatch-build/README.md in makalu-web/frontend-next, section 
 ### prices
 
 - “Start with no monthly fee.”
-- “Website, online ordering and rewards from $# a month.”
+- “Website, online ordering and rewards from $# a month for early adopters.”
 - “No #% guest fee.”
 - “Nothing to pay each month, and no contract.”
 - “You pay the set-up once.”
@@ -389,15 +388,17 @@ Checked in: docs/dishpatch-build/README.md in makalu-web/frontend-next, section 
 - “Or pay a flat price, with no order fee”
 - “#% + #¢ card processing”
 - “No order fee for you or your guests”
-- “$# less a year than paying monthly”
+- “$# a month after the early adopter offer ends.”
+- “Early adopters keep $# for as long as they stay.”
+- “Monthly is counted at the early adopter price.”
 - “Card processing is Stripe’s charge on card payments, the same on every plan, taken before the payout reaches your bank.”
 - “Additional card processing fees may apply.”
 - “Who pays the $# order fee?”
 - “On Pay per order, the guest.”
 - “It shows as a service fee line at checkout on orders paid by card; cash orders carry none.”
-- “On the Monthly and Annual plans there is no order fee, so your guests see no service fee at all.”
+- “On Monthly there is no order fee, so your guests see no service fee at all.”
 
-Checked in: src/lib/pricing.ts. Prices from Manish’s checklist for the website, January 1, 2027; fees as seeded in the backend (docs/dishpatch-build/README.md in makalu-web/frontend-next, section 4 “What the backend gives you today”, Fees).
+Checked in: src/lib/pricing.ts. Prices from Manish’s checklist for the website and his messages after it, January 1, 2027; fees as seeded in the backend (docs/dishpatch-build/README.md in makalu-web/frontend-next, section 4 “What the backend gives you today”, Fees).
 
 ### plans-have-everything
 
@@ -411,10 +412,10 @@ Checked in: docs/dishpatch-build/README.md in makalu-web/frontend-next, section 
 ### which-plan-costs-least
 
 - “It depends on how many card orders you take.”
-- “On Pay per order your guests cover the cost; on the others you do.”
+- “On Pay per order your guests cover the cost; on Monthly you do.”
 - “At this volume Pay per order costs least each month, and your guests pay all of it.”
 - “At this volume a flat plan costs less in all than Pay per order once the $# your guests would pay in fees is counted, and their bill has no service fee on it.”
-- “A flat plan passes Pay per order at # card orders a month on Monthly and # on Annual.”
+- “Monthly passes Pay per order at # card orders a month.”
 - “A flat plan costs less in all once the fees your guests pay in a month come to more than the plan.”
 - “The table above shows where that point is.”
 
@@ -433,7 +434,7 @@ Note: Its price page does not give a card processing rate. The page counts the s
 ### comparison-sums
 
 - “What a month of orders costs you”
-- “At #% marketplace commission and a $# order, the $# Monthly plan pays for itself in about # orders a month.”
+- “At #% marketplace commission and a $# order, the Monthly plan at the early adopter price of $# pays for itself in about # orders a month.”
 - “At # orders it leaves you $# more each month than the marketplace.”
 - “Tax and tip are left out.”
 

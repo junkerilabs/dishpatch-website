@@ -16,7 +16,7 @@ const request: BookingRequest = {
   email: "asha@example.com",
   mobile: "555 010 0199",
   ordersToday: "Both",
-  plan: "Annual",
+  plan: "Monthly",
   start: "2026-12-29T19:00:00.000Z",
 };
 

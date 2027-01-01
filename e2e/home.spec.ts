@@ -107,7 +107,9 @@ test("the price, Book a demo and See pricing show without scrolling", async ({
   await page.goto("/");
   const main = page.getByRole("main");
   for (const part of [
-    main.getByText("from $99 a month", { exact: false }).first(),
+    main
+      .getByText("from $149 a month for early adopters", { exact: false })
+      .first(),
     main.getByRole("link", { name: "Book a demo" }).first(),
     main.getByRole("link", { name: "See pricing" }).first(),
   ])

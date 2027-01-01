@@ -20,8 +20,12 @@ test.describe("home: what it costs", () => {
     ).toBeVisible();
     for (const [plan, texts] of Object.entries({
       payPerOrder: ["$0 a month", "$1.00 service fee", "$500 set-up, once"],
-      monthly: ["$99 a month", "No set-up fee"],
-      annual: ["$79 a month", "No set-up fee", "$948"],
+      monthly: [
+        "$149 a month",
+        "Early adopter price",
+        "$199 a month after the early adopter offer ends.",
+        "No set-up fee",
+      ],
     }))
       for (const text of texts)
         await expect(section.locator(`[data-plan="${plan}"]`)).toContainText(
@@ -29,10 +33,10 @@ test.describe("home: what it costs", () => {
         );
 
     await expect(section.getByRole("status")).toHaveText(
-      "At 25% marketplace commission and a $40 order, the $99 Monthly plan pays for itself in about 12 orders a month. At 300 orders it leaves you $2,463 more each month than the marketplace.",
+      "At 25% marketplace commission and a $40 order, the Monthly plan at the early adopter price of $149 pays for itself in about 18 orders a month. At 300 orders it leaves you $2,413 more each month than the marketplace.",
     );
     await expect(column(page, "monthly")).toContainText(
-      "You pay in a month$537",
+      "You pay in a month$587",
     );
     await expect(column(page, "competitor")).toContainText(
       "Guests pay in fees$600",
@@ -52,13 +56,13 @@ test.describe("home: what it costs", () => {
     await section.getByLabel("Average order ($)").fill("20");
     await section.getByRole("radio", { name: "15%" }).check();
     for (const [id, pays] of Object.entries({
-      monthly: "$187",
+      monthly: "$237",
       payPerOrder: "$88",
       competitor: "$437",
       marketplace: "$300",
     }))
       await expect(column(page, id)).toContainText(`You pay in a month${pays}`);
-    await expect(column(page, "monthly")).toContainText("Plan$99");
+    await expect(column(page, "monthly")).toContainText("Plan$149");
     await expect(column(page, "payPerOrder")).toContainText("Set-up, once$500");
   });
 
@@ -71,7 +75,7 @@ test.describe("home: what it costs", () => {
     await page.keyboard.press("ArrowRight");
     await expect(section.getByRole("radio", { name: "30%" })).toBeChecked();
     await expect(section.getByRole("status")).toContainText(
-      "At 30% marketplace commission and a $40 order, the $99 Monthly plan pays for itself in about 10 orders a month.",
+      "At 30% marketplace commission and a $40 order, the Monthly plan at the early adopter price of $149 pays for itself in about 15 orders a month.",
     );
   });
 
@@ -82,7 +86,7 @@ test.describe("home: what it costs", () => {
     const page = await context.newPage();
     await page.goto("/#cost");
     await expect(column(page, "monthly")).toContainText(
-      "You pay in a month$537",
+      "You pay in a month$587",
     );
     // getByText does not look inside <noscript>.
     await expect(page.locator("#cost noscript p")).toBeVisible();

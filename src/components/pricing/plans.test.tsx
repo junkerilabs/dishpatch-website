@@ -29,23 +29,29 @@ describe("Plans", () => {
     ]);
   });
 
-  it("Monthly: $99 a month with no set-up fee", () => {
+  it("Monthly: $149 a month with no set-up fee", () => {
     const { container } = render(<Plans demoHref={null} />);
     const monthly = box(container, "monthly");
-    expect(monthly).toHaveTextContent("Monthly$99 a month");
+    expect(monthly).toHaveTextContent("MonthlyEarly adopter price$149 a month");
     expect(monthly).toHaveTextContent("No set-up fee");
     expect(monthly).toHaveTextContent(
       "Billed each month. Stop whenever you like.",
     );
   });
 
-  it("Annual: $79 a month, $948 up front, $240 less a year, no set-up fee", () => {
+  it("Annual is not offered for now", () => {
+    const { container } = render(<Plans demoHref="/demo" />);
+    expect(box(container, "annual")).toBeNull();
+    expect(container.textContent).not.toMatch(/annual|a year/i);
+  });
+
+  it("calls $199 a later price, never a regular one or a discount", () => {
     const { container } = render(<Plans demoHref={null} />);
-    const annual = box(container, "annual");
-    expect(annual).toHaveTextContent("Annual$79 a month");
-    expect(annual).toHaveTextContent("One year paid up front: $948.");
-    expect(annual).toHaveTextContent("$240 less a year than paying monthly");
-    expect(annual).toHaveTextContent("No set-up fee");
+    expect(box(container, "monthly")).toHaveTextContent(
+      "$199 a month after the early adopter offer ends. Early adopters keep $149 for as long as they stay.",
+    );
+    expect(container.textContent).not.toMatch(/regular|discount|save|% off/i);
+    expect(container.querySelector("s, del")).toBeNull();
   });
 
   it("every plan box lists “2.9% + 30¢ card processing”", () => {
@@ -54,9 +60,6 @@ describe("Plans", () => {
       "card processing2.9% + 30¢",
     );
     expect(box(container, "monthly")).toHaveTextContent(
-      "2.9% + 30¢ card processing",
-    );
-    expect(box(container, "annual")).toHaveTextContent(
       "2.9% + 30¢ card processing",
     );
   });
@@ -93,15 +96,8 @@ describe("Plans", () => {
     expect(monthly).toHaveTextContent("$179 a month");
     expect(monthly).toHaveTextContent("$129 set-up, once");
     expect(monthly).toHaveTextContent("3.1% + 35¢ card processing");
-    const annual = box(container, "annual");
-    expect(annual).toHaveTextContent("$149 a month");
-    expect(annual).toHaveTextContent("One year paid up front: $1,788.");
-    expect(annual).toHaveTextContent("$360 less a year than paying monthly");
-    expect(annual).toHaveTextContent("$129 set-up, once");
     // None of the old numbers is left behind.
-    expect(container.textContent).not.toMatch(
-      /\$79|\$948|\$240|\$99|\$500|\$1\.00|2\.9%/,
-    );
+    expect(container.textContent).not.toMatch(/\$149|\$500|\$1\.00|2\.9%/);
   });
 
   it("every plan button leads to Book a demo and carries its plan", () => {
@@ -112,11 +108,7 @@ describe("Plans", () => {
     expect(
       screen.getByRole("link", { name: "Choose Monthly" }),
     ).toHaveAttribute("href", "/demo?plan=monthly");
-    expect(screen.getByRole("link", { name: "Choose Annual" })).toHaveAttribute(
-      "href",
-      "/demo?plan=annual",
-    );
-    expect(screen.getAllByRole("link")).toHaveLength(3);
+    expect(screen.getAllByRole("link")).toHaveLength(2);
   });
 
   it("shows no plan button while Book a demo does not exist", () => {

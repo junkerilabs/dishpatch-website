@@ -12,7 +12,23 @@ export const PROCESSING_PERCENT = 2.9;
 export const PROCESSING_FIXED_CENTS = 30;
 
 /** Flat plans, a month, for one location. Annual is paid a year up front. */
-export const PLAN_CENTS = { monthly: 9900, annual: 7900 } as const;
+export const PLAN_CENTS = { monthly: 14900, annual: 13900 } as const;
+
+/**
+ * Monthly's price above is for early adopters, who keep it for as long as they
+ * stay. This is what Monthly costs after that offer ends. Nobody has paid it
+ * yet, so the site never calls it a regular price, a discount or a saving.
+ * When the offer ends, put this price in PLAN_CENTS and null here, and every
+ * mention of early adopters goes away.
+ */
+export const LATER_MONTHLY_CENTS: number | null = 19900;
+
+/**
+ * Whether Annual is offered. Not for now, as Manish asked on January 1, 2027.
+ * Set to true to bring it back on every page, and first have its price above
+ * and its set-up fee below decided.
+ */
+export const OFFER_ANNUAL: boolean = false;
 
 /** Set-up, charged once. Zero on a plan that has none. */
 export const SETUP_CENTS: SetupPrices = {
@@ -64,6 +80,20 @@ export const PLAN_NAMES: Record<PlanId, string> = {
   monthly: "Monthly",
   annual: "Annual",
 };
+
+/** The plans on offer, in the order every page lists them. */
+export const PLANS_ON_OFFER: PlanId[] = [
+  "payPerOrder",
+  "monthly",
+  ...(OFFER_ANNUAL ? (["annual"] as const) : []),
+];
+
+/** The flat plans on offer, by name: "Monthly", or "Monthly and Annual". */
+export const FLAT_PLAN_NAMES = PLANS_ON_OFFER.filter(
+  (plan) => plan !== "payPerOrder",
+)
+  .map((plan) => PLAN_NAMES[plan])
+  .join(" and ");
 
 // ---------- sums ----------
 
@@ -145,7 +175,9 @@ export function planCosts(cardOrders: number): PlanCost[] {
     },
     { plan: "monthly" as const, ownerCents: PLAN_CENTS.monthly, guestCents: 0 },
     { plan: "annual" as const, ownerCents: PLAN_CENTS.annual, guestCents: 0 },
-  ].map((row) => ({ ...row, togetherCents: row.ownerCents + row.guestCents }));
+  ]
+    .filter((row) => PLANS_ON_OFFER.includes(row.plan))
+    .map((row) => ({ ...row, togetherCents: row.ownerCents + row.guestCents }));
   const low = Math.min(...rows.map((row) => row.togetherCents));
   return rows.map((row) => ({ ...row, lowest: row.togetherCents === low }));
 }
@@ -280,25 +312,35 @@ export const PROCESSING_LABEL = `${percent(PROCESSING_PERCENT)} + ${PROCESSING_F
 /** The only thing cost comparisons say about card processing: Dishpatch does not charge or receive it. */
 export const PROCESSING_NOTE = "Additional card processing fees may apply.";
 
-const ALL_PLANS: PlanId[] = ["payPerOrder", "monthly", "annual"];
-
-/** The plans that have a set-up fee and those that have none, by name: "Monthly and Annual". */
+/** The plans that have a set-up fee and those that have none, by name. */
 export function setupPlanNames(setup: SetupPrices = SETUP_CENTS) {
   const names = (plans: PlanId[]) =>
     plans.map((plan) => PLAN_NAMES[plan]).join(" and ");
   return {
-    withFee: names(ALL_PLANS.filter((plan) => setup[plan] > 0)),
-    without: names(ALL_PLANS.filter((plan) => setup[plan] === 0)),
+    withFee: names(PLANS_ON_OFFER.filter((plan) => setup[plan] > 0)),
+    without: names(PLANS_ON_OFFER.filter((plan) => setup[plan] === 0)),
   };
 }
 
 /** The set-up fee, where a plan has one. */
 export const setupFeeCents = (setup: SetupPrices = SETUP_CENTS): number =>
-  Math.max(...Object.values(setup));
+  Math.max(...PLANS_ON_OFFER.map((plan) => setup[plan]));
 
 /** "$500 set-up, once" or "No set-up fee", as a plan box lists it. */
 export const setupLine = (cents: number): string =>
   cents > 0 ? `${price(cents)} set-up, once` : "No set-up fee";
+
+export const EARLY_PRICE_LABEL = "Early adopter price";
+
+/** What goes beside the early adopter price, or null once the offer is over. */
+export function earlyPriceNote(
+  monthlyCents: number = PLAN_CENTS.monthly,
+  laterCents: number | null = LATER_MONTHLY_CENTS,
+): string | null {
+  return laterCents === null
+    ? null
+    : `${price(laterCents)} a month after the early adopter offer ends. Early adopters keep ${price(monthlyCents)} for as long as they stay.`;
+}
 
 /** The sentence under the plan table for a number of card orders. */
 export function planVerdict(cardOrders: number): string {

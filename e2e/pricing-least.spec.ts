@@ -5,7 +5,7 @@ const shownTable = (page: import("@playwright/test").Page) =>
   page.locator("table.tbl").filter({ visible: true });
 
 test.describe("pricing: which plan costs least", () => {
-  test("opens on 150 card orders with Annual lowest, and passes the accessibility scan", async ({
+  test("opens on 150 card orders with Monthly lowest, and passes the accessibility scan", async ({
     page,
   }) => {
     const problems = watch(page);
@@ -17,15 +17,14 @@ test.describe("pricing: which plan costs least", () => {
     await expect(shownTable(page)).toHaveCount(1);
     await expect(shownTable(page).getByRole("rowheader")).toHaveText([
       "Pay per order",
-      "Monthly",
-      "Annual · lowest",
+      "Monthly · lowest",
     ]);
     await expect(
       shownTable(page).getByRole("row").nth(1).getByRole("cell"),
     ).toHaveText(["$0.00", "$150.00", "$150.00"]);
     await expect(
       page.getByText(
-        "A flat plan passes Pay per order at 99 card orders a month on Monthly and 79 on Annual.",
+        "Monthly passes Pay per order at 149 card orders a month.",
         { exact: false },
       ),
     ).toBeVisible();
@@ -39,7 +38,7 @@ test.describe("pricing: which plan costs least", () => {
     expect(problems).toEqual([]);
   });
 
-  test("60 orders makes Pay per order lowest; 400 makes Annual lowest", async ({
+  test("60 orders makes Pay per order lowest; 400 makes Monthly lowest", async ({
     page,
   }) => {
     await page.goto("/pricing");
@@ -48,7 +47,6 @@ test.describe("pricing: which plan costs least", () => {
     await expect(shownTable(page).getByRole("rowheader")).toHaveText([
       "Pay per order · lowest",
       "Monthly",
-      "Annual",
     ]);
     await expect(
       page.getByText(
@@ -60,8 +58,7 @@ test.describe("pricing: which plan costs least", () => {
     await page.getByRole("radio", { name: "400" }).check();
     await expect(shownTable(page).getByRole("rowheader")).toHaveText([
       "Pay per order",
-      "Monthly",
-      "Annual · lowest",
+      "Monthly · lowest",
     ]);
     await expect(
       shownTable(page).getByRole("row").nth(1).getByRole("cell"),
@@ -108,7 +105,7 @@ test.describe("pricing: which plan costs least", () => {
     const page = await context.newPage();
     await page.goto("/pricing");
     await expect(shownTable(page)).toHaveCount(1);
-    await expect(shownTable(page)).toContainText("Annual · lowest");
+    await expect(shownTable(page)).toContainText("Monthly · lowest");
     await page.getByRole("radio", { name: "60" }).check();
     await expect(shownTable(page)).toContainText("Pay per order · lowest");
     await context.close();

@@ -38,26 +38,23 @@ describe("WhichPlan", () => {
     render(<WhichPlan />);
     expect(rows("60")).toEqual([
       ["Pay per order · lowest", "$0.00", "$60.00", "$60.00"],
-      ["Monthly", "$99.00", "$0.00", "$99.00"],
-      ["Annual", "$79.00", "$0.00", "$79.00"],
+      ["Monthly", "$149.00", "$0.00", "$149.00"],
     ]);
   });
 
-  it("at 150 orders Annual is lowest", () => {
+  it("at 150 orders Monthly is lowest", () => {
     render(<WhichPlan />);
     expect(rows("150")).toEqual([
       ["Pay per order", "$0.00", "$150.00", "$150.00"],
-      ["Monthly", "$99.00", "$0.00", "$99.00"],
-      ["Annual · lowest", "$79.00", "$0.00", "$79.00"],
+      ["Monthly · lowest", "$149.00", "$0.00", "$149.00"],
     ]);
   });
 
-  it("at 400 orders Annual is lowest", () => {
+  it("at 400 orders Monthly is lowest", () => {
     render(<WhichPlan />);
     expect(rows("400")).toEqual([
       ["Pay per order", "$0.00", "$400.00", "$400.00"],
-      ["Monthly", "$99.00", "$0.00", "$99.00"],
-      ["Annual · lowest", "$79.00", "$0.00", "$79.00"],
+      ["Monthly · lowest", "$149.00", "$0.00", "$149.00"],
     ]);
   });
 
@@ -74,7 +71,7 @@ describe("WhichPlan", () => {
       for (const header of headers)
         expect(header).toHaveAttribute("scope", "col");
       const rowHeaders = within(table(orders)).getAllByRole("rowheader");
-      expect(rowHeaders).toHaveLength(3);
+      expect(rowHeaders).toHaveLength(2);
       for (const header of rowHeaders)
         expect(header).toHaveAttribute("scope", "row");
     }
@@ -97,7 +94,7 @@ describe("WhichPlan", () => {
     render(<WhichPlan />);
     expect(
       screen.getByText(
-        "Additional card processing fees may apply. The $500 set-up fee on Pay per order is paid once and is not in these sums. A flat plan passes Pay per order at 99 card orders a month on Monthly and 79 on Annual.",
+        "Additional card processing fees may apply. The $500 set-up fee on Pay per order is paid once and is not in these sums. Monthly is counted at the early adopter price. Monthly passes Pay per order at 149 card orders a month.",
       ),
     ).toBeInTheDocument();
   });

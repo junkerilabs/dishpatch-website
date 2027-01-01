@@ -11,6 +11,8 @@ import {
   DEFAULT_ADS_PERCENT,
   DEFAULT_COMMISSION_PERCENT,
   DEFAULT_MONTH,
+  EARLY_PRICE_LABEL,
+  LATER_MONTHLY_CENTS,
   type Month,
   type MonthColumn,
   monthColumns,
@@ -33,7 +35,7 @@ export function typedNumber(text: string, low: number, high: number): number {
 const TITLES: Record<MonthColumn["id"], { title: string; about: string }> = {
   monthly: {
     title: `${SITE_NAME}, ${PLAN_NAMES.monthly}`,
-    about: "No order fee",
+    about: LATER_MONTHLY_CENTS === null ? "No order fee" : EARLY_PRICE_LABEL,
   },
   payPerOrder: {
     title: `${SITE_NAME}, ${PLAN_NAMES.payPerOrder}`,
@@ -119,7 +121,7 @@ export function monthVerdict(month: Month): string {
     return `${at}, card processing costs as much as the commission, so a flat plan does not pay for itself.`;
   const [monthly, , , marketplace] = monthColumns(month);
   const more = marketplace.ownerCents - monthly.ownerCents;
-  return `${at}, the ${price(PLAN_CENTS.monthly)} Monthly plan pays for itself in about ${count(cover)} ${cover === 1 ? "order" : "orders"} a month.${
+  return `${at}, the Monthly plan at ${LATER_MONTHLY_CENTS === null ? "" : "the early adopter price of "}${price(PLAN_CENTS.monthly)} pays for itself in about ${count(cover)} ${cover === 1 ? "order" : "orders"} a month.${
     more > 0
       ? ` At ${count(orders)} orders it leaves you ${price(more)} more each month than the marketplace.`
       : ""

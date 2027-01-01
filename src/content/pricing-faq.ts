@@ -1,5 +1,6 @@
 import type { FaqItem } from "@/components/faq";
 import {
+  FLAT_PLAN_NAMES,
   ORDER_FEE_CENTS,
   price,
   SETUP_CENTS,
@@ -25,8 +26,7 @@ export function pricingFaq({
     {
       id: "faq-order-fee",
       question: `Who pays the ${usd(orderFeeCents)} order fee?`,
-      answer:
-        "On Pay per order, the guest. It shows as a service fee line at checkout on orders paid by card; cash orders carry none. On the Monthly and Annual plans there is no order fee, so your guests see no service fee at all.",
+      answer: `On Pay per order, the guest. It shows as a service fee line at checkout on orders paid by card; cash orders carry none. On ${FLAT_PLAN_NAMES} there is no order fee, so your guests see no service fee at all.`,
     },
     {
       id: "faq-switch-plan",

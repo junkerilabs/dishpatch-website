@@ -284,7 +284,7 @@ describe("DemoForm: sending", () => {
   it.each([
     ["?plan=pay-per-order", "Pay per order"],
     ["?plan=monthly", "Monthly"],
-    ["?plan=annual", "Annual"],
+    ["?plan=annual", "Not sure yet"],
     ["?plan=something-else", "Not sure yet"],
   ])("sends the plan whose button led here: %s", async (search, plan) => {
     window.history.replaceState(null, "", `/demo${search}`);

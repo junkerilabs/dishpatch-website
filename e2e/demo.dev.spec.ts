@@ -113,7 +113,7 @@ test.describe("book a demo, in local development", () => {
 });
 
 test("from the form to the booked page", async ({ page }) => {
-  await page.goto("/demo?plan=annual");
+  await page.goto("/demo?plan=monthly");
   const form = page.getByRole("form", { name: "Book a demo" });
   await expect(form.getByRole("group", { name: "Day" })).toBeVisible({
     timeout: 60_000,
