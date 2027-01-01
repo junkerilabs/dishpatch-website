@@ -53,8 +53,8 @@ const CARD =
 const CHECKLIST =
   "Manish’s checklist for the website and his messages after it, January 1, 2027";
 const PRICES = `src/lib/pricing.ts. Prices from ${CHECKLIST}; fees as seeded in the backend (${HAS}, Fees)`;
-const NOT_CHECKED =
-  "A check against the running backend and the new storefront. Neither the brief nor DWEB-22 covers it.";
+const RUNS =
+  "Read in the code that runs on January 1, 2027: the server at 8a8a6c81 and the restaurant websites and admin at f83b3d4";
 
 export const CLAIMS: Claim[] = [
   // ── What Dishpatch is ────────────────────────────────────────────────────
@@ -105,10 +105,8 @@ export const CLAIMS: Claim[] = [
   // ── Ordering ─────────────────────────────────────────────────────────────
   {
     id: "storefront-layout",
-    status: "waiting",
-    source: "The storefront boards. The new storefront is being built.",
-    waitsFor:
-      "The new storefront, checked on a phone and a laptop. Its real screenshots came with DWEB-21.",
+    status: "true",
+    source: `${RUNS}: checkout is three numbered steps (src/storefront/ordering/checkout.tsx). Orders were placed on a computer, and on an iPhone on December 29, 2026`,
     says: [
       "Menu first, three steps to pay, and it reads the same on a phone as on a laptop.",
     ],
@@ -137,8 +135,8 @@ export const CLAIMS: Claim[] = [
   {
     id: "own-drivers",
     status: "waiting",
-    source: "Nothing in the brief or DWEB-22 says who delivers.",
-    waitsFor: NOT_CHECKED,
+    source: `${RUNS}: the restaurant delivers unless a location switches DoorDash Drive on, which has been tried only against a stand-in (docs/operations/doordash.md in the backend)`,
+    waitsFor: "Manish to confirm that own drivers is all we offer for now.",
     says: [
       `Does ${SITE_NAME} deliver the food?`,
       "Delivery is by your own drivers.",
@@ -155,10 +153,9 @@ export const CLAIMS: Claim[] = [
   {
     id: "apple-pay-google-pay",
     status: "waiting",
-    source:
-      "The brief says the backend returns what Stripe.js needs. It does not name Apple Pay or Google Pay.",
+    source: `${RUNS}: checkout offers Apple Pay and Google Pay where the phone and the Stripe account have them (src/storefront/ordering/card-payment.tsx)`,
     waitsFor:
-      "The new storefront's checkout showing Apple Pay and Google Pay, and the Stripe account having them switched on.",
+      "One test order paid with Apple Pay on a real iPhone. None has been recorded.",
     says: [
       "Card, Apple Pay or Google Pay, or cash if you allow it",
       "Card, Apple Pay or Google Pay, or cash at pickup and on delivery.",
@@ -199,17 +196,17 @@ export const CLAIMS: Claim[] = [
       "Do I have to change my point of sale?",
       "Keep your current POS.",
       "Keep the POS you already have: there is nothing to rip out or replace.",
-      "Orders arrive in a browser or on a tablet, and the ticket prints in the kitchen.",
+      "Orders arrive in a browser or on a tablet, and a ticket can print in the kitchen.",
     ],
   },
   {
     id: "orders-accepted-automatically",
-    status: "waiting",
-    source: `${CARD}. ${DECIDED}, decision 5. ${LACKS}, row 1: orders start PENDING today`,
-    waitsFor: "Backend story KAN-306, automatic acceptance.",
+    status: "changed",
+    source: `${RUNS}: a location accepts orders by itself unless it is switched off (V550). A kitchen ticket prints once its number of copies is set; until then only the receipt prints (PrintOptions.java)`,
+    was: "“…, and a ticket prints in the kitchen” and “each one prints a ticket in the kitchen”.",
     says: [
-      "Orders are accepted as they come in, and a ticket prints in the kitchen.",
-      "Orders are accepted as they come in, and each one prints a ticket in the kitchen.",
+      "Orders are accepted as they come in, and a ticket can print in the kitchen.",
+      "Orders are accepted as they come in, and each one can print a ticket in the kitchen.",
     ],
   },
   {
@@ -228,10 +225,8 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: "sold-out",
-    status: "waiting",
-    source: `${PLAN}, N-09: items can be switched off for one location. Whether an item comes back by itself the next day is not stated`,
-    waitsFor:
-      "A check of whether a sold-out item returns the next day by itself. If it does not, drop “for the day”.",
+    status: "true",
+    source: `${RUNS}: the switch in the menu marks an item sold out until the location next opens, worked out from its hours (src/admin/menu/stock-rules.ts), and it comes back by itself`,
     says: [
       "One switch marks an item sold out for the day.",
       "Switch one item off for the day without touching the rest of the menu.",
@@ -314,10 +309,8 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: "refunds",
-    status: "waiting",
-    source: `${HAS}, Admin: refunds with a quote. A refund of one item is not named there`,
-    waitsFor:
-      "A check that a refund can be for one item of an order, not only the whole order or an amount.",
+    status: "true",
+    source: `${RUNS}: “Whole order”, “Chosen items” or “Another amount” (src/admin/orders/refund-panel.tsx, RefundRequests.java)`,
     says: [
       "Refund a whole order or a single item.",
       "Refund a whole order or one item.",
@@ -346,31 +339,28 @@ export const CLAIMS: Claim[] = [
   {
     id: "not-a-template",
     status: "waiting",
-    source: `${DECIDED}, decisions 1 to 3: the site is built from presets over one section library, chosen by ${SITE_NAME}`,
+    source: `${DECIDED}, decisions 1 to 3: the site is built from designs over one set of sections, chosen by ${SITE_NAME}`,
     waitsFor:
-      "Manish to confirm the wording. The owner does not pick a template, but the site is built from a set of designs.",
+      "Manish to confirm the wording. The owner picks no template, but the site starts from one of our designs.",
     says: ["You do not pick a template and fill it in."],
   },
   {
     id: "owner-edits-content",
-    status: "waiting",
-    source: `${DECIDED}, decision 1, and ${LACKS}, rows 2 and 4: the backend has nowhere to store home page sections or content yet, and a pop-up has no type or rule`,
-    waitsFor:
-      "The backend storing a site's content and sections, and the Website screen in the admin.",
+    status: "changed",
+    source: `${RUNS}: the Website screen has the home page’s sections, texts and photos, and pop-ups (src/admin/website/). There is no screen for the domain name: see the claim “own-domain”`,
+    was: "“You add photos and text, then verify your domain name.”",
     says: [
       "You keep it current",
       "Change photos, text, sections and pop-ups in the admin.",
       "You change the photos, text and pop-ups.",
       "After that you change photos, text, home page sections and pop-ups yourself in the admin.",
-      "You add photos and text, then verify your domain name.",
+      "You add photos and text, and we connect your domain name with you.",
     ],
   },
   {
     id: "design-change-request",
-    status: "waiting",
-    source: `${LACKS}, row 3: no endpoint for a note from an owner to ${SITE_NAME}`,
-    waitsFor:
-      "An endpoint for a design-change note, and the Website screen in the admin.",
+    status: "true",
+    source: `${RUNS}: an owner sends a note from the Website screen and every operator gets an email (src/admin/website/website-extras.tsx, DesignRequestAlertMailer.java)`,
     says: [
       "Want a different look?",
       "Send a note from the Website screen and we change it for you.",
@@ -405,12 +395,10 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: "four-jobs",
-    status: "waiting",
-    source:
-      "The home board. The admin's screens are being built in the storefront project.",
-    waitsFor:
-      "The new admin having a screen for each of the four jobs: menu, payouts, website, and hours with delivery zones and printer.",
-    says: ["After that it is four jobs, each on its own screen in the admin."],
+    status: "changed",
+    source: `${RUNS}: the admin has the menu, payments, the website, and the hours, delivery zones and printer. The last are more than one screen`,
+    was: "“After that it is four jobs, each on its own screen in the admin.”",
+    says: ["After that it is four jobs, all in the admin."],
   },
 
   // ── Prices ───────────────────────────────────────────────────────────────
@@ -514,10 +502,9 @@ export const CLAIMS: Claim[] = [
   // ── The marketplace comparison ───────────────────────────────────────────
   {
     id: "marketplace-commission",
-    status: "waiting",
-    source: `${BRIEF}, section 3: the comparison’s three commission choices`,
-    note: "One large app’s own price page lists the same three rates for delivery, with card processing inside, and a lower one for pickup (merchants.doordash.com/en-US/pricing, read on 2027-01-01).",
-    waitsFor: "Manish to confirm the figures.",
+    status: "true",
+    source:
+      "The rates for delivery are on each app’s own price page, listed with the day it was read in src/content/sources.ts: 15, 25 and 30 percent at DoorDash, as in src/lib/market.ts",
     says: [
       "On a marketplace the guest belongs to the app.",
       `A marketplace also brings new guests and drivers; ${SITE_NAME} is for the guests who already know your name.`,
@@ -537,9 +524,9 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: "marketplace-ads",
-    status: "waiting",
-    source: `${BRIEF}, section 3: the two “ads and promotions” options above “None” are placeholders`,
-    waitsFor: "Manish to confirm the two figures.",
+    status: "true",
+    source:
+      "A question to the reader, not a figure of ours: none, 5 or 10 percent, and it opens on none",
     says: ["What you spend on its ads"],
   },
   {
@@ -622,9 +609,9 @@ export const CLAIMS: Claim[] = [
   {
     id: "design-changes-by-us",
     status: "waiting",
-    source: `${DECIDED}, decision 1. The same promise as “design-change-request”, without the screen`,
+    source: `${DECIDED}, decision 1. The same promise as “design-change-request”, which works`,
     waitsFor:
-      "Manish to confirm that design changes are part of every plan, and the owner being able to edit the site.",
+      "Manish to confirm that design changes are included in every plan.",
     says: [
       "After that you run it yourself, and we make the design changes you ask for.",
     ],

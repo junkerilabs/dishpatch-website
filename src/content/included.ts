@@ -38,7 +38,7 @@ export const INCLUDED: IncludedGroup[] = [
       },
       {
         name: "Ticket printing",
-        text: "Orders are accepted as they come in, and each one prints a ticket in the kitchen.",
+        text: "Orders are accepted as they come in, and each one can print a ticket in the kitchen.",
       },
       {
         name: "Sold out",

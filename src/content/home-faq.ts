@@ -7,7 +7,7 @@ export const HOME_FAQ: FaqItem[] = [
     id: "faq-point-of-sale",
     question: "Do I have to change my point of sale?",
     answer:
-      "No. Keep the POS you already have: there is nothing to rip out or replace. Orders arrive in a browser or on a tablet, and the ticket prints in the kitchen.",
+      "No. Keep the POS you already have: there is nothing to rip out or replace. Orders arrive in a browser or on a tablet, and a ticket can print in the kitchen.",
   },
   {
     id: "faq-delivery",

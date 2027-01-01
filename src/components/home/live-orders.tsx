@@ -1,7 +1,7 @@
 import { Shot } from "@/components/shot";
 
 const POINTS = [
-  "Orders are accepted as they come in, and a ticket prints in the kitchen.",
+  "Orders are accepted as they come in, and a ticket can print in the kitchen.",
   "One button moves an order to its next step, and the guest’s tracking page changes with it.",
   "When the kitchen is behind, one switch pauses online orders.",
 ];

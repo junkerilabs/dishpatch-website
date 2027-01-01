@@ -12,7 +12,7 @@ const STEPS = [
   },
   {
     title: "Check your website",
-    text: "We build it. You add photos and text, then verify your domain name.",
+    text: "We build it. You add photos and text, and we connect your domain name with you.",
   },
   {
     title: "Set hours and switch on",
@@ -38,7 +38,7 @@ export function GettingLive({
           </h2>
           <p className="lead mt-3 max-w-[36em]">
             You reach out, we open your account and build your site. After that
-            it is four jobs, each on its own screen in the admin.
+            it is four jobs, all in the admin.
           </p>
         </div>
         {demoHref && (
