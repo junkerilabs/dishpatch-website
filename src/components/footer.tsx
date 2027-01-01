@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { FOOTER_LINKS, type NavLink, SITE_NAME, TAGLINE } from "@/content/site";
+import {
+  CONTACT_EMAIL,
+  FOOTER_LINKS,
+  type NavLink,
+  SITE_NAME,
+  TAGLINE,
+} from "@/content/site";
 import { Logo } from "./logo";
 
 /**
@@ -20,14 +26,20 @@ export function Footer({
           <div className="flex-[1_1_280px]">
             <Logo height={28} />
             <p className="mt-3 max-w-[26em] text-[16px] text-ink2">{TAGLINE}</p>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="mt-1 inline-flex min-h-[40px] items-center text-[16px] font-semibold"
+            >
+              {CONTACT_EMAIL}
+            </a>
           </div>
           {links.length > 0 && (
             <nav
               aria-label={SITE_NAME}
-              className="max-w-[200px] flex-[1_1_140px]"
+              className="max-w-[420px] flex-[1_1_280px]"
             >
               <h2 className="eb">{SITE_NAME}</h2>
-              <ul className="mt-2 list-none p-0">
+              <ul className="mt-2 grid list-none grid-cols-2 gap-x-6 p-0">
                 {links.map(({ label, href }) => (
                   <li key={href}>
                     <Link

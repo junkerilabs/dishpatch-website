@@ -2,7 +2,10 @@
 
 import { describe, expect, it } from "vitest";
 import { SITE_NAME } from "@/content/site";
+import { ARTICLES, articlePath } from "./articles";
+import { COMPARISONS } from "./comparisons";
 import {
+  articleMetadata,
   baseMetadata,
   PAGES,
   pageMetadata,
@@ -51,7 +54,7 @@ describe("each page's title and description", () => {
     );
   });
 
-  it.each(["home", "pricing", "demo", "booked"] as const)(
+  it.each(Object.keys(PAGES) as (keyof typeof PAGES)[])(
     "the %s page's tags carry its title, description and address",
     (id) => {
       const metadata = pageMetadata(id, BEFORE_LAUNCH);
@@ -72,6 +75,46 @@ describe("each page's title and description", () => {
   );
 });
 
+describe("articles", () => {
+  it("each has its own address, a title that fits, and sources", () => {
+    const articles = Object.values(ARTICLES);
+    expect(new Set(articles.map(articlePath)).size).toBe(articles.length);
+    for (const article of articles) {
+      expect(article.slug).toMatch(/^[a-z]+(-[a-z]+)+$/);
+      expect(article.title.length).toBeLessThanOrEqual(60);
+      expect(article.description.length).toBeLessThanOrEqual(160);
+      expect(article.sources.length).toBeGreaterThan(0);
+      expect(article.updated >= article.published).toBe(true);
+    }
+  });
+
+  it("their tags say they are articles, with their days", () => {
+    const metadata = articleMetadata("commission", BEFORE_LAUNCH);
+    expect(metadata.openGraph).toMatchObject({
+      type: "article",
+      publishedTime: ARTICLES.commission.published,
+      url: articlePath(ARTICLES.commission),
+    });
+    expect(metadata.robots).toEqual({ index: false, follow: false });
+    expect(articleMetadata("commission", LIVE).robots).toEqual({
+      index: true,
+      follow: true,
+    });
+  });
+});
+
+describe("comparisons", () => {
+  it("each has a title and a description that fit, and names its sources", () => {
+    for (const comparison of Object.values(COMPARISONS)) {
+      expect(comparison.title.length).toBeLessThanOrEqual(70);
+      expect(comparison.description.length).toBeLessThanOrEqual(160);
+      expect(comparison.sources.length).toBeGreaterThan(0);
+      // Fair to the other side: what it does better is always there.
+      expect(comparison.theyHave.length).toBeGreaterThan(2);
+    }
+  });
+});
+
 describe("the site's address comes from one setting", () => {
   it("is not set by default, and nothing has an address typed in", () => {
     expect(siteUrl(BEFORE_LAUNCH)).toBeNull();
@@ -89,6 +132,18 @@ describe("the site's address comes from one setting", () => {
       "https://www.example.com/",
       "https://www.example.com/pricing",
       "https://www.example.com/demo",
+      "https://www.example.com/commission-calculator",
+      "https://www.example.com/vs",
+      "https://www.example.com/blog",
+      "https://www.example.com/about",
+      "https://www.example.com/contact",
+      "https://www.example.com/vs/owner",
+      "https://www.example.com/vs/chownow",
+      "https://www.example.com/vs/toast",
+      "https://www.example.com/vs/lightspeed",
+      "https://www.example.com/blog/delivery-app-commission-cost",
+      "https://www.example.com/blog/take-orders-on-your-own-website",
+      "https://www.example.com/blog/phone-orders-with-fewer-mistakes",
     ]);
     expect(robotsRules(LIVE).sitemap).toBe(
       "https://www.example.com/sitemap.xml",
@@ -153,6 +208,22 @@ describe("search engines stay out until launch", () => {
     for (const env of [BEFORE_LAUNCH, LIVE])
       expect(
         sitemapEntries(env).map((entry) => new URL(entry.url).pathname),
-      ).toEqual(["/", "/pricing", "/demo"]);
+      ).toEqual([
+        "/",
+        "/pricing",
+        "/demo",
+        "/commission-calculator",
+        "/vs",
+        "/blog",
+        "/about",
+        "/contact",
+        "/vs/owner",
+        "/vs/chownow",
+        "/vs/toast",
+        "/vs/lightspeed",
+        "/blog/delivery-app-commission-cost",
+        "/blog/take-orders-on-your-own-website",
+        "/blog/phone-orders-with-fewer-mistakes",
+      ]);
   });
 });

@@ -24,14 +24,21 @@ test.describe("book a demo, on a built site", () => {
     expect(problems).toEqual([]);
   });
 
-  test("says bookings open soon, with no field to fill in for nothing", async ({
+  test("opens an email with the questions and the chosen plan, and has no field to fill in for nothing", async ({
     page,
   }) => {
-    await page.goto("/demo");
+    await page.goto("/demo?plan=monthly");
     const main = page.getByRole("main");
+    const button = main.getByRole("link", { name: "Email us to book" });
+    await expect(button).toBeVisible();
+    await expect(button).toHaveAttribute(
+      "href",
+      /^mailto:hello@heyord\.com\?subject=Book%20a%20demo&body=.*Plan%3A%20Monthly/,
+    );
     await expect(
-      main.getByRole("heading", { name: "Online booking opens soon." }),
+      main.getByRole("link", { name: "hello@heyord.com" }),
     ).toBeVisible();
+    await expect(page.getByText("opens soon")).toHaveCount(0);
     await expect(page.getByRole("form")).toHaveCount(0);
     await expect(page.getByRole("textbox")).toHaveCount(0);
   });
