@@ -41,7 +41,7 @@ npm run check
    - Firefox's engine, and Safari's engine at desktop and iPhone size.
    - Every page at 360, 390, 768, 1280 and 1920 px: nothing runs off the side.
    - Every page with the keyboard alone, and with script switched off.
-6. `npm run check:speed`: Lighthouse on each page as a phone on a slow connection. A page fails under 95 for speed, under 100 for accessibility, or when its main content takes 2 seconds or more to show.
+6. `npm run check:speed`: Lighthouse on each page as a phone on a slow connection. A page fails under 95 for speed, under 100 for accessibility or good practice, when a check for search fails, or when its main content takes 2 seconds or more to show.
 7. `npm audit`.
 
 In Safari the tests move between controls with Option+Tab, which is Safari's own key for that. Plain Tab stops only at text boxes there unless the user changes a setting.
@@ -180,6 +180,12 @@ Two settings, read at build time.
 - `NEXT_PUBLIC_ALLOW_SEARCH=true`: lets search engines in. Without it,
   `robots.txt` turns every crawler away and every page says `noindex`. The
   build refuses this setting when the site's address is missing.
+
+The same setting adds `/llms.txt` (`src/content/llms.ts`), which tells programs
+that answer questions what the site is, and names in `robots.txt` the crawlers
+that find pages for ChatGPT and Claude (`ANSWER_CRAWLERS` in
+`src/content/pages.ts`). When a page's content changes, change its `updated` day
+there too: the sitemap gives it.
 
 `node scripts/make-social-image.ts` draws the social preview image and the
 touch icon again, for when the headline changes.
