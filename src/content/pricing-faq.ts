@@ -23,7 +23,7 @@ export function pricingFaq({
       id: "faq-switch-plan",
       question: "Can I start on Pay per order and switch later?",
       answer:
-        "Yes, at any time. Most restaurants switch when the fees their guests pay in a month come to more than a plan would cost. The table above shows where that point is.",
+        "Yes, at any time. A flat plan costs less in all once the fees your guests pay in a month come to more than the plan. The table above shows where that point is.",
     },
     {
       id: "faq-set-up-fee",

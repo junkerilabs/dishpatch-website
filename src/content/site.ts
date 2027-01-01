@@ -34,6 +34,12 @@ export const FOOTER_LINKS: NavLink[] = [
 /** Where "Book a demo" leads. */
 export const DEMO_HREF: string | null = "/demo";
 
+/**
+ * Where an owner writes to book a demo while the form cannot send, such as
+ * hello@example.com. Manish has not chosen one, so the page names none.
+ */
+export const CONTACT_EMAIL: string | null = null;
+
 /** The pricing page. */
 export const PRICING_HREF: string | null = "/pricing";
 

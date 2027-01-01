@@ -75,7 +75,7 @@ export const CLAIMS: Claim[] = [
     says: [
       "No commission.",
       "commission on your food",
-      "Every plan has the whole product and takes no commission on your food.",
+      "No plan takes a commission on your food.",
     ],
   },
   {
@@ -441,7 +441,7 @@ export const CLAIMS: Claim[] = [
     says: [
       "Every plan has all of it.",
       "Plans differ in how you pay, not in what you get.",
-      "The plans differ only in how you pay for it.",
+      "The plans differ in how you pay.",
       "Nothing below is an add-on, and no plan leaves any of it out.",
     ],
   },
@@ -491,17 +491,8 @@ export const CLAIMS: Claim[] = [
       "At this volume Pay per order costs least, and none of it comes from you.",
       "At this volume a flat plan costs less in all than Pay per order once the $# your guests would pay in fees is counted, and their bill has no service fee on it.",
       "A flat plan passes Pay per order at # card orders a month on Monthly and # on Annual.",
+      "A flat plan costs less in all once the fees your guests pay in a month come to more than the plan.",
       "The table above shows where that point is.",
-    ],
-  },
-  {
-    id: "most-restaurants-switch",
-    status: "waiting",
-    source: `The pricing board. ${SITE_NAME} has no restaurants to count yet.`,
-    waitsFor:
-      "Manish to confirm or reword. “Most restaurants switch” reads as a fact about customers.",
-    says: [
-      "Most restaurants switch when the fees their guests pay in a month come to more than a plan would cost.",
     ],
   },
 
@@ -513,8 +504,7 @@ export const CLAIMS: Claim[] = [
     waitsFor:
       "Manish to confirm the figures and a public source for the range of commission and for the other charges.",
     says: [
-      "A marketplace app takes a commission on each order, commonly between #% and #%.",
-      "Ads, sponsored listings and promotions are charged on top.",
+      "A marketplace app takes a commission on each order.",
       "Some apps also charge for a tablet, for joining, or a higher rate on orders that came through an ad.",
       "On a marketplace the guest belongs to the app.",
       `A marketplace also brings new guests and drivers; ${SITE_NAME} is for the guests who already know your name.`,
@@ -554,8 +544,6 @@ export const CLAIMS: Claim[] = [
       "A restaurant’s site, an order from checkout to the kitchen ticket, and the admin.",
       "The admin’s Today screen, shown on the call",
       "Online booking opens soon.",
-      "We use these details to arrange the call.",
-      "Also send me occasional product news by email.",
     ],
   },
 ];
@@ -586,7 +574,6 @@ export const NOT_CLAIMS: { why: string; says: string[] }[] = [
       "What each plan costs in a month at # card orders",
       "# card orders a month",
       "Your guests pay in fees",
-      "Plan you have in mind",
       "Have a look around before the call",
       "A restaurant’s ordering page",
     ],
@@ -611,11 +598,7 @@ export const NOT_CLAIMS: { why: string; says: string[] }[] = [
   {
     why: "It says what this page or form is doing, not what the product does.",
     says: [
-      "This form cannot send a booking yet.",
-      "We do not take them yet",
-      "Loading the days and times…",
-      "Picking a time needs scripts switched on in your browser.",
-      "Times shown struck through are taken.",
+      "You cannot book a call here yet.",
       "No call is booked from this page yet",
       "This page shows your call right after you book it.",
       "Pick a day and time on the Book a demo page.",

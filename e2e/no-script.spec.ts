@@ -73,24 +73,3 @@ test("the header and footer links work with script off", async ({
     .click();
   await expect(page).toHaveURL("/demo");
 });
-
-test("the demo form says that picking a time needs script, and cannot be sent", async ({
-  page,
-}) => {
-  // Switching script off in a test does not make the browser show what is
-  // inside <noscript>, as a real browser with script off does. So the page is
-  // served with each <noscript> opened up, which is what that browser sees.
-  await page.route("**/demo", async (route) => {
-    const response = await route.fetch();
-    const html = (await response.text()).replace(/<(\/?)noscript>/g, "<$1div>");
-    await route.fulfill({ response, body: html });
-  });
-  await page.goto("/demo");
-  await expect(
-    page.getByText("Picking a time needs scripts switched on in your browser."),
-  ).toBeVisible();
-  await expect(page.getByText("Loading the days and times…")).toBeHidden();
-  await expect(
-    page.getByRole("button", { name: "Book the call" }),
-  ).toBeDisabled();
-});
