@@ -158,7 +158,7 @@ Waits for: Manish to confirm the two figures.
 - “A #-minute video call with someone who knows the product.”
 - “A restaurant’s site, an order from checkout to the kitchen ticket, and the admin.”
 - “The admin’s Today screen, shown on the call”
-- “Online booking opens soon.”
+- “Fill in your answers and send it, and we write back to set the time.”
 
 Checked in: The demo board. docs/dishpatch-build/README.md in makalu-web/frontend-next, section 5 “What the backend does not have yet”, row 12: “Book a demo” has no endpoint.
 
@@ -489,12 +489,18 @@ A call to act or a pointer to another part of the site.
 
 It says what this page or form is doing, not what the product does.
 
-- “You cannot book a call here yet.”
+- “The button opens an email with our questions in it.”
+- “Nothing opened?”
+- “Email us to book”
+- “Best email to reach you”
+- “Online orders today (We do not take them yet / Marketplace apps only / Our own website / Both)”
+- “Days and times that suit you (Eastern time)”
+- “Write to hello@heyord.com yourself and tell us:”
 - “This is an example month.”
 - “Changing it needs JavaScript.”
 - “No call is booked from this page yet”
 - “This page shows your call right after you book it.”
-- “Pick a day and time on the Book a demo page.”
+- “You can ask for one on the Book a demo page.”
 - “What your guests would see and tap.”
 - “Where the kitchen sees each order and moves it along.”
 - “Where you add items, options and photos.”
