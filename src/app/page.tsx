@@ -13,7 +13,7 @@ import { Rewards } from "@/components/home/rewards";
 import { Website } from "@/components/home/website";
 import { WhatIsIncluded } from "@/components/home/what-is-included";
 import { pageMetadata } from "@/content/pages";
-import { DEMO_HREF, PRICING_HREF } from "@/content/site";
+import { DEMO_HREF, PRICING_HREF, SHOW_COST_STRIP } from "@/content/site";
 
 export const metadata: Metadata = pageMetadata("home");
 
@@ -23,7 +23,7 @@ export default function HomePage() {
       <Header />
       <main id="main">
         <Hero />
-        <CostStrip />
+        {SHOW_COST_STRIP && <CostStrip />}
         <section
           id="product"
           aria-label="The product"

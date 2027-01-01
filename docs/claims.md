@@ -224,7 +224,6 @@ Checked in: docs/dishpatch-build/README.md in makalu-web/frontend-next, the open
 ### no-commission
 
 - “No commission.”
-- “commission on your food”
 - “No plan takes a commission on your food.”
 
 Checked in: src/lib/pricing.ts. Prices decided by Manish; fees as seeded in the backend (docs/dishpatch-build/README.md in makalu-web/frontend-next, section 4 “What the backend gives you today”, Fees).
@@ -377,8 +376,6 @@ Checked in: docs/dishpatch-build/README.md in makalu-web/frontend-next, section 
 
 ### prices
 
-- “to start, with $# per card order”
-- “card processing, through Stripe”
 - “Start with no monthly fee.”
 - “Nothing to pay each month and nothing to pay up front.”
 - “The $# is added to the guest’s bill as a service fee on card orders.”
