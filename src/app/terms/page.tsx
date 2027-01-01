@@ -9,6 +9,7 @@ export const metadata: Metadata = pageMetadata("terms");
 export default function TermsPage() {
   return (
     <LegalPage
+      id="terms"
       title="Terms and Conditions"
       lead="The terms for using this website. Restaurants that sign up have terms of their own."
     >

@@ -12,6 +12,7 @@ export const metadata: Metadata = pageMetadata("privacy");
 export default function PrivacyPage() {
   return (
     <LegalPage
+      id="privacy"
       title="Privacy Policy"
       lead={`What ${SITE_NAME} learns about you on this website, what we use it for, and what you can ask us to do.`}
     >

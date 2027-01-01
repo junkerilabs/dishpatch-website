@@ -1,20 +1,26 @@
 import type { ReactNode } from "react";
 import { Header } from "@/components/header";
+import { JsonLd } from "@/components/json-ld";
 import { dayInWords } from "@/content/articles";
+import type { PageId } from "@/content/pages";
 import { LEGAL_UPDATED } from "@/content/site";
+import { pageData } from "@/content/structured-data";
 
 /** A page of terms: its title, the day it was last changed, and the text. */
 export function LegalPage({
+  id,
   title,
   lead,
   children,
 }: {
+  id: PageId;
   title: string;
   lead: string;
   children: ReactNode;
 }) {
   return (
     <>
+      <JsonLd data={pageData(id, title)} />
       <Header />
       <main
         id="main"

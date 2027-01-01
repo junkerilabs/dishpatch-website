@@ -20,6 +20,7 @@ export const metadata: Metadata = pageMetadata("partnerTerms");
 export default function PartnerTermsPage() {
   return (
     <LegalPage
+      id="partnerTerms"
       title="Partner Terms and Conditions"
       lead={`The terms for restaurants that use ${SITE_NAME} for their website and online orders.`}
     >

@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/header";
+import { JsonLd } from "@/components/json-ld";
 import { pageMetadata } from "@/content/pages";
 import { CONTACT_EMAIL } from "@/content/site";
+import { pageData } from "@/content/structured-data";
 
 export const metadata: Metadata = pageMetadata("contact");
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={pageData("contact", "Contact")} />
       <Header />
       <main
         id="main"

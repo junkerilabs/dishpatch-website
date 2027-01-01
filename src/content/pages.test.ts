@@ -154,6 +154,16 @@ describe("the site's address comes from one setting", () => {
   });
 });
 
+describe("the sitemap's days", () => {
+  it("gives each page the day it last changed, and none that is still to come", () => {
+    const tomorrow = new Date(Date.now() + 86_400_000).toISOString();
+    for (const { url, lastModified } of sitemapEntries(LIVE)) {
+      expect(lastModified, url).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(String(lastModified) < tomorrow, url).toBe(true);
+    }
+  });
+});
+
 describe("search engines stay out until launch", () => {
   it("by default robots.txt turns everyone away and every page says noindex", () => {
     expect(searchAllowed(BEFORE_LAUNCH)).toBe(false);
@@ -179,11 +189,20 @@ describe("search engines stay out until launch", () => {
 
   it("one setting lets them in to every page but the booked page", () => {
     expect(searchAllowed(LIVE)).toBe(true);
-    expect(robotsRules(LIVE).rules).toEqual({
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/demo/booked"],
-    });
+    const rule = { allow: "/", disallow: ["/demo/booked"] };
+    expect(robotsRules(LIVE).rules).toEqual([
+      { userAgent: "*", ...rule },
+      // The crawlers that answer questions in ChatGPT and Claude, by name.
+      {
+        userAgent: [
+          "OAI-SearchBot",
+          "ChatGPT-User",
+          "Claude-SearchBot",
+          "Claude-User",
+        ],
+        ...rule,
+      },
+    ]);
     for (const id of ["home", "pricing", "demo"] as const)
       expect(pageMetadata(id, LIVE).robots).toEqual({
         index: true,

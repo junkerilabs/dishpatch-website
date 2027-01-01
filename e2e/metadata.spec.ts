@@ -123,6 +123,8 @@ test("until launch, search engines are told to stay out", async ({
 }) => {
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toMatch(/User-Agent: \*\s+Disallow: \/\s*$/i);
+  // The file for programs that answer questions comes with the same switch.
+  expect((await request.get("/llms.txt")).status()).toBe(404);
   for (const [path] of PAGES) {
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(

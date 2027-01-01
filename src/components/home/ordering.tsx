@@ -14,7 +14,7 @@ export function Ordering() {
   return (
     <div className="flex flex-wrap items-center gap-[clamp(1.5rem,4.8vw,4rem)]">
       <figure className="m-0 min-w-0 flex-[1_1_20rem]">
-        <div className="flex justify-center gap-[clamp(0.625rem,1.6vw,1.25rem)]">
+        <div className="flex items-start justify-center gap-[clamp(0.625rem,1.6vw,1.25rem)]">
           <Shot
             file="phone-home.webp"
             alt="A restaurant’s site on a phone: the photo, the headline and a button to order pickup."

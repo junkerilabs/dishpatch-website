@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { MoreLink } from "@/components/button";
 import { ClosingCall } from "@/components/closing-call";
 import { Header } from "@/components/header";
+import { JsonLd } from "@/components/json-ld";
 import { pageMetadata } from "@/content/pages";
 import { DEMO_HREF, SITE_NAME } from "@/content/site";
+import { pageData } from "@/content/structured-data";
 
 export const metadata: Metadata = pageMetadata("about");
 
@@ -12,6 +14,7 @@ export const metadata: Metadata = pageMetadata("about");
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={pageData("about", "About")} />
       <Header />
       <main id="main">
         <div className="wrap pt-[clamp(1.75rem,5vw,4rem)] pb-[clamp(2.75rem,6.4vw,5.5rem)]">
