@@ -28,7 +28,7 @@ export const NAV_LINKS: NavLink[] = [
 /** The footer's column of links, headed with the name. */
 export const FOOTER_LINKS: NavLink[] = [
   { label: "Pricing", href: "/pricing" },
-  { label: "Commission calculator", href: "/commission-calculator" },
+  { label: "Calculator", href: "/commission-calculator" },
   { label: "Book a demo", href: "/demo" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },

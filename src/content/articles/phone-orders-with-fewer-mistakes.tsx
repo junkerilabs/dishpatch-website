@@ -78,7 +78,7 @@ export function PhoneOrdersWithFewerMistakes() {
 
       <h2>An order sheet to copy</h2>
       <p>
-        If your till is not beside the phone, print this on a pad. An empty box
+        If your POS is not beside the phone, print this on a pad. An empty box
         shows at a glance what nobody asked.
       </p>
       <ul>
@@ -110,7 +110,7 @@ export function PhoneOrdersWithFewerMistakes() {
       <h2>Card numbers</h2>
       <p>
         The safest card number is one nobody wrote down. If you take cards by
-        phone, type the number straight into the card machine or the till while
+        phone, type the number straight into the card machine or the POS while
         the guest reads it. The card companies’ rules do not allow anyone to
         keep the security code once the payment has gone through, and that
         includes a slip of paper by the phone. Paying at pickup avoids the

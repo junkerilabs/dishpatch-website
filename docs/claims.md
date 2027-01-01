@@ -477,7 +477,8 @@ Checked in: src/lib/pricing.ts: monthColumns, shareCents, processingFeeCents.
 - “It is not a marketplace.”
 - “It does not list you beside other restaurants, and it has no drivers to send.”
 - “A delivery app does both, and you can keep one beside your own site.”
-- “It does not ask you to change your till.”
+- “It does not ask you to change your POS.”
+- “Keep the one you already have: there is nothing to rip out or replace.”
 - “The site is on your own domain name, with your menu, your photos and your brand color.”
 - “Every price is on the pricing page: the plans, the set-up, what your guests pay, and what Monthly costs once the early adopter offer ends.”
 - “The prices are on our pricing page, and the rest you can ask on a call.”

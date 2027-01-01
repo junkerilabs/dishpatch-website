@@ -24,7 +24,7 @@ for (const path of PATHS)
   });
 
 test("the footer leads to every new page", async ({ page }) => {
-  for (const name of ["Commission calculator", "Blog", "About", "Contact"]) {
+  for (const name of ["Calculator", "Blog", "About", "Contact"]) {
     await page.goto("/");
     const link = page
       .getByRole("contentinfo")

@@ -47,7 +47,7 @@ export function EmailToBook() {
           </a>{" "}
           yourself and tell us:
         </p>
-        <ul className="grid gap-1 pl-5 text-[16px] text-ink2">
+        <ul className="grid list-disc gap-1 pl-5 text-[16px] text-ink2">
           {[...DEMO_QUESTIONS, DEMO_TIMES_QUESTION].map((question) => (
             <li key={question}>{question}</li>
           ))}

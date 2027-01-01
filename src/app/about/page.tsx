@@ -46,8 +46,8 @@ export default function AboutPage() {
                 both, and you can keep one beside your own site.
               </p>
               <p className="mt-3 text-ink2">
-                It does not ask you to change your till. Keep the POS you
-                already have: there is nothing to rip out or replace.
+                It does not ask you to change your POS. Keep the one you already
+                have: there is nothing to rip out or replace.
               </p>
             </section>
           </div>
