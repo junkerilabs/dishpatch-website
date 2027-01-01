@@ -3,10 +3,14 @@
 // without a reason, and `ALLOWED_EXTERNAL` is where that reason is written down.
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
+import { LOGIN_HREF } from "../src/content/site.ts";
 import { LOCAL_SITE_URL, siteUrl } from "../src/content/site-settings.ts";
 import { resolveFile } from "./serve.ts";
 
-export const ALLOWED_EXTERNAL: string[] = [];
+export const ALLOWED_EXTERNAL: string[] = [
+  // The operator console, where the Log in button leads.
+  ...(LOGIN_HREF ? [LOGIN_HREF] : []),
+];
 
 const ATTRIBUTE = /\s(href|src|srcset|imagesrcset)="([^"]*)"/gi;
 const ID = /\sid="([^"]+)"/g;
