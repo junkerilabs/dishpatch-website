@@ -10,6 +10,7 @@ import {
 } from "@/lib/pricing";
 import { ARTICLES, type ArticleId, articlePath } from "./articles";
 import { CLAIMS, type Claim, claimsStoppingLaunch } from "./claims";
+import { COMPARISONS, type ComparisonId, comparisonPath } from "./comparisons";
 import { SITE_NAME, SOCIAL_IMAGE_ALT } from "./site";
 import { LOCAL_SITE_URL, searchAllowed, siteUrl } from "./site-settings";
 
@@ -53,6 +54,12 @@ export const PAGES = {
       "Type in your orders, your average order and your commission, and see what a month costs on a delivery app and on your own ordering website.",
     listed: true,
     ownPicture: true,
+  },
+  compare: {
+    path: "/vs",
+    title: `Compare ${SITE_NAME} with Owner.com, ChowNow, Toast and Lightspeed`,
+    description: `What ${SITE_NAME} and four other companies charge a restaurant, from their own price pages, and what each of them does better.`,
+    listed: true,
   },
   blog: {
     path: "/blog",
@@ -123,6 +130,23 @@ const sharePicture = ({ path, title, ownPicture }: PageInfo) => ({
   height: 630,
   alt: ownPicture ? title : SOCIAL_IMAGE_ALT,
 });
+
+/** The same for a comparison. */
+export function comparisonMetadata(
+  id: ComparisonId,
+  env: Env = process.env,
+): Metadata {
+  const comparison = COMPARISONS[id];
+  return metadataFor(
+    {
+      path: comparisonPath(comparison),
+      title: comparison.title,
+      description: comparison.description,
+      listed: true,
+    },
+    env,
+  );
+}
 
 function metadataFor(page: PageInfo, env: Env): Metadata {
   const indexed = page.listed && searchAllowed(env);
@@ -195,6 +219,9 @@ export function sitemapEntries(env: Env = process.env): MetadataRoute.Sitemap {
     ...Object.values(PAGES)
       .filter((page: PageInfo) => page.listed)
       .map((page) => ({ url: `${base}${page.path}` })),
+    ...Object.values(COMPARISONS).map((comparison) => ({
+      url: `${base}${comparisonPath(comparison)}`,
+    })),
     ...Object.values(ARTICLES).map((article) => ({
       url: `${base}${articlePath(article)}`,
       lastModified: article.updated,

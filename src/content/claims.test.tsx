@@ -13,6 +13,11 @@ import Booked from "@/app/demo/booked/page";
 import Demo from "@/app/demo/page";
 import Home from "@/app/page";
 import Pricing from "@/app/pricing/page";
+import VsChowNow from "@/app/vs/chownow/page";
+import VsLightspeed from "@/app/vs/lightspeed/page";
+import VsOwner from "@/app/vs/owner/page";
+import Compare from "@/app/vs/page";
+import VsToast from "@/app/vs/toast/page";
 import { isSentence, sentencesOn } from "@/test/sentences";
 import {
   CLAIMS,
@@ -42,13 +47,18 @@ const PAGES: Record<string, () => ReactElement> = {
 };
 
 /**
- * An article is advice, and its outside facts carry their sources under it.
+ * An article is advice, a comparison quotes another company, and its outside facts carry their sources under it.
  * What it says about us is a claim like any other.
  */
 const ARTICLE_PAGES: Record<string, () => ReactElement> = {
   "/blog/delivery-app-commission-cost": Commission,
   "/blog/take-orders-on-your-own-website": OwnWebsite,
   "/blog/phone-orders-with-fewer-mistakes": PhoneOrders,
+  "/vs": Compare,
+  "/vs/owner": VsOwner,
+  "/vs/chownow": VsChowNow,
+  "/vs/toast": VsToast,
+  "/vs/lightspeed": VsLightspeed,
 };
 const ABOUT_US = new RegExp(`${SITE_NAME}|\\b(we|our|us)\\b`, "i");
 

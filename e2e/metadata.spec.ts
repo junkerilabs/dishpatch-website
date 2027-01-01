@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { ARTICLES, articlePath } from "../src/content/articles.ts";
+import { COMPARISONS, comparisonPath } from "../src/content/comparisons.ts";
 import { SITE_NAME, SOCIAL_IMAGE_ALT } from "../src/content/site.ts";
 
 const PAGES = [
@@ -11,9 +12,13 @@ const PAGES = [
     "/commission-calculator",
     `Delivery app commission calculator for restaurants · ${SITE_NAME}`,
   ],
+  ["/vs", `Compare ${SITE_NAME} with Owner.com, ChowNow, Toast and Lightspeed`],
   ["/blog", `Blog for restaurant owners · ${SITE_NAME}`],
   ["/about", `About ${SITE_NAME}`],
   ["/contact", `Contact ${SITE_NAME}`],
+  ...Object.values(COMPARISONS).map(
+    (comparison) => [comparisonPath(comparison), comparison.title] as const,
+  ),
   ...Object.values(ARTICLES).map(
     (article) =>
       [articlePath(article), `${article.title} · ${SITE_NAME}`] as const,

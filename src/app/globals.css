@@ -560,7 +560,7 @@ mark {
     vertical-align: top;
     font-weight: 400;
   }
-  .prose thead th {
+  .prose thead > tr > * {
     border-top: 0;
     font-size: 14px;
     font-weight: 700;
@@ -568,5 +568,19 @@ mark {
   .prose tr > :first-child {
     padding-left: 0;
     text-align: left;
+  }
+  /* Words, not figures, in every cell. */
+  .prose .vs {
+    table-layout: fixed;
+  }
+  .prose .vs th,
+  .prose .vs td {
+    text-align: left;
+  }
+  .prose .vs tbody th {
+    font-weight: 700;
+  }
+  .prose .vs tr > :first-child {
+    width: 26%;
   }
 }

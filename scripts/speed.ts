@@ -17,6 +17,7 @@ export const PAGES = [
   "/commission-calculator",
   "/blog",
   "/blog/delivery-app-commission-cost",
+  "/vs/owner",
   "/about",
   "/contact",
 ];
