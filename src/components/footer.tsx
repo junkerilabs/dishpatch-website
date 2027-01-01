@@ -36,10 +36,10 @@ export function Footer({
           {links.length > 0 && (
             <nav
               aria-label={SITE_NAME}
-              className="max-w-[200px] flex-[1_1_140px]"
+              className="max-w-[420px] flex-[1_1_280px]"
             >
               <h2 className="eb">{SITE_NAME}</h2>
-              <ul className="mt-2 list-none p-0">
+              <ul className="mt-2 grid list-none grid-cols-2 gap-x-6 p-0">
                 {links.map(({ label, href }) => (
                   <li key={href}>
                     <Link

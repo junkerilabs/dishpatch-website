@@ -4,9 +4,12 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { LOCAL_SITE_URL, siteUrl } from "../src/content/site-settings.ts";
+import { SOURCES } from "../src/content/sources.ts";
 import { resolveFile } from "./serve.ts";
 
-export const ALLOWED_EXTERNAL: string[] = [];
+export const ALLOWED_EXTERNAL: string[] = Object.values(SOURCES).map(
+  ({ href }) => href,
+);
 
 const ATTRIBUTE = /\s(href|src|srcset|imagesrcset)="([^"]*)"/gi;
 const ID = /\sid="([^"]+)"/g;

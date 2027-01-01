@@ -9,7 +9,17 @@ import lighthouse from "lighthouse";
 import { chromium } from "playwright";
 import { startServer } from "./serve.ts";
 
-export const PAGES = ["/", "/pricing", "/demo", "/demo/booked"];
+export const PAGES = [
+  "/",
+  "/pricing",
+  "/demo",
+  "/demo/booked",
+  "/commission-calculator",
+  "/blog",
+  "/blog/delivery-app-commission-cost",
+  "/about",
+  "/contact",
+];
 export const LIMITS = { speed: 95, accessibility: 100, mainContentMs: 2000 };
 const RUNS = 3;
 const PORT = 4322;

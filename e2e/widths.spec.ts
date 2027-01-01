@@ -2,7 +2,20 @@ import { expect, test } from "@playwright/test";
 
 // Nothing may run off the side of the screen, from a small phone to a wide monitor.
 const WIDTHS = [360, 390, 768, 1280, 1920];
-const PAGES = ["/", "/pricing", "/demo", "/demo/booked", "/no-such-page"];
+const PAGES = [
+  "/",
+  "/pricing",
+  "/demo",
+  "/demo/booked",
+  "/no-such-page",
+  "/commission-calculator",
+  "/blog",
+  "/blog/delivery-app-commission-cost",
+  "/blog/take-orders-on-your-own-website",
+  "/blog/phone-orders-with-fewer-mistakes",
+  "/about",
+  "/contact",
+];
 
 test.beforeEach(({ isMobile }) => {
   test.skip(

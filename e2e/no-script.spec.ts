@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { SITE_NAME } from "../src/content/site.ts";
 import { fitsWidth } from "./support.ts";
 
 // The site with script switched off: every page still reads, links still
@@ -13,6 +14,17 @@ const PAGES = [
   },
   { path: "/demo", heading: "Book a demo" },
   { path: "/demo/booked", heading: "No call is booked from this page yet" },
+  {
+    path: "/commission-calculator",
+    heading: "Delivery app commission calculator",
+  },
+  { path: "/blog", heading: "For restaurant owners" },
+  {
+    path: "/blog/delivery-app-commission-cost",
+    heading: "What delivery app commission really costs a restaurant",
+  },
+  { path: "/about", heading: `About ${SITE_NAME}` },
+  { path: "/contact", heading: "Contact us" },
 ];
 
 /** The text of each heading in the main content that can be seen. */
