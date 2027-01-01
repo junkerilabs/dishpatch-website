@@ -48,17 +48,21 @@ test.describe("home: opening and ordering", () => {
     });
     const drawn = await hero.evaluate(async (image: HTMLImageElement) => {
       await image.decode();
+      // The photo covers its box, so in a tall box it is drawn wider than the box.
+      const box = image.getBoundingClientRect();
+      const shape = image.naturalWidth / image.naturalHeight;
       return {
         file: image.currentSrc,
-        needed: image.getBoundingClientRect().width * window.devicePixelRatio,
+        needed:
+          Math.max(box.width, box.height * shape) * window.devicePixelRatio,
       };
     });
-    // The saved file is the smallest of 360, 720, 828, 1080 and 1280 px that is still sharp here.
+    // The saved file is the smallest of 360, 720, 828, 1080, 1280 and 1900 px that is still sharp here.
     const fileWidth = Number(
       drawn.file.match(/kitchen-flame-(\d+)\.webp$/)?.[1],
     );
     const wanted =
-      [360, 720, 828, 1080, 1280].find((w) => w >= drawn.needed) ?? 1280;
+      [360, 720, 828, 1080, 1280, 1900].find((w) => w >= drawn.needed) ?? 1900;
     expect(fileWidth).toBe(wanted);
 
     // The pictures further down wait until they are needed.
