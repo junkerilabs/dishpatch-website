@@ -1,6 +1,13 @@
 import type { Metadata, MetadataRoute } from "next";
 import { CALL_MINUTES } from "@/lib/booking";
-import { ORDER_FEE_CENTS, PLAN_CENTS, price, usd } from "@/lib/pricing";
+import {
+  LATER_MONTHLY_CENTS,
+  OFFER_ANNUAL,
+  ORDER_FEE_CENTS,
+  PLAN_CENTS,
+  price,
+  usd,
+} from "@/lib/pricing";
 import { CLAIMS, type Claim, claimsStoppingLaunch } from "./claims";
 import { SITE_NAME } from "./site";
 import { LOCAL_SITE_URL, searchAllowed, siteUrl } from "./site-settings";
@@ -27,7 +34,7 @@ export const PAGES = {
   pricing: {
     path: "/pricing",
     title: `Pricing · ${SITE_NAME}`,
-    description: `Start with no monthly fee and ${usd(ORDER_FEE_CENTS)} per card order, paid by the guest. Or pay a flat ${price(PLAN_CENTS.monthly)} a month, or ${price(PLAN_CENTS.annual)} a month paid yearly.`,
+    description: `Start with no monthly fee and ${usd(ORDER_FEE_CENTS)} per card order, paid by the guest. Or pay a flat ${price(PLAN_CENTS.monthly)} a month${LATER_MONTHLY_CENTS === null ? "" : " as an early adopter"}${OFFER_ANNUAL ? `, or ${price(PLAN_CENTS.annual)} a month paid yearly` : ""}.`,
     listed: true,
   },
   demo: {

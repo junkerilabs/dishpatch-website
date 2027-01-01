@@ -3,7 +3,7 @@ import { SITE_NAME } from "../src/content/site.ts";
 import { checkPage, fitsWidth, watch } from "./support.ts";
 
 test.describe("pricing: the plan boxes and what every plan includes", () => {
-  test("shows the three plans with the decided prices and passes the accessibility scan", async ({
+  test("shows the plans on offer with the decided prices and passes the accessibility scan", async ({
     page,
   }) => {
     const problems = watch(page);
@@ -24,13 +24,10 @@ test.describe("pricing: the plan boxes and what every plan includes", () => {
       "2.9% + 30¢",
     ]);
     const monthly = page.locator('[data-plan="monthly"]');
-    await expect(monthly).toContainText("$99 a month");
+    await expect(monthly).toContainText("$149 a month");
     await expect(monthly).toContainText("No set-up fee");
-    const annual = page.locator('[data-plan="annual"]');
-    await expect(annual).toContainText("$79 a month");
-    await expect(annual).toContainText("One year paid up front: $948.");
-    await expect(annual).toContainText("$240 less a year than paying monthly");
-    for (const plan of [payPerOrder, monthly, annual])
+    await expect(page.locator('[data-plan="annual"]')).toHaveCount(0);
+    for (const plan of [payPerOrder, monthly])
       await expect(plan).toContainText("2.9% + 30¢");
     await expect(
       page.getByText(/^Prices are for one location\./),

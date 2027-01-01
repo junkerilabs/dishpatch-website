@@ -7,9 +7,12 @@ import {
 } from "@/content/site";
 import {
   annualTotalCents,
+  EARLY_PRICE_LABEL,
+  earlyPriceNote,
   ORDER_FEE_CENTS,
   PLAN_CENTS,
   PLAN_NAMES,
+  PLANS_ON_OFFER,
   type PlanId,
   PROCESSING_LABEL,
   price,
@@ -18,7 +21,12 @@ import {
   usd,
 } from "@/lib/pricing";
 
-const CARDS: { id: PlanId; cents: number; lines: string[] }[] = [
+const ALL_CARDS: {
+  id: PlanId;
+  cents: number;
+  early?: string | null;
+  lines: string[];
+}[] = [
   {
     id: "payPerOrder",
     cents: 0,
@@ -31,6 +39,7 @@ const CARDS: { id: PlanId; cents: number; lines: string[] }[] = [
   {
     id: "monthly",
     cents: PLAN_CENTS.monthly,
+    early: earlyPriceNote(),
     lines: [
       "No order fee for you or your guests",
       setupLine(SETUP_CENTS.monthly),
@@ -48,7 +57,9 @@ const CARDS: { id: PlanId; cents: number; lines: string[] }[] = [
   },
 ];
 
-/** The three plans at the top of the cost section: what we charge, with nothing to click. */
+const CARDS = ALL_CARDS.filter(({ id }) => PLANS_ON_OFFER.includes(id));
+
+/** The plans on offer, at the top of the cost section: what we charge, with nothing to click. */
 export function PlanCards({
   demoHref = DEMO_HREF,
 }: {
@@ -61,7 +72,7 @@ export function PlanCards({
         Prices are for one location. No plan takes a commission on your food.
       </p>
       <div className="mt-[clamp(18px,2.4vw,28px)] grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] overflow-hidden rounded-lg border border-line">
-        {CARDS.map(({ id, cents, lines }) => {
+        {CARDS.map(({ id, cents, early, lines }) => {
           const href = demoHrefFor(id, demoHref);
           return (
             <div
@@ -71,11 +82,17 @@ export function PlanCards({
             >
               <h3 className="text-[19px] font-bold">{PLAN_NAMES[id]}</h3>
               <p>
+                {early && (
+                  <span className="block text-[15px] font-bold text-accd">
+                    {EARLY_PRICE_LABEL}
+                  </span>
+                )}
                 <span className="d text-[clamp(34px,3.6vw,44px)]">
                   {price(cents)}
                 </span>
                 <span className="font-bold"> a month</span>
               </p>
+              {early && <p className="text-[16px] text-ink2">{early}</p>}
               <ul className="m-0 list-none p-0 text-[16px]">
                 {lines.map((line) => (
                   <li key={line} className="border-t border-line py-2">

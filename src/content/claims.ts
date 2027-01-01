@@ -16,6 +16,7 @@
 // contract on 2026-12-23, and Jira card DWEB-22, checked against the contract
 // on 2026-12-24. Anything neither of them covers is marked "waiting".
 
+import { FLAT_PLAN_NAMES, OFFER_ANNUAL } from "../lib/pricing.ts";
 import { SHOW_COST_STRIP, SITE_NAME } from "./site.ts";
 
 export type ClaimStatus =
@@ -49,7 +50,8 @@ const DECIDED = `${BRIEF}, section 3 “Decisions Manish has made”`;
 const PLAN = "docs/DISHPATCH_UI_PLAN.md in makalu-web/frontend-next, section 6";
 const CARD =
   "Jira DWEB-22, checked against the backend's contract on 2026-12-24";
-const CHECKLIST = "Manish’s checklist for the website, January 1, 2027";
+const CHECKLIST =
+  "Manish’s checklist for the website and his messages after it, January 1, 2027";
 const PRICES = `src/lib/pricing.ts. Prices from ${CHECKLIST}; fees as seeded in the backend (${HAS}, Fees)`;
 const NOT_CHECKED =
   "A check against the running backend and the new storefront. Neither the brief nor DWEB-22 covers it.";
@@ -424,7 +426,7 @@ export const CLAIMS: Claim[] = [
           ]
         : []),
       "Start with no monthly fee.",
-      "Website, online ordering and rewards from $# a month.",
+      "Website, online ordering and rewards from $# a month for early adopters.",
       "No #% guest fee.",
       "Nothing to pay each month, and no contract.",
       "You pay the set-up once.",
@@ -435,13 +437,16 @@ export const CLAIMS: Claim[] = [
       "Or pay a flat price, with no order fee",
       "#% + #¢ card processing",
       "No order fee for you or your guests",
-      "$# less a year than paying monthly",
+      ...(OFFER_ANNUAL ? ["$# less a year than paying monthly"] : []),
+      "$# a month after the early adopter offer ends.",
+      "Early adopters keep $# for as long as they stay.",
+      "Monthly is counted at the early adopter price.",
       "Card processing is Stripe’s charge on card payments, the same on every plan, taken before the payout reaches your bank.",
       "Additional card processing fees may apply.",
       "Who pays the $# order fee?",
       "On Pay per order, the guest.",
       "It shows as a service fee line at checkout on orders paid by card; cash orders carry none.",
-      "On the Monthly and Annual plans there is no order fee, so your guests see no service fee at all.",
+      `On ${FLAT_PLAN_NAMES} there is no order fee, so your guests see no service fee at all.`,
     ],
   },
   {
@@ -463,7 +468,7 @@ export const CLAIMS: Claim[] = [
       "Manish to confirm the terms: switching at any time, stopping Monthly at any time, and one plan for each location.",
     says: [
       "Switch when it pays to.",
-      "Switch to Monthly or Annual whenever you like.",
+      `Switch to ${FLAT_PLAN_NAMES.replace(" and ", " or ")} whenever you like.`,
       "Billed each month.",
       "Stop whenever you like.",
       "Can I start on Pay per order and switch later?",
@@ -482,12 +487,12 @@ export const CLAIMS: Claim[] = [
     waitsFor:
       "Manish to confirm how Annual and the set-up fee are billed until the backend has them.",
     says: [
-      "One year paid up front: $#.",
+      ...(OFFER_ANNUAL ? ["One year paid up front: $#."] : []),
       "The $# set-up fee on Pay per order is paid once and is not in these sums.",
       "What does the $# set-up fee cover?",
       "We open your account, build your website and set everything up with you: menu, payouts, domain and kitchen printer.",
       "It is charged once, on Pay per order.",
-      "The same work is done on Monthly and Annual, with no set-up fee.",
+      `The same work is done on ${FLAT_PLAN_NAMES}, with no set-up fee.`,
     ],
   },
   {
@@ -497,10 +502,10 @@ export const CLAIMS: Claim[] = [
       "src/lib/pricing.ts: planCosts, lowestPlans, planVerdict and breakEvenOrders, each with unit tests",
     says: [
       "It depends on how many card orders you take.",
-      "On Pay per order your guests cover the cost; on the others you do.",
+      `On Pay per order your guests cover the cost; on ${FLAT_PLAN_NAMES} you do.`,
       "At this volume Pay per order costs least each month, and your guests pay all of it.",
       "At this volume a flat plan costs less in all than Pay per order once the $# your guests would pay in fees is counted, and their bill has no service fee on it.",
-      "A flat plan passes Pay per order at # card orders a month on Monthly and # on Annual.",
+      `Monthly passes Pay per order at # card orders a month${OFFER_ANNUAL ? ", and Annual at #" : ""}.`,
       "A flat plan costs less in all once the fees your guests pay in a month come to more than the plan.",
       "The table above shows where that point is.",
     ],
@@ -544,7 +549,7 @@ export const CLAIMS: Claim[] = [
       "src/lib/pricing.ts: monthColumns and ordersToCoverMonthly, each with unit tests",
     says: [
       "What a month of orders costs you",
-      "At #% marketplace commission and a $# order, the $# Monthly plan pays for itself in about # orders a month.",
+      "At #% marketplace commission and a $# order, the Monthly plan at the early adopter price of $# pays for itself in about # orders a month.",
       "At # orders it leaves you $# more each month than the marketplace.",
       "Tax and tip are left out.",
     ],

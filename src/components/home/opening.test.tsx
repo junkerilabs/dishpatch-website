@@ -23,7 +23,7 @@ describe("Hero", () => {
     render(<Hero demoHref={null} />);
     expect(
       screen.getByText(
-        "Website, online ordering and rewards from $99 a month. No commission. No 5% guest fee. Keep your current POS.",
+        "Website, online ordering and rewards from $149 a month for early adopters. No commission. No 5% guest fee. Keep your current POS.",
       ),
     ).toBeInTheDocument();
   });

@@ -31,12 +31,12 @@ describe("the questions about the bill", () => {
     const answer = (setup: Parameters<typeof pricingFaq>[0]) =>
       pricingFaq(setup).find((item) => item.id === "faq-set-up-fee")?.answer;
     expect(answer({})).toContain(
-      "It is charged once, on Pay per order. The same work is done on Monthly and Annual, with no set-up fee.",
+      "It is charged once, on Pay per order. The same work is done on Monthly, with no set-up fee.",
     );
     expect(
       answer({ setup: { payPerOrder: 0, monthly: 9900, annual: 9900 } }),
     ).toContain(
-      "It is charged once, on Monthly and Annual. The same work is done on Pay per order, with no set-up fee.",
+      "It is charged once, on Monthly. The same work is done on Pay per order, with no set-up fee.",
     );
   });
 

@@ -4,6 +4,9 @@ import {
   breakEvenOrders,
   count,
   DEFAULT_ORDER_VOLUME,
+  FLAT_PLAN_NAMES,
+  LATER_MONTHLY_CENTS,
+  OFFER_ANNUAL,
   ORDER_VOLUMES,
   PLAN_NAMES,
   PROCESSING_NOTE,
@@ -40,7 +43,7 @@ export function WhichPlan() {
             </h2>
             <p className="lead mt-3 max-w-[36em]">
               It depends on how many card orders you take. On Pay per order your
-              guests cover the cost; on the others you do.
+              guests cover the cost; on {FLAT_PLAN_NAMES} you do.
             </p>
           </div>
           <Pick
@@ -111,10 +114,14 @@ export function WhichPlan() {
         />
         <p className="mt-2 max-w-[46em] text-[15px] text-mut">
           {PROCESSING_NOTE} The {price(setupFeeCents())} set-up fee on{" "}
-          {setupPlanNames().withFee} is paid once and is not in these sums. A
-          flat plan passes Pay per order at {count(breakEvenOrders("monthly"))}{" "}
-          card orders a month on Monthly and {count(breakEvenOrders("annual"))}{" "}
-          on Annual.
+          {setupPlanNames().withFee} is paid once and is not in these sums.
+          {LATER_MONTHLY_CENTS !== null &&
+            " Monthly is counted at the early adopter price."}{" "}
+          Monthly passes Pay per order at {count(breakEvenOrders("monthly"))}{" "}
+          card orders a month
+          {OFFER_ANNUAL &&
+            `, and Annual at ${count(breakEvenOrders("annual"))}`}
+          .
         </p>
       </Switcher>
     </section>

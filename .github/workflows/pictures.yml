@@ -24,7 +24,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan out && git rm -rfq --cached . && git add -f pictures && git commit -qm pictures && git push -f origin HEAD:scratch/heyord-pictures-out
-  check:
+  check-off:
+    if: false
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:

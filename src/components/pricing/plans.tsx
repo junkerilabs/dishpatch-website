@@ -3,9 +3,13 @@ import { DEMO_HREF, demoHrefFor } from "@/content/site";
 import {
   annualSavingCents,
   annualTotalCents,
+  EARLY_PRICE_LABEL,
+  earlyPriceNote,
+  FLAT_PLAN_NAMES,
   ORDER_FEE_CENTS,
   PLAN_CENTS,
   PLAN_NAMES,
+  PLANS_ON_OFFER,
   type PlanPrices,
   PROCESSING_LABEL,
   price,
@@ -24,15 +28,17 @@ type PlansProps = {
   orderFeeCents?: number;
   setup?: SetupPrices;
   processingLabel?: string;
+  laterNote?: string | null;
 };
 
-/** The top of the pricing page: Pay per order, then Monthly and Annual. */
+/** The top of the pricing page: Pay per order, then the flat plans on offer. */
 export function Plans({
   demoHref = DEMO_HREF,
   plans = PLAN_CENTS,
   orderFeeCents = ORDER_FEE_CENTS,
   setup = SETUP_CENTS,
   processingLabel = PROCESSING_LABEL,
+  laterNote = earlyPriceNote(plans.monthly),
 }: PlansProps) {
   const payPerOrderHref = demoHrefFor("payPerOrder", demoHref);
   const payPerOrder = [
@@ -45,16 +51,20 @@ export function Plans({
     {
       id: "monthly" as const,
       cents: plans.monthly,
+      early: laterNote,
       billing: "Billed each month. Stop whenever you like.",
       saving: "",
     },
     {
       id: "annual" as const,
       cents: plans.annual,
+      early: null,
       billing: `One year paid up front: ${price(annualTotalCents(plans))}.`,
       saving: `${price(annualSavingCents(plans))} less a year than paying monthly`,
     },
-  ];
+  ].filter(({ id }) => PLANS_ON_OFFER.includes(id));
+  // One flat plan alone fills the width: its details go beside its price.
+  const alone = flat.length === 1;
   const flatLines = (id: "monthly" | "annual") => [
     setupLine(setup[id]),
     `${processingLabel} card processing`,
@@ -79,7 +89,8 @@ export function Plans({
           <h2 className="text-[22px] font-bold">{PLAN_NAMES.payPerOrder}</h2>
           <p className="mt-[6px] max-w-[32em] text-ink2">
             Nothing to pay each month, and no contract. You pay the set-up once.
-            Switch to Monthly or Annual whenever you like.
+            Switch to {FLAT_PLAN_NAMES.replace(" and ", " or ")} whenever you
+            like.
           </p>
         </div>
         <dl className="m-0 flex min-w-0 flex-[0_1_auto] flex-wrap justify-start gap-x-[clamp(14px,2vw,26px)] gap-y-3">
@@ -109,32 +120,52 @@ export function Plans({
         Or pay a flat price, with no order fee
       </h2>
       <div className="mt-[14px] grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] overflow-hidden rounded-lg border border-line bg-card">
-        {flat.map(({ id, cents, billing, saving }) => {
+        {flat.map(({ id, cents, early, billing, saving }) => {
           const href = demoHrefFor(id, demoHref);
           return (
             <div
               key={id}
               data-plan={id}
-              className="-mt-px -ml-px flex flex-col gap-[10px] border-t border-l border-line p-[clamp(18px,2.4vw,28px)]"
+              className={`-mt-px -ml-px flex flex-col gap-[10px] border-t border-l border-line p-[clamp(18px,2.4vw,28px)] ${
+                alone
+                  ? "md:grid md:grid-cols-2 md:gap-x-[clamp(24px,4vw,56px)]"
+                  : ""
+              }`}
             >
               <h3 className="text-[19px] font-bold">{PLAN_NAMES[id]}</h3>
               <p>
+                {early && (
+                  <span className="block text-[15px] font-bold text-accd">
+                    {EARLY_PRICE_LABEL}
+                  </span>
+                )}
                 <span className="d text-[clamp(34px,3.6vw,44px)]">
                   {price(cents)}
                 </span>
                 <span className="font-bold"> a month</span>
               </p>
+              {early && <p className="text-[16px] text-ink2">{early}</p>}
               <p className="text-[16px] text-ink2">{billing}</p>
-              <ul className="m-0 list-none p-0 text-[16px]">
+              <ul
+                className={`m-0 list-none p-0 text-[16px] ${
+                  alone ? "md:col-start-2 md:row-span-5 md:row-start-1" : ""
+                }`}
+              >
                 {flatLines(id).map((line) => (
                   <li key={line} className="border-t border-line py-2">
                     {line}
                   </li>
                 ))}
               </ul>
-              <p className="min-h-[1.5em] text-[15px] font-bold">{saving}</p>
+              {!alone && (
+                <p className="min-h-[1.5em] text-[15px] font-bold">{saving}</p>
+              )}
               {href && (
-                <ButtonLink href={href} variant="ink" className="mt-auto">
+                <ButtonLink
+                  href={href}
+                  variant="ink"
+                  className={alone ? "md:self-end" : "mt-auto"}
+                >
                   Choose {PLAN_NAMES[id]}
                 </ButtonLink>
               )}

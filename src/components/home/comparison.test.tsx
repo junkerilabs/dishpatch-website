@@ -27,11 +27,9 @@ describe("the plans at the top of the cost section", () => {
       "Pay per order$0 a monthYour guest pays a $1.00 service fee on a card order$500 set-up, onceNo contract",
     );
     expect(plan(container, "monthly")).toHaveTextContent(
-      "Monthly$99 a monthNo order fee for you or your guestsNo set-up feeBilled each month.",
+      "MonthlyEarly adopter price$149 a month$199 a month after the early adopter offer ends. Early adopters keep $149 for as long as they stay.No order fee for you or your guestsNo set-up feeBilled each month.",
     );
-    expect(plan(container, "annual")).toHaveTextContent(
-      "Annual$79 a monthNo order fee for you or your guestsNo set-up feeOne year paid up front: $948.",
-    );
+    expect(plan(container, "annual")).toBeNull();
   });
 
   it("each leads to Book a demo with its plan, and to nothing while that page is missing", () => {
@@ -53,10 +51,10 @@ describe("the calculator", () => {
     expect(screen.getByRole("radio", { name: "25%" })).toBeChecked();
     expect(screen.getByRole("radio", { name: "None" })).toBeChecked();
     expect(screen.getByRole("status")).toHaveTextContent(
-      "At 25% marketplace commission and a $40 order, the $99 Monthly plan pays for itself in about 12 orders a month. At 300 orders it leaves you $2,463 more each month than the marketplace.",
+      "At 25% marketplace commission and a $40 order, the Monthly plan at the early adopter price of $149 pays for itself in about 18 orders a month. At 300 orders it leaves you $2,413 more each month than the marketplace.",
     );
     expect(column(container, "monthly")).toHaveTextContent(
-      "Plan$99Share of sales$0Card processing$438You pay in a month$537Guests pay in fees$0Set-up, once$0",
+      "Plan$149Share of sales$0Card processing$438You pay in a month$587Guests pay in fees$0Set-up, once$0",
     );
     expect(column(container, "payPerOrder")).toHaveTextContent(
       "Plan$0Share of sales$0Card processing$438You pay in a month$438Guests pay in fees$300Set-up, once$500",
@@ -85,16 +83,16 @@ describe("the calculator", () => {
       within(column(container, id)).getByText("You pay in a month")
         .nextElementSibling?.textContent;
     // $0.88 card processing on $20.
-    expect(pays("monthly")).toBe("$187");
+    expect(pays("monthly")).toBe("$237");
     expect(pays("payPerOrder")).toBe("$88");
     expect(pays("competitor")).toBe("$437");
     expect(pays("marketplace")).toBe("$400");
-    expect(column(container, "monthly")).toHaveTextContent("Plan$99");
+    expect(column(container, "monthly")).toHaveTextContent("Plan$149");
     expect(column(container, "payPerOrder")).toHaveTextContent(
       "Set-up, once$500",
     );
     expect(screen.getByRole("status")).toHaveTextContent(
-      "At 15% marketplace commission, 5% on ads and a $20 order, the $99 Monthly plan pays for itself in about 32 orders a month. At 100 orders it leaves you $213 more each month than the marketplace.",
+      "At 15% marketplace commission, 5% on ads and a $20 order, the Monthly plan at the early adopter price of $149 pays for itself in about 48 orders a month. At 100 orders it leaves you $163 more each month than the marketplace.",
     );
   });
 
@@ -105,7 +103,7 @@ describe("the calculator", () => {
     await user.clear(orders);
     await user.type(orders, "5");
     expect(screen.getByRole("status")).toHaveTextContent(
-      /in about 12 orders a month\.$/,
+      /in about 18 orders a month\.$/,
     );
   });
 

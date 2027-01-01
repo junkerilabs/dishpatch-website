@@ -1,5 +1,5 @@
 import { PLAN_SLUGS } from "@/content/site";
-import { PLAN_NAMES } from "@/lib/pricing";
+import { PLAN_NAMES, PLANS_ON_OFFER } from "@/lib/pricing";
 
 export const ORDERS_TODAY_CHOICES = [
   "We do not take them yet",
@@ -10,18 +10,9 @@ export const ORDERS_TODAY_CHOICES = [
 
 export const PLAN_UNSURE = "Not sure yet";
 
-export const PLAN_CHOICES = [
-  PLAN_UNSURE,
-  PLAN_NAMES.payPerOrder,
-  PLAN_NAMES.monthly,
-  PLAN_NAMES.annual,
-] as const;
-
-/** The plan a plan box sent along in the address, /demo?plan=annual, as the form's choice. */
-export function planFromAddress(search: string): (typeof PLAN_CHOICES)[number] {
+/** The plan a plan box sent along in the address, /demo?plan=monthly, by name. A plan that is not on offer counts as none. */
+export function planFromAddress(search: string): string {
   const slug = new URLSearchParams(search).get("plan");
-  const id = (Object.keys(PLAN_SLUGS) as (keyof typeof PLAN_SLUGS)[]).find(
-    (key) => PLAN_SLUGS[key] === slug,
-  );
+  const id = PLANS_ON_OFFER.find((plan) => PLAN_SLUGS[plan] === slug);
   return id ? PLAN_NAMES[id] : PLAN_UNSURE;
 }
