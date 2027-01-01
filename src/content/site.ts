@@ -40,6 +40,13 @@ export const DEMO_HREF: string | null = "/demo";
  */
 export const CONTACT_EMAIL: string | null = null;
 
+/**
+ * The three cost figures under the home page's opening. Hidden for now, as
+ * Manish asked on January 1, 2027. Set to true to bring them back, and put
+ * them back in e2e/home.spec.ts.
+ */
+export const SHOW_COST_STRIP: boolean = false;
+
 /** The pricing page. */
 export const PRICING_HREF: string | null = "/pricing";
 
