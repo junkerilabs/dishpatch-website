@@ -38,7 +38,7 @@ export function PhoneMenu({ links }: { links: NavLink[] }) {
   };
 
   return (
-    <details ref={details} className="mnav md:hidden">
+    <details ref={details} className="mnav min-[900px]:hidden">
       <summary ref={summary} aria-label="Menu">
         <MenuIcon />
       </summary>
