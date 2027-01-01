@@ -3,7 +3,17 @@ import { pressTab } from "./support.ts";
 
 // Every link, button, choice and field on every page can be reached with the
 // Tab key alone, and shows where the keyboard is when it gets there.
-const PAGES = ["/", "/pricing", "/demo", "/demo/booked"];
+const PAGES = [
+  "/",
+  "/pricing",
+  "/demo",
+  "/demo/booked",
+  "/commission-calculator",
+  "/blog",
+  "/blog/delivery-app-commission-cost",
+  "/about",
+  "/contact",
+];
 
 /** What Tab should stop at: one stop per link, button, field or question, and one per set of choices. */
 const STOPS =

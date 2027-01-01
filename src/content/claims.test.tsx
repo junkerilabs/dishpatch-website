@@ -2,6 +2,13 @@ import { readFileSync } from "node:fs";
 import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import About from "@/app/about/page";
+import Commission from "@/app/blog/delivery-app-commission-cost/page";
+import Blog from "@/app/blog/page";
+import PhoneOrders from "@/app/blog/phone-orders-with-fewer-mistakes/page";
+import OwnWebsite from "@/app/blog/take-orders-on-your-own-website/page";
+import Calculator from "@/app/commission-calculator/page";
+import Contact from "@/app/contact/page";
 import Booked from "@/app/demo/booked/page";
 import Demo from "@/app/demo/page";
 import Home from "@/app/page";
@@ -16,6 +23,7 @@ import {
 } from "./claims";
 import { claimsDocument } from "./claims-document";
 import { baseMetadata } from "./pages";
+import { SITE_NAME } from "./site";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }),
@@ -27,15 +35,31 @@ const PAGES: Record<string, () => ReactElement> = {
   "/pricing": Pricing,
   "/demo": Demo,
   "/demo/booked": Booked,
+  "/commission-calculator": Calculator,
+  "/blog": Blog,
+  "/about": About,
+  "/contact": Contact,
 };
+
+/**
+ * An article is advice, and its outside facts carry their sources under it.
+ * What it says about us is a claim like any other.
+ */
+const ARTICLE_PAGES: Record<string, () => ReactElement> = {
+  "/blog/delivery-app-commission-cost": Commission,
+  "/blog/take-orders-on-your-own-website": OwnWebsite,
+  "/blog/phone-orders-with-fewer-mistakes": PhoneOrders,
+};
+const ABOUT_US = new RegExp(`${SITE_NAME}|\\b(we|our|us)\\b`, "i");
 
 /** Every sentence on the site, figures taken out, with the first page it is on. */
 function sentencesOnTheSite() {
   const found = new Map<string, string>();
-  for (const [path, Page] of Object.entries(PAGES)) {
+  for (const [path, Page] of Object.entries({ ...PAGES, ...ARTICLE_PAGES })) {
     const root = document.createElement("div");
     root.innerHTML = renderToStaticMarkup(<Page />);
     for (const sentence of sentencesOn(root).filter(isSentence)) {
+      if (path in ARTICLE_PAGES && !ABOUT_US.test(sentence)) continue;
       const key = withoutFigures(sentence);
       if (!found.has(key)) found.set(key, path);
     }

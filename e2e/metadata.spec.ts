@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { ARTICLES, articlePath } from "../src/content/articles.ts";
 import { SITE_NAME, SOCIAL_IMAGE_ALT } from "../src/content/site.ts";
 
 const PAGES = [
@@ -6,6 +7,17 @@ const PAGES = [
   ["/pricing", `Pricing · ${SITE_NAME}`],
   ["/demo", `Book a demo · ${SITE_NAME}`],
   ["/demo/booked", `Demo booked · ${SITE_NAME}`],
+  [
+    "/commission-calculator",
+    `Delivery app commission calculator for restaurants · ${SITE_NAME}`,
+  ],
+  ["/blog", `Blog for restaurant owners · ${SITE_NAME}`],
+  ["/about", `About ${SITE_NAME}`],
+  ["/contact", `Contact ${SITE_NAME}`],
+  ...Object.values(ARTICLES).map(
+    (article) =>
+      [articlePath(article), `${article.title} · ${SITE_NAME}`] as const,
+  ),
 ] as const;
 
 test.beforeEach(({ isMobile }) => {
@@ -39,6 +51,15 @@ test("each page has its own title, description and social tags", async ({
       "href",
       new RegExp(`${path === "/" ? "" : path}/?$`),
     );
+    // Passed on in a message, every page shows one picture, and it exists.
+    for (const tag of ['property="og:image"', 'name="twitter:image"']) {
+      const picture = page.locator(`meta[${tag}]`);
+      await expect(picture).toHaveCount(1);
+      const address = (await picture.getAttribute("content")) as string;
+      expect((await page.request.get(new URL(address).pathname)).status()).toBe(
+        200,
+      );
+    }
   }
   expect(seen.size).toBe(PAGES.length);
 });
@@ -84,7 +105,9 @@ test("the sitemap lists every page but the booked page", async ({
   const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
     (match) => new URL(match[1]).pathname,
   );
-  expect(paths).toEqual(["/", "/pricing", "/demo"]);
+  expect(paths).toEqual(
+    PAGES.map(([path]) => path).filter((path) => path !== "/demo/booked"),
+  );
   // Every address in the sitemap opens.
   for (const path of paths)
     expect((await request.get(path)).status()).toBe(200);

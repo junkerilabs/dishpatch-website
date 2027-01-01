@@ -12,15 +12,18 @@ import { Questions } from "@/components/home/questions";
 import { Rewards } from "@/components/home/rewards";
 import { Website } from "@/components/home/website";
 import { WhatIsIncluded } from "@/components/home/what-is-included";
+import { JsonLd } from "@/components/json-ld";
 import { PhoneBarArea } from "@/components/phone-bar";
 import { pageMetadata } from "@/content/pages";
 import { DEMO_HREF, PRICING_HREF, SHOW_COST_STRIP } from "@/content/site";
+import { siteData } from "@/content/structured-data";
 
 export const metadata: Metadata = pageMetadata("home");
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={siteData()} />
       <Header />
       <main id="main">
         <Hero />

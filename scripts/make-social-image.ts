@@ -1,10 +1,11 @@
-// Draws the social preview image and the touch icon, and writes the image's
-// description: plain type in the house look, no drawn product. Run it again if
+// Draws the social preview images and the touch icon, and writes the image's
+// descriptions: plain type in the house look, no drawn product. Run it again if
 // the headline or the name changes.
 //   node scripts/make-social-image.ts
 import { readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
-import { SOCIAL_IMAGE_ALT } from "../src/content/site.ts";
+import { ARTICLES, articlePath } from "../src/content/articles.ts";
+import { SITE_NAME, SOCIAL_IMAGE_ALT } from "../src/content/site.ts";
 
 const font = (name: string) =>
   readFileSync(
@@ -33,18 +34,59 @@ const browser = await chromium.launch();
 const social = await browser.newPage({
   viewport: { width: 1200, height: 630 },
 });
-await social.setContent(`<style>${FACES}
+/** Draws one picture and writes it, with its words, beside the page it is for. */
+async function draw(
+  folder: string,
+  heading: string,
+  line: string,
+  alt: string,
+) {
+  await social.setContent(`<style>${FACES}
 body{margin:0;width:1200px;height:630px;background:#F6F2E9;color:#14110F;display:flex;flex-direction:column;justify-content:space-between;padding:72px 80px;box-sizing:border-box}
 .logo{width:213px;height:64px}
-h1{margin:0;font:800 84px/1.06 Display;letter-spacing:-.025em}
+h1{margin:0;font:800 84px/1.06 Display;letter-spacing:-.025em;text-wrap:balance}
 p{margin:0;font:500 32px/1.35 Text;color:#3D372F;max-width:22em}
-</style><div class="logo">${LOGO}</div><div><h1>Online ordering on your own website. No commission.</h1></div><p>A website, ordering and rewards for independent restaurants.</p>`);
-await social.evaluate(() => document.fonts.ready);
-await social.screenshot({ path: "src/app/opengraph-image.png" });
-// The same picture and words for both kinds of preview.
-await social.screenshot({ path: "src/app/twitter-image.png" });
-for (const kind of ["opengraph", "twitter"])
-  writeFileSync(`src/app/${kind}-image.alt.txt`, SOCIAL_IMAGE_ALT);
+</style><div class="logo">${LOGO}</div><div><h1>${heading}</h1></div><p>${line}</p>`);
+  await social.evaluate(() => document.fonts.ready);
+  // The same picture and words for both kinds of preview.
+  for (const kind of ["opengraph", "twitter"]) {
+    await social.screenshot({ path: `${folder}/${kind}-image.png` });
+    writeFileSync(`${folder}/${kind}-image.alt.txt`, alt);
+  }
+}
+
+const LINE = "A website, ordering and rewards for independent restaurants.";
+await draw(
+  "src/app",
+  "Online ordering on your own website. No commission.",
+  LINE,
+  SOCIAL_IMAGE_ALT,
+);
+// The pages people pass on have a picture of their own. The rest show the one above.
+for (const [path, heading, line] of [
+  [
+    "commission-calculator",
+    "Delivery app commission calculator",
+    "Your orders, your commission, your month.",
+  ],
+  [
+    "blog",
+    "Guides for restaurant owners",
+    "Orders, delivery apps and the phone.",
+  ],
+  ["about", `About ${SITE_NAME}`, LINE],
+  ...Object.values(ARTICLES).map((article) => [
+    articlePath(article).slice(1),
+    article.title,
+    "A guide for restaurant owners.",
+  ]),
+])
+  await draw(
+    `src/app/${path}`,
+    heading,
+    line,
+    `${SITE_NAME}. ${heading}. ${line}`,
+  );
 
 const icon = await browser.newPage({ viewport: { width: 180, height: 180 } });
 await icon.setContent(
@@ -54,5 +96,5 @@ await icon.screenshot({ path: "src/app/apple-icon.png" });
 
 await browser.close();
 console.log(
-  "src/app/opengraph-image.png, twitter-image.png, their .alt.txt, apple-icon.png",
+  "opengraph-image.png, twitter-image.png and their .alt.txt for each page, and src/app/apple-icon.png",
 );

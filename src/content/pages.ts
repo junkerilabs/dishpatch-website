@@ -8,8 +8,9 @@ import {
   price,
   usd,
 } from "@/lib/pricing";
+import { ARTICLES, type ArticleId, articlePath } from "./articles";
 import { CLAIMS, type Claim, claimsStoppingLaunch } from "./claims";
-import { SITE_NAME } from "./site";
+import { SITE_NAME, SOCIAL_IMAGE_ALT } from "./site";
 import { LOCAL_SITE_URL, searchAllowed, siteUrl } from "./site-settings";
 
 type Env = Record<string, string | undefined>;
@@ -21,6 +22,8 @@ type PageInfo = {
   description: string;
   /** False for a page that should never be in search results or the sitemap. */
   listed: boolean;
+  /** True when scripts/make-social-image.ts draws a picture beside the page. */
+  ownPicture?: boolean;
 };
 
 /** Each page's own title and description. No claim here that the page does not make. */
@@ -43,6 +46,35 @@ export const PAGES = {
     description: `A ${CALL_MINUTES}-minute video call with someone who knows the product: a restaurant’s site, an order from checkout to the kitchen ticket, and the admin.`,
     listed: true,
   },
+  calculator: {
+    path: "/commission-calculator",
+    title: `Delivery app commission calculator for restaurants · ${SITE_NAME}`,
+    description:
+      "Type in your orders, your average order and your commission, and see what a month costs on a delivery app and on your own ordering website.",
+    listed: true,
+    ownPicture: true,
+  },
+  blog: {
+    path: "/blog",
+    title: `Blog for restaurant owners · ${SITE_NAME}`,
+    description:
+      "Short guides for independent restaurants: what delivery apps cost, taking orders on your own website, and phone orders with fewer mistakes.",
+    listed: true,
+    ownPicture: true,
+  },
+  about: {
+    path: "/about",
+    title: `About ${SITE_NAME}`,
+    description: `What ${SITE_NAME} is, who it is for and what it is not: websites with online ordering for independent restaurants, with no commission on food.`,
+    listed: true,
+    ownPicture: true,
+  },
+  contact: {
+    path: "/contact",
+    title: `Contact ${SITE_NAME}`,
+    description: `How to reach ${SITE_NAME}: one email address for a demo, prices, starting out and help with your restaurant’s site.`,
+    listed: true,
+  },
   booked: {
     path: "/demo/booked",
     title: `Demo booked · ${SITE_NAME}`,
@@ -54,8 +86,45 @@ export const PAGES = {
 export type PageId = keyof typeof PAGES;
 
 /** The metadata for one page: its title, description, address and social tags. */
-export function pageMetadata(id: PageId, env: Env = process.env): Metadata {
-  const page: PageInfo = PAGES[id];
+export const pageMetadata = (id: PageId, env: Env = process.env): Metadata =>
+  metadataFor(PAGES[id], env);
+
+/** The same for an article, with its days. */
+export function articleMetadata(
+  id: ArticleId,
+  env: Env = process.env,
+): Metadata {
+  const article = ARTICLES[id];
+  const metadata = metadataFor(
+    {
+      path: articlePath(article),
+      title: `${article.title} · ${SITE_NAME}`,
+      description: article.description,
+      listed: true,
+      ownPicture: true,
+    },
+    env,
+  );
+  return {
+    ...metadata,
+    openGraph: {
+      ...metadata.openGraph,
+      type: "article",
+      publishedTime: article.published,
+      modifiedTime: article.updated,
+    },
+  };
+}
+
+/** The picture shown when a page is passed on: its own where it has one, or the site's. */
+const sharePicture = ({ path, title, ownPicture }: PageInfo) => ({
+  url: `${ownPicture ? path : ""}/opengraph-image.png`,
+  width: 1200,
+  height: 630,
+  alt: ownPicture ? title : SOCIAL_IMAGE_ALT,
+});
+
+function metadataFor(page: PageInfo, env: Env): Metadata {
   const indexed = page.listed && searchAllowed(env);
   return {
     title: { absolute: page.title },
@@ -70,11 +139,13 @@ export function pageMetadata(id: PageId, env: Env = process.env): Metadata {
       title: page.title,
       description: page.description,
       url: page.path,
+      images: [sharePicture(page)],
     },
     twitter: {
       card: "summary_large_image",
       title: page.title,
       description: page.description,
+      images: [sharePicture(page)],
     },
   };
 }
@@ -120,7 +191,13 @@ export function robotsRules(env: Env = process.env): MetadataRoute.Robots {
 /** The sitemap: every listed page, with the site's address from the one setting. */
 export function sitemapEntries(env: Env = process.env): MetadataRoute.Sitemap {
   const base = siteUrl(env) ?? LOCAL_SITE_URL;
-  return Object.values(PAGES)
-    .filter((page: PageInfo) => page.listed)
-    .map((page) => ({ url: `${base}${page.path}` }));
+  return [
+    ...Object.values(PAGES)
+      .filter((page: PageInfo) => page.listed)
+      .map((page) => ({ url: `${base}${page.path}` })),
+    ...Object.values(ARTICLES).map((article) => ({
+      url: `${base}${articlePath(article)}`,
+      lastModified: article.updated,
+    })),
+  ];
 }
