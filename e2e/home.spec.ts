@@ -118,7 +118,7 @@ test.describe("the bar at the bottom of a phone", () => {
   const bar = (page: import("@playwright/test").Page) =>
     page.getByRole("navigation", { name: "Pricing and demo" });
 
-  test("stays away from the opening and the closing call, and shows in between", async ({
+  test("stays away from the opening, shows after it, and never covers the closing call", async ({
     page,
     isMobile,
   }) => {
@@ -146,7 +146,14 @@ test.describe("the bar at the bottom of a phone", () => {
           behavior: "instant",
         }),
       );
-      await expect(bar(page)).not.toBeInViewport();
+      // At the end of the page the bar stays where its part of the page ends.
+      const closing = await page
+        .getByRole("heading", { name: "See it running before you decide" })
+        .boundingBox();
+      const last = await bar(page).boundingBox();
+      expect((last?.y ?? 0) + (last?.height ?? 0)).toBeLessThan(
+        closing?.y ?? 0,
+      );
     }
   });
 
