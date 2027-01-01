@@ -41,7 +41,7 @@ npm run check
    - Firefox's engine, and Safari's engine at desktop and iPhone size.
    - Every page at 360, 390, 768, 1280 and 1920 px: nothing runs off the side.
    - Every page with the keyboard alone, and with script switched off.
-6. `npm run check:speed`: Lighthouse on each page as a phone on a slow connection. A page fails under 95 for speed, under 100 for accessibility, or when its main content takes 2 seconds or more to show.
+6. `npm run check:speed`: Lighthouse on each page as a phone on a slow connection. A page fails under 95 for speed, under 100 for accessibility or good practice, when a check for search fails, or when its main content takes 2 seconds or more to show.
 7. `npm audit`.
 
 In Safari the tests move between controls with Option+Tab, which is Safari's own key for that. Plain Tab stops only at text boxes there unless the user changes a setting.

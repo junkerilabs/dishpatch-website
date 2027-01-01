@@ -3,11 +3,13 @@ import { MoreLink } from "@/components/button";
 import { ClosingCall } from "@/components/closing-call";
 import { Header } from "@/components/header";
 import { Calculator } from "@/components/home/calculator";
+import { JsonLd } from "@/components/json-ld";
 import { PhoneBarArea } from "@/components/phone-bar";
 import { Sources } from "@/components/sources";
 import { ARTICLES, articlePath } from "@/content/articles";
 import { pageMetadata } from "@/content/pages";
 import { DEMO_HREF, PRICING_HREF, SITE_NAME } from "@/content/site";
+import { pageData } from "@/content/structured-data";
 import {
   DEFAULT_COMMISSION_PERCENT,
   DEFAULT_MONTH,
@@ -26,6 +28,9 @@ const ORDER = DEFAULT_MONTH.orderCents;
 export default function CalculatorPage() {
   return (
     <>
+      <JsonLd
+        data={pageData("calculator", "Delivery app commission calculator")}
+      />
       <Header />
       <main id="main">
         <div className="wrap pt-[clamp(1.75rem,5vw,4rem)] pb-[clamp(2.25rem,5vw,4rem)]">

@@ -9,10 +9,11 @@ describe("the speed check", () => {
     expect([...PAGES].sort()).toEqual([...listed, "/demo/booked"].sort());
   });
 
-  it("holds each page to 95 for speed, 100 for accessibility and under 2 seconds", () => {
+  it("holds each page to 95 for speed, 100 for accessibility and good practice, and under 2 seconds", () => {
     expect(LIMITS).toEqual({
       speed: 95,
       accessibility: 100,
+      practices: 100,
       mainContentMs: 2000,
     });
   });
@@ -24,16 +25,30 @@ describe("the speed check", () => {
 
   it("passes a page at the limits", () => {
     expect(
-      problemsWith("/", { speed: 95, accessibility: 100, mainContentMs: 1999 }),
+      problemsWith("/", {
+        speed: 95,
+        accessibility: 100,
+        practices: 100,
+        search: [],
+        mainContentMs: 1999,
+      }),
     ).toEqual([]);
   });
 
   it("names each thing that is wrong with a page", () => {
     expect(
-      problemsWith("/", { speed: 94, accessibility: 99, mainContentMs: 2000 }),
+      problemsWith("/", {
+        speed: 94,
+        accessibility: 99,
+        practices: 96,
+        search: ["meta-description"],
+        mainContentMs: 2000,
+      }),
     ).toEqual([
       "/: speed score 94, under 95",
       "/: accessibility score 99, under 100",
+      "/: good practice score 96, under 100",
+      "/: search check meta-description failed",
       "/: main content shows after 2000 ms, not under 2000 ms",
     ]);
   });

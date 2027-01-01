@@ -2,6 +2,8 @@ import Link from "next/link";
 import {
   CONTACT_EMAIL,
   FOOTER_LINKS,
+  FOOTER_NOTICE,
+  LEGAL_LINKS,
   type NavLink,
   SITE_NAME,
   TAGLINE,
@@ -9,8 +11,8 @@ import {
 import { Logo } from "./logo";
 
 /**
- * The footer. It links only to pages that exist. Privacy and terms pages are
- * not designed yet, so they are not here.
+ * The footer. It links only to pages that exist. Under the line are the pages
+ * of terms and the notice about Facebook and Google.
  */
 export function Footer({
   links = FOOTER_LINKS,
@@ -54,9 +56,30 @@ export function Footer({
             </nav>
           )}
         </div>
-        <p className="mt-7 border-t border-line pt-4 text-[0.875rem] text-mut">
-          © {year} {SITE_NAME}
-        </p>
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 border-t border-line pt-3 text-[0.875rem] text-mut">
+          <p className="py-2">
+            © {year} {SITE_NAME}
+          </p>
+          <nav aria-label="Terms">
+            <ul className="flex list-none flex-wrap gap-x-6 p-0">
+              {LEGAL_LINKS.map(({ label, href }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="inline-flex min-h-[2.5rem] items-center underline underline-offset-[3px] hover:opacity-80"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+        <div className="mt-3 grid max-w-[75em] gap-2 text-[0.8125rem] leading-normal text-mut">
+          {FOOTER_NOTICE.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+        </div>
       </div>
     </footer>
   );

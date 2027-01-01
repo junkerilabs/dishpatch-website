@@ -1,16 +1,30 @@
 import type { Metadata } from "next";
-import { BookDemo } from "@/components/demo/book-demo";
+import dynamic from "next/dynamic";
 import { EmailToBook } from "@/components/demo/email-to-book";
 import { Header } from "@/components/header";
+import { JsonLd } from "@/components/json-ld";
 import { CaptionedShot } from "@/components/shot";
 import { pageMetadata } from "@/content/pages";
-import { BOOKINGS_OPEN, CALL_MINUTES } from "@/lib/booking";
+import { pageData } from "@/content/structured-data";
+import { CALL_MINUTES } from "@/lib/booking";
+
+// The form brings its own libraries. Nobody downloads them while it is switched
+// off, and every page that links here would otherwise fetch them ahead. The
+// condition is BOOKINGS_OPEN's own, written out: the build leaves the form out
+// only when it can see the answer here.
+const BookDemo =
+  process.env.NODE_ENV === "development"
+    ? dynamic(() =>
+        import("@/components/demo/book-demo").then((form) => form.BookDemo),
+      )
+    : null;
 
 export const metadata: Metadata = pageMetadata("demo");
 
 export default function DemoPage() {
   return (
     <>
+      <JsonLd data={pageData("demo", "Book a demo")} />
       <Header />
       <main
         id="main"
@@ -50,7 +64,7 @@ export default function DemoPage() {
             first
           />
         </div>
-        {BOOKINGS_OPEN ? <BookDemo /> : <EmailToBook />}
+        {BookDemo ? <BookDemo /> : <EmailToBook />}
       </main>
     </>
   );

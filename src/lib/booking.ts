@@ -4,7 +4,8 @@
 // NOT CONNECTED. The backend has no endpoint for bookings and Manish has not
 // yet chosen where bookings go (a calendar tool, a form service or an email
 // address; see DWEB-18). To connect it, replace the bodies of `getAvailability`
-// and `submitBooking` and set BOOKINGS_OPEN. Nothing else on the site changes.
+// and `submitBooking` and set BOOKINGS_OPEN, here and in
+// src/app/demo/page.tsx. Nothing else on the site changes.
 //
 // Until then a booking can be made only in local development, where it goes
 // nowhere on purpose. Outside local development the form is switched off, so a

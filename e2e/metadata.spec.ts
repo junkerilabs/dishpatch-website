@@ -14,6 +14,9 @@ const PAGES = [
   ["/blog", `Guides for restaurant owners · ${SITE_NAME}`],
   ["/about", `About ${SITE_NAME}, online ordering for restaurants`],
   ["/contact", `Contact ${SITE_NAME}`],
+  ["/privacy", `Privacy Policy · ${SITE_NAME}`],
+  ["/terms", `Terms and Conditions · ${SITE_NAME}`],
+  ["/partner-terms", `Partner Terms and Conditions · ${SITE_NAME}`],
   // A long title goes without the name, so the start is what counts.
   ...Object.values(ARTICLES).map(
     (article) =>
@@ -120,6 +123,8 @@ test("until launch, search engines are told to stay out", async ({
 }) => {
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toMatch(/User-Agent: \*\s+Disallow: \/\s*$/i);
+  // The file for programs that answer questions comes with the same switch.
+  expect((await request.get("/llms.txt")).status()).toBe(404);
   for (const [path] of PAGES) {
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(

@@ -135,6 +135,9 @@ describe("the site's address comes from one setting", () => {
       "https://www.example.com/blog",
       "https://www.example.com/about",
       "https://www.example.com/contact",
+      "https://www.example.com/privacy",
+      "https://www.example.com/terms",
+      "https://www.example.com/partner-terms",
       "https://www.example.com/blog/delivery-app-commission-cost",
       "https://www.example.com/blog/take-orders-on-your-own-website",
       "https://www.example.com/blog/phone-orders-with-fewer-mistakes",
@@ -148,6 +151,16 @@ describe("the site's address comes from one setting", () => {
     expect(() =>
       siteUrl({ NEXT_PUBLIC_SITE_URL: "http://www.example.com" }),
     ).toThrow("https://");
+  });
+});
+
+describe("the sitemap's days", () => {
+  it("gives each page the day it last changed, and none that is still to come", () => {
+    const tomorrow = new Date(Date.now() + 86_400_000).toISOString();
+    for (const { url, lastModified } of sitemapEntries(LIVE)) {
+      expect(lastModified, url).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(String(lastModified) < tomorrow, url).toBe(true);
+    }
   });
 });
 
@@ -176,11 +189,20 @@ describe("search engines stay out until launch", () => {
 
   it("one setting lets them in to every page but the booked page", () => {
     expect(searchAllowed(LIVE)).toBe(true);
-    expect(robotsRules(LIVE).rules).toEqual({
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/demo/booked"],
-    });
+    const rule = { allow: "/", disallow: ["/demo/booked"] };
+    expect(robotsRules(LIVE).rules).toEqual([
+      { userAgent: "*", ...rule },
+      // The crawlers that answer questions in ChatGPT and Claude, by name.
+      {
+        userAgent: [
+          "OAI-SearchBot",
+          "ChatGPT-User",
+          "Claude-SearchBot",
+          "Claude-User",
+        ],
+        ...rule,
+      },
+    ]);
     for (const id of ["home", "pricing", "demo"] as const)
       expect(pageMetadata(id, LIVE).robots).toEqual({
         index: true,
@@ -210,6 +232,9 @@ describe("search engines stay out until launch", () => {
         "/blog",
         "/about",
         "/contact",
+        "/privacy",
+        "/terms",
+        "/partner-terms",
         "/blog/delivery-app-commission-cost",
         "/blog/take-orders-on-your-own-website",
         "/blog/phone-orders-with-fewer-mistakes",
