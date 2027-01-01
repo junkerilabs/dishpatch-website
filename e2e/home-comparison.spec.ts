@@ -84,9 +84,11 @@ test.describe("home: what it costs", () => {
     await expect(column(page, "monthly")).toContainText(
       "You pay in a month$537",
     );
-    await expect(
-      page.getByText("This is an example month.", { exact: false }),
-    ).toBeVisible();
+    // getByText does not look inside <noscript>.
+    await expect(page.locator("#cost noscript p")).toBeVisible();
+    await expect(page.locator("#cost noscript p")).toContainText(
+      "This is an example month.",
+    );
     await context.close();
   });
 
