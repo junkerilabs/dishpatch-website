@@ -25,10 +25,18 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Questions", href: "/#faq" },
 ];
 
+/**
+ * Where "Log in" leads: the operator console, on its own address. Asked for by
+ * Manish on January 1, 2027. A restaurant's own admin is at /admin on that
+ * restaurant's site, not here. Null takes the link off every page.
+ */
+export const LOGIN_HREF: string | null = "https://app.heyord.com";
+
 /** The footer's column of links, headed with the name. */
 export const FOOTER_LINKS: NavLink[] = [
   { label: "Pricing", href: "/pricing" },
   { label: "Book a demo", href: "/demo" },
+  ...(LOGIN_HREF ? [{ label: "Log in", href: LOGIN_HREF }] : []),
 ];
 
 /** Where "Book a demo" leads. */
