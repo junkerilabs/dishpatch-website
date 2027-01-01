@@ -13,24 +13,29 @@ export function Ordering() {
   const sizes = "(min-width: 701px) 250px, 42vw";
   return (
     <div className="flex flex-wrap items-center gap-[clamp(24px,4.8vw,64px)]">
-      <div className="flex min-w-0 flex-[1_1_320px] justify-center gap-[clamp(10px,1.6vw,20px)]">
-        <Shot
-          file="phone-home.webp"
-          alt="A restaurant’s site on a phone: the photo, the headline and a button to order pickup."
-          width={390}
-          height={800}
-          sizes={sizes}
-          className={phone}
-        />
-        <Shot
-          file="phone-checkout.webp"
-          alt="Checkout on a phone: the order’s total, where and when to pick it up, and the guest’s details."
-          width={390}
-          height={800}
-          sizes={sizes}
-          className={`${phone} mt-[clamp(20px,4vw,48px)]`}
-        />
-      </div>
+      <figure className="m-0 min-w-0 flex-[1_1_320px]">
+        <div className="flex justify-center gap-[clamp(10px,1.6vw,20px)]">
+          <Shot
+            file="phone-home.webp"
+            alt="A restaurant’s site on a phone: the photo, the headline and a button to order pickup."
+            width={390}
+            height={800}
+            sizes={sizes}
+            className={phone}
+          />
+          <Shot
+            file="phone-checkout.webp"
+            alt="Checkout on a phone: the order’s total, where and when to pick it up, and the guest’s details."
+            width={390}
+            height={800}
+            sizes={sizes}
+            className={`${phone} mt-[clamp(20px,4vw,48px)]`}
+          />
+        </div>
+        <figcaption className="mt-3 text-center text-[14px] text-mut">
+          Namche Kitchen, a sample restaurant
+        </figcaption>
+      </figure>
       <div className="min-w-0 flex-[1_1_380px]">
         <h2 className="d h2">A site your guests can order from</h2>
         <p className="lead mt-3 max-w-[32em]">

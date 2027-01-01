@@ -3,7 +3,7 @@ import { Shot } from "@/components/shot";
 const STEPS = [
   {
     title: "We design and build it",
-    text: "From your menu, your photos and your brand colour, on your own domain name. You see it before it goes live.",
+    text: "From your menu, your photos and your brand color, on your own domain name. You see it before it goes live.",
   },
   {
     title: "You keep it current",

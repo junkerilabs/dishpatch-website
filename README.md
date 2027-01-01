@@ -48,6 +48,8 @@ In Safari the tests move between controls with Option+Tab, which is Safari's own
 
 Product pictures are real screenshots of the storefront and its admin with made-up restaurants. `npm run shots` takes all of them again; [docs/shots.md](docs/shots.md) says what it needs, what is made up and where each food photo comes from. They are WebP files in four widths, made by `scripts/make-shots.sh` (needs `brew install webp`).
 
+The photo at the top of the home page is a stock photo; [docs/photos.md](docs/photos.md) has its source and license.
+
 ## What is where
 
 - `src/app`: the pages.

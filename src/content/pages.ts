@@ -21,7 +21,7 @@ export const PAGES = {
   home: {
     path: "/",
     title: `${SITE_NAME}: online ordering on your own website, with no commission`,
-    description: `${SITE_NAME} builds an independent restaurant its own website with pickup and delivery ordering, a rewards programme and a live list of orders for the kitchen. No commission on food.`,
+    description: `${SITE_NAME} builds an independent restaurant its own website with pickup and delivery ordering, a rewards program and a live list of orders for the kitchen. No commission on food.`,
     listed: true,
   },
   pricing: {

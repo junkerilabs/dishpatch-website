@@ -1,11 +1,13 @@
+import Image from "next/image";
 import { ButtonLink } from "@/components/button";
-import { CaptionedShot } from "@/components/shot";
 import { DEMO_HREF, SITE_NAME } from "@/content/site";
 
 /**
- * The opening: what Dishpatch is, the one call to action, and a real restaurant
- * site. "See a restaurant's site" from the board is left out until there is a
- * live sample site to open.
+ * The opening: what Dishpatch is, the one call to action, and people at work in
+ * a restaurant kitchen. The photo is a stock photo (docs/photos.md), so nothing
+ * here may say or suggest that the people in it are customers.
+ * "See a restaurant's site" from the board is left out until there is a live
+ * sample site to open.
  */
 export function Hero({ demoHref = DEMO_HREF }: { demoHref?: string | null }) {
   return (
@@ -17,7 +19,7 @@ export function Hero({ demoHref = DEMO_HREF }: { demoHref?: string | null }) {
         </h1>
         <p className="lead mt-[18px] max-w-[31em]">
           {SITE_NAME} builds an independent restaurant its own website with
-          pickup and delivery ordering, a rewards programme, and a live list of
+          pickup and delivery ordering, a rewards program, and a live list of
           orders for the kitchen. Guests pay you directly.
         </p>
         {demoHref && (
@@ -28,16 +30,19 @@ export function Hero({ demoHref = DEMO_HREF }: { demoHref?: string | null }) {
           </p>
         )}
       </div>
-      <CaptionedShot
-        className="flex-[1.2_1_440px]"
-        file="store-home.webp"
-        alt={`The home page of a restaurant site on ${SITE_NAME}: a photo of rice and curry, the headline “Dal bhat, momo and sekuwa, cooked fresh every day” and a button to order pickup.`}
-        width={1280}
-        height={820}
-        sizes="(min-width: 1280px) 590px, (min-width: 981px) 46vw, 90vw"
-        first
-        caption="Namche Kitchen, a sample restaurant"
-      />
+      <div className="min-w-0 flex-[1.3_1_440px]">
+        <Image
+          src="/photos/kitchen-team.webp"
+          alt="Four cooks in a restaurant kitchen, finishing two plates together."
+          width={1280}
+          height={853}
+          sizes="(min-width: 1280px) 590px, (min-width: 981px) 48vw, 90vw"
+          preload
+          fetchPriority="high"
+          loading="eager"
+          className="block h-auto w-full rounded-[10px]"
+        />
+      </div>
     </section>
   );
 }
