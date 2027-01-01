@@ -49,6 +49,11 @@
   .on-ink :focus-visible {
     outline-color: var(--color-hl);
   }
+  /* No paragraph ends on a line with one short word alone. */
+  p,
+  li {
+    text-wrap: pretty;
+  }
   summary {
     list-style: none;
   }
@@ -90,7 +95,6 @@
   .lead {
     font-size: clamp(17px, 1.5vw, 19px);
     color: var(--color-ink2);
-    text-wrap: pretty;
   }
   .m {
     font-weight: 700;
