@@ -2,7 +2,7 @@ import { chromium, devices } from "@playwright/test";
 import { startServer } from "./scripts/serve.ts";
 startServer("out", 4322);
 const b = await chromium.launch();
-for (const [n, o] of [["desktop", { viewport: { width: 1280, height: 800 } }], ["phone", devices["iPhone 15"]]]) {
+for (const [n, o] of [["desktop", { viewport: { width: 1440, height: 900 } }], ["phone", devices["iPhone 15"]]]) {
   const c = await b.newContext({ ...o, defaultBrowserType: undefined });
   const p = await c.newPage();
   for (const [name, path] of [["home", "/"], ["pricing", "/pricing"], ["demo", "/demo"]]) {
