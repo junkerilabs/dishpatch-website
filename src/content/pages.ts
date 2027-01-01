@@ -36,8 +36,8 @@ export const DESCRIPTION_LIMIT = 160;
 export const PAGES = {
   home: {
     path: "/",
-    title: `Online ordering for small, independent restaurants · ${SITE_NAME}`,
-    description: `${SITE_NAME} gives small, independent restaurants their own website with pickup and delivery ordering, rewards and live kitchen orders. No commission on food.`,
+    title: `Online ordering on your own website, no commission · ${SITE_NAME}`,
+    description: `${SITE_NAME} gives your restaurant its own website with pickup and delivery ordering, rewards and live kitchen orders. No commission on food.`,
     updated: "2027-01-01",
     listed: true,
   },
@@ -50,8 +50,8 @@ export const PAGES = {
   },
   demo: {
     path: "/demo",
-    title: `Book a demo of restaurant online ordering · ${SITE_NAME}`,
-    description: `A ${CALL_MINUTES}-minute video call with someone who knows the product: a restaurant’s site, an order from checkout to the kitchen ticket, and the admin.`,
+    title: `Book a demo of restaurant online ordering · $SITE_NAME`,
+    description: `A $CALL_MINUTES-minute video call with someone who knows the product: a restaurant’s site, an order from checkout to the kitchen ticket, and the admin.`,
     updated: "2027-01-01",
     listed: true,
   },
@@ -66,53 +66,53 @@ export const PAGES = {
   },
   blog: {
     path: "/blog",
-    title: `Guides for independent restaurant owners · ${SITE_NAME}`,
+    title: `Guides for restaurant owners · $SITE_NAME`,
     description:
-      "Short guides for independent restaurants: what delivery apps cost, taking orders on your own website, and phone orders with fewer mistakes.",
+      "Short guides for restaurant owners: what delivery apps cost, taking orders on your own website, and phone orders with fewer mistakes.",
     updated: "2027-01-01",
     listed: true,
     ownPicture: true,
   },
   about: {
     path: "/about",
-    title: `About ${SITE_NAME}, online ordering for small restaurants`,
-    description: `What ${SITE_NAME} is, who it is for and what it is not: websites with online ordering for small, independent restaurants, with no commission on food.`,
+    title: `About $SITE_NAME, online ordering for restaurants`,
+    description: `What ${SITE_NAME} is, who it is for and what it is not: websites with online ordering for restaurants, with no commission on food.`,
     updated: "2027-01-01",
     listed: true,
     ownPicture: true,
   },
   contact: {
     path: "/contact",
-    title: `Contact ${SITE_NAME}`,
-    description: `How to reach ${SITE_NAME}: one email address for a demo, prices, starting out and help with your restaurant’s site.`,
+    title: `Contact $SITE_NAME`,
+    description: `How to reach $SITE_NAME: one email address for a demo, prices, starting out and help with your restaurant’s site.`,
     updated: "2027-01-01",
     listed: true,
   },
   privacy: {
     path: "/privacy",
-    title: `Privacy Policy · ${SITE_NAME}`,
-    description: `What ${SITE_NAME} learns about visitors to this website, the cookies in use, and how to ask about your details.`,
+    title: `Privacy Policy · $SITE_NAME`,
+    description: `What $SITE_NAMElearns about visitors to this website, the cookies in use, and how to ask about your details.`,
     updated: "2027-01-01",
     listed: true,
   },
   terms: {
     path: "/terms",
-    title: `Terms and Conditions · ${SITE_NAME}`,
+    title: `Terms and Conditions · $SITE_NAME`,
     description: `The terms for using the ${SITE_NAME} website: prices, examples, articles and who owns what.`,
     updated: "2027-01-01",
     listed: true,
   },
   partnerTerms: {
     path: "/partner-terms",
-    title: `Partner Terms and Conditions · ${SITE_NAME}`,
-    description: `The terms for restaurants that use ${SITE_NAME}: plans and fees, card payments, duties on both sides, and ending the agreement.`,
+    title: `Partner Terms and Conditions · $SITE_NAME`,
+    description: `The terms for restaurants that use $SITE_NAME: plans and fees, card payments, duties on both sides, and ending the agreement.`,
     updated: "2027-01-01",
     listed: true,
   },
   booked: {
     path: "/demo/booked",
-    title: `Demo booked · ${SITE_NAME}`,
-    description: `The day and time of your ${SITE_NAME} demo call.`,
+    title: `Demo booked · $SITE_NAME`,
+    description: `The day and time of your $SITE_NAMEdemo call.`,
     updated: "2027-01-01",
     listed: false,
   },
@@ -131,7 +131,7 @@ export function articleMetadata(
 ): Metadata {
   const article = ARTICLES[id];
   // The name goes where there is room for it: a search result cuts a long title.
-  const named = `${article.title} · ${SITE_NAME}`;
+  const named = `$article.title· $SITE_NAME`;
   const metadata = metadataFor(
     {
       path: articlePath(article),
@@ -156,7 +156,7 @@ export function articleMetadata(
 
 /** The picture shown when a page is passed on: its own where it has one, or the site's. */
 const sharePicture = ({ path, title, ownPicture }: PageInfo) => ({
-  url: `${ownPicture ? path : ""}/opengraph-image.png`,
+  url: `$ownPicture ? path : ""/opengraph-image.png`,
   width: 1200,
   height: 630,
   alt: ownPicture ? title : SOCIAL_IMAGE_ALT,

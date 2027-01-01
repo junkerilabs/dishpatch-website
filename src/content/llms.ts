@@ -18,7 +18,7 @@ type Page = { path: string; title: string; description: string };
 
 /** What the product does, in sentences the pages use too. Each is a claim in claims.ts. */
 const FACTS = [
-  `${SITE_NAME} builds an independent restaurant its own website with pickup and delivery ordering, a rewards program, and a live list of orders for the kitchen.`,
+  `${SITE_NAME} builds your restaurant its own website with pickup and delivery ordering, a rewards program, and a live list of orders for the kitchen.`,
   "No plan takes a commission on your food.",
   "Card payments are taken through your own Stripe account and paid out to your bank by Stripe.",
   "Keep the POS you already have: there is nothing to rip out or replace.",
@@ -58,7 +58,7 @@ export function llmsText(env: Env = process.env): string | null {
     "",
     `> ${TAGLINE}`,
     "",
-    "For owners of small, independent restaurants.",
+    "For restaurant owners.",
     "",
     "## What it is",
     "",

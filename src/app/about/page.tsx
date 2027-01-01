@@ -20,9 +20,9 @@ export default function AboutPage() {
         <div className="wrap pt-[clamp(1.75rem,5vw,4rem)] pb-[clamp(2.75rem,6.4vw,5.5rem)]">
           <h1 className="d h1">About {SITE_NAME}</h1>
           <p className="lead mt-4 max-w-[38em]">
-            {SITE_NAME} builds an independent restaurant its own website with
-            pickup and delivery ordering, a rewards program, and a live list of
-            orders for the kitchen.
+            {SITE_NAME} builds your restaurant its own website with pickup and
+            delivery ordering, a rewards program, and a live list of orders for
+            the kitchen.
           </p>
           <div className="mt-[clamp(2.25rem,5vw,4rem)] grid gap-x-[clamp(2rem,5vw,4.5rem)] gap-y-10 md:grid-cols-2">
             <section aria-labelledby="who-for">
@@ -30,9 +30,8 @@ export default function AboutPage() {
                 Who it is for
               </h2>
               <p className="mt-4 text-ink2">
-                Independent restaurants that take pickup orders, deliver with
-                their own drivers, or do both. It works for one location or
-                several.
+                Restaurants that take pickup orders, deliver with their own
+                drivers, or do both. It works for one location or several.
               </p>
               <p className="mt-3 text-ink2">
                 It suits you best when guests already know your name and you

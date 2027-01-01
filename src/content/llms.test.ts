@@ -25,7 +25,7 @@ describe("/llms.txt", () => {
 
   it("opens with the name and what it is, and ends with the address to write to", () => {
     expect(text).toMatch(new RegExp(`^# ${SITE_NAME}\n\n> `));
-    expect(text).toContain("small, independent restaurants");
+    expect(text).toContain("For restaurant owners.");
     expect(text.trimEnd()).toMatch(new RegExp(`- ${CONTACT_EMAIL}$`));
   });
 

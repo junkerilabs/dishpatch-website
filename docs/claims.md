@@ -220,7 +220,7 @@ Before: “Add the domain in the admin.”
 ### what-it-is
 
 - “Online ordering on your own website.”
-- “Heyord builds an independent restaurant its own website with pickup and delivery ordering, a rewards program, and a live list of orders for the kitchen.”
+- “Heyord builds your restaurant its own website with pickup and delivery ordering, a rewards program, and a live list of orders for the kitchen.”
 - “A site your guests can order from”
 - “Every order in one list”
 - “Rewards and promo codes that bring guests back”
@@ -472,7 +472,7 @@ Checked in: src/lib/pricing.ts: monthColumns, shareCents, processingFeeCents.
 
 ### who-it-is-for
 
-- “Independent restaurants that take pickup orders, deliver with their own drivers, or do both.”
+- “Restaurants that take pickup orders, deliver with their own drivers, or do both.”
 - “It works for one location or several.”
 - “It is not a marketplace.”
 - “It does not list you beside other restaurants, and it has no drivers to send.”
