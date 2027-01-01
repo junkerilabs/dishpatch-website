@@ -25,6 +25,9 @@ const PAGES = [
   },
   { path: "/about", heading: `About ${SITE_NAME}` },
   { path: "/contact", heading: "Contact us" },
+  { path: "/privacy", heading: "Privacy Policy" },
+  { path: "/terms", heading: "Terms and Conditions" },
+  { path: "/partner-terms", heading: "Partner Terms and Conditions" },
 ];
 
 /** The text of each heading in the main content that can be seen. */

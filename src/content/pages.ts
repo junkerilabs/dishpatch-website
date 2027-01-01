@@ -79,6 +79,24 @@ export const PAGES = {
     description: `How to reach ${SITE_NAME}: one email address for a demo, prices, starting out and help with your restaurant’s site.`,
     listed: true,
   },
+  privacy: {
+    path: "/privacy",
+    title: `Privacy Policy · ${SITE_NAME}`,
+    description: `What ${SITE_NAME} learns about visitors to this website, the cookies in use, and how to ask about your details.`,
+    listed: true,
+  },
+  terms: {
+    path: "/terms",
+    title: `Terms and Conditions · ${SITE_NAME}`,
+    description: `The terms for using the ${SITE_NAME} website: prices, examples, articles and who owns what.`,
+    listed: true,
+  },
+  partnerTerms: {
+    path: "/partner-terms",
+    title: `Partner Terms and Conditions · ${SITE_NAME}`,
+    description: `The terms for restaurants that use ${SITE_NAME}: plans and fees, card payments, duties on both sides, and ending the agreement.`,
+    listed: true,
+  },
   booked: {
     path: "/demo/booked",
     title: `Demo booked · ${SITE_NAME}`,

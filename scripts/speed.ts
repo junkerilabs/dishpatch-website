@@ -21,6 +21,9 @@ export const PAGES = [
   "/blog/phone-orders-with-fewer-mistakes",
   "/about",
   "/contact",
+  "/privacy",
+  "/terms",
+  "/partner-terms",
 ];
 export const LIMITS = { speed: 95, accessibility: 100, mainContentMs: 2000 };
 const RUNS = 3;
