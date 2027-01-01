@@ -41,7 +41,9 @@ export function Website() {
       <div className="wrap sec">
         <div className="flex flex-wrap items-start gap-[clamp(20px,4.8vw,64px)]">
           <div className="min-w-0 flex-[1_1_340px]">
-            <h2 className="d h2">We build the website. You run it.</h2>
+            <h2 className="d h2">
+              We build the website. <span className="block">You run it.</span>
+            </h2>
             <p className="lead mt-3 max-w-[30em]">
               You do not pick a template and fill it in. We design the site
               around your restaurant and hand it over ready to take orders.
