@@ -28,12 +28,21 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 16px;
+    scroll-padding-top: 1rem;
+  }
+  /* Large screens. Every size on the site is in rem, so one rule makes text,
+     buttons, pictures and spaces grow together: nothing changes up to 1600 px,
+     at 1920 the text is 13% larger, at 2560 40%, and from 2800 half as large
+     again. Write new sizes in rem, or they stay small there. */
+  @media (min-width: 1600px) {
+    html {
+      font-size: min(150%, calc(100% + (100vw - 1600px) / 150));
+    }
   }
   /* Keep what has focus clear of the bar at the bottom of a phone. */
   @media (max-width: 700px) {
     html {
-      scroll-padding-bottom: 88px;
+      scroll-padding-bottom: 5.5rem;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -45,7 +54,7 @@
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 17px;
+    font-size: 1.0625rem;
     line-height: 1.5;
   }
   :focus-visible {
@@ -68,21 +77,36 @@
   }
 }
 
+@layer base {
+  /* The width of the page's column, and the space inside its edges. */
+  :root {
+    --wrap: 80rem;
+    --gutter: clamp(1.25rem, 5.6vw, 4.5rem);
+  }
+  @media (min-width: 1600px) {
+    :root {
+      --wrap: min(100vw - 320px, 92rem);
+    }
+  }
+}
+
 @layer components {
   /* layout */
   .wrap {
     margin-inline: auto;
-    max-width: 1280px;
-    padding-inline: clamp(20px, 5.6vw, 72px);
+    max-width: var(--wrap);
+    padding-inline: var(--gutter);
   }
   .sec {
-    padding-block: clamp(44px, 6.4vw, 88px);
+    padding-block: clamp(2.75rem, 6.4vw, 5.5rem);
   }
-  /* The opening: text on the page's left line, the photo to the right edge. */
+  /* The opening: text on the page's left line, the photo to the right edge.
+     On a computer it fills the first screen under the header, which is 4.25rem
+     and a line high. On a tall, narrow window it stops before that. */
   .hero {
     --hero-left: max(
-      clamp(20px, 5.6vw, 72px),
-      calc((100vw - 1280px) / 2 + 72px)
+      var(--gutter),
+      calc((100vw - var(--wrap)) / 2 + var(--gutter))
     );
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -92,21 +116,26 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: clamp(32px, 5vw, 72px) clamp(20px, 4vw, 56px)
-      clamp(32px, 5vw, 72px) var(--hero-left);
+    padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem)
+      clamp(2rem, 5vw, 4.5rem) var(--hero-left);
   }
   @media (min-width: 701px) {
     .hero {
-      grid-template-columns: max(48%, calc(var(--hero-left) + 560px)) minmax(
+      grid-template-columns: max(48%, calc(var(--hero-left) + 35rem)) minmax(
           0,
           1fr
         );
-      min-height: clamp(420px, 43vw, 680px);
+      min-height: clamp(26.25rem, 43vw, 42.5rem);
     }
   }
   @media (min-width: 701px) and (max-width: 1160px) {
     .hero {
       grid-template-columns: 52% minmax(0, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .hero {
+      min-height: max(26.25rem, min(100svh - 4.25rem - 1px, 62vw));
     }
   }
   .band {
@@ -124,13 +153,13 @@
     text-wrap: balance;
   }
   .h1 {
-    font-size: clamp(34px, 4.4vw, 56px);
+    font-size: clamp(2.125rem, 4.4vw, 3.5rem);
   }
   .h2 {
-    font-size: clamp(27px, 3.2vw, 40px);
+    font-size: clamp(1.6875rem, 3.2vw, 2.5rem);
   }
   .lead {
-    font-size: clamp(17px, 1.5vw, 19px);
+    font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
     color: var(--color-ink2);
   }
   .m {
@@ -138,7 +167,7 @@
     font-variant-numeric: tabular-nums;
   }
   .eb {
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -155,13 +184,13 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 16px;
-    border-radius: 6px;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: 0.375rem;
     border: 1px solid transparent;
     font-weight: 700;
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.2;
     text-decoration: none;
     white-space: nowrap;
@@ -188,9 +217,9 @@
     color: var(--color-paper);
   }
   .btn-lg {
-    min-height: 54px;
-    padding: 0 24px;
-    font-size: 17px;
+    min-height: 3.375rem;
+    padding: 0 1.5rem;
+    font-size: 1.0625rem;
   }
   .btn[aria-disabled="true"],
   .btn:disabled {
@@ -203,11 +232,11 @@
   .more {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    min-height: 44px;
+    gap: 0.375rem;
+    min-height: 2.75rem;
     font-weight: 700;
     text-decoration: underline;
-    text-underline-offset: 4px;
+    text-underline-offset: 0.25rem;
   }
   .more:hover {
     opacity: 0.82;
@@ -219,14 +248,14 @@
     bottom: 0;
     z-index: 4;
     display: flex;
-    gap: 8px;
-    padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem calc(0.625rem + env(safe-area-inset-bottom));
     border-top: 1px solid var(--color-line);
     background: var(--color-paper);
   }
   .phone-bar > .btn {
     flex: 1 1 0;
-    min-height: 48px;
+    min-height: 3rem;
   }
 
   /* the frame for a screenshot of the product */
@@ -235,7 +264,7 @@
     width: 100%;
     height: auto;
     border: 1px solid var(--color-line);
-    border-radius: 6px;
+    border-radius: 0.375rem;
     background: var(--color-card);
   }
 
@@ -243,14 +272,14 @@
   .pick {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 0.375rem;
     margin: 0;
     padding: 0;
     border: 0;
   }
   .pick legend {
-    padding: 0 0 8px;
-    font-size: 14px;
+    padding: 0 0 0.5rem;
+    font-size: 0.875rem;
     font-weight: 700;
   }
   .pick label {
@@ -271,15 +300,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    min-height: 44px;
-    min-width: 44px;
-    padding: 0 12px;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0 0.75rem;
     border: 1px solid var(--color-line);
-    border-radius: 6px;
+    border-radius: 0.375rem;
     background: var(--color-card);
     font-weight: 700;
-    font-size: 15px;
+    font-size: 0.9375rem;
     white-space: nowrap;
   }
   .pick input:checked + span {
@@ -316,16 +345,16 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    min-height: 60px;
+    gap: 1rem;
+    min-height: 3.75rem;
     cursor: pointer;
-    font-size: 18px;
+    font-size: 1.125rem;
     font-weight: 700;
   }
   .faq summary::after {
     content: "+";
     flex: none;
-    font-size: 22px;
+    font-size: 1.375rem;
     font-weight: 500;
     line-height: 1;
   }
@@ -333,7 +362,7 @@
     content: "\2212";
   }
   .faq details > p {
-    padding: 0 40px 18px 0;
+    padding: 0 2.5rem 1.125rem 0;
     max-width: 62ch;
     color: var(--color-ink2);
   }
@@ -343,10 +372,10 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 2.75rem;
+    height: 2.75rem;
     border: 1px solid var(--color-line);
-    border-radius: 6px;
+    border-radius: 0.375rem;
     background: var(--color-card);
     cursor: pointer;
   }
@@ -357,14 +386,14 @@
     top: 100%;
     z-index: 5;
     display: grid;
-    padding: 8px 20px 16px;
+    padding: 0.5rem 1.25rem 1rem;
     background: var(--color-card);
     border-block: 1px solid var(--color-line);
   }
   .mnav > nav a {
     display: flex;
     align-items: center;
-    min-height: 48px;
+    min-height: 3rem;
     border-top: 1px solid var(--color-line);
     text-decoration: none;
     font-weight: 700;
@@ -397,12 +426,12 @@
   }
   .skip {
     position: absolute;
-    left: 12px;
-    top: -100px;
+    left: 0.75rem;
+    top: -6.25rem;
     z-index: 10;
   }
   .skip:focus {
-    top: 12px;
+    top: 0.75rem;
   }
 }
 
@@ -417,8 +446,8 @@ mark {
   @media (max-width: 700px) {
     .wide {
       overflow-x: auto;
-      margin-inline: -20px;
-      padding-inline: 20px;
+      margin-inline: -1.25rem;
+      padding-inline: 1.25rem;
     }
   }
 }
@@ -430,8 +459,8 @@ mark {
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;
-      margin-inline: -20px;
-      padding-inline: 20px;
+      margin-inline: -1.25rem;
+      padding-inline: 1.25rem;
     }
     .swp > * {
       flex: 0 0 78%;
@@ -444,20 +473,20 @@ mark {
   /* form fields */
   .lb {
     display: grid;
-    gap: 6px;
-    font-size: 14px;
+    gap: 0.375rem;
+    font-size: 0.875rem;
     font-weight: 700;
   }
   .in {
     display: block;
     width: 100%;
-    min-height: 48px;
-    padding: 0 12px;
+    min-height: 3rem;
+    padding: 0 0.75rem;
     border: 1px solid #8f8679;
-    border-radius: 6px;
+    border-radius: 0.375rem;
     background: var(--color-card);
     color: var(--color-ink);
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 400;
   }
   .in[aria-invalid="true"] {
@@ -465,7 +494,7 @@ mark {
     border-width: 2px;
   }
   .err {
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 600;
     color: var(--color-badtx);
   }
@@ -473,18 +502,18 @@ mark {
   .spec {
     margin: 0;
     display: grid;
-    grid-template-columns: minmax(0, 130px) minmax(0, 1fr);
-    font-size: 16px;
+    grid-template-columns: minmax(0, 8.125rem) minmax(0, 1fr);
+    font-size: 1rem;
   }
   .spec dt,
   .spec dd {
     margin: 0;
-    padding: 12px 0;
+    padding: 0.75rem 0;
     border-top: 1px solid var(--color-line);
   }
   .spec dt {
     font-weight: 700;
-    padding-right: 20px;
+    padding-right: 1.25rem;
   }
   .spec dd {
     color: var(--color-ink2);
@@ -498,7 +527,7 @@ mark {
       padding-top: 0;
     }
     .spec dt {
-      padding-bottom: 4px;
+      padding-bottom: 0.25rem;
     }
   }
 }
@@ -507,7 +536,7 @@ mark {
   /* The text of an article: headings, lists, tables and links written plainly. */
   .prose {
     max-width: 44em;
-    font-size: 18px;
+    font-size: 1.125rem;
     line-height: 1.6;
   }
   .prose > * + * {
@@ -517,7 +546,7 @@ mark {
     margin-top: 1.9em;
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: clamp(23px, 2.3vw, 29px);
+    font-size: clamp(1.4375rem, 2.3vw, 1.8125rem);
     letter-spacing: -0.02em;
     line-height: 1.15;
   }
@@ -543,44 +572,30 @@ mark {
     text-underline-offset: 3px;
   }
   .prose blockquote {
-    padding: 2px 0 2px 20px;
+    padding: 2px 0 2px 1.25rem;
     border-left: 3px solid var(--color-acc);
   }
   .prose table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 16px;
+    font-size: 1rem;
     font-variant-numeric: tabular-nums;
   }
   .prose th,
   .prose td {
-    padding: 9px 0 9px 16px;
+    padding: 0.5625rem 0 0.5625rem 1rem;
     border-top: 1px solid var(--color-line);
     text-align: right;
     vertical-align: top;
     font-weight: 400;
   }
-  .prose thead > tr > * {
+  .prose thead th {
     border-top: 0;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 700;
   }
   .prose tr > :first-child {
     padding-left: 0;
     text-align: left;
-  }
-  /* Words, not figures, in every cell. */
-  .prose .vs {
-    table-layout: fixed;
-  }
-  .prose .vs th,
-  .prose .vs td {
-    text-align: left;
-  }
-  .prose .vs tbody th {
-    font-weight: 700;
-  }
-  .prose .vs tr > :first-child {
-    width: 26%;
   }
 }

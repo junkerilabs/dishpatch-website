@@ -3,7 +3,6 @@
 import { describe, expect, it } from "vitest";
 import { SITE_NAME } from "@/content/site";
 import { ARTICLES, articlePath } from "./articles";
-import { COMPARISONS } from "./comparisons";
 import {
   articleMetadata,
   baseMetadata,
@@ -103,18 +102,6 @@ describe("articles", () => {
   });
 });
 
-describe("comparisons", () => {
-  it("each has a title and a description that fit, and names its sources", () => {
-    for (const comparison of Object.values(COMPARISONS)) {
-      expect(comparison.title.length).toBeLessThanOrEqual(70);
-      expect(comparison.description.length).toBeLessThanOrEqual(160);
-      expect(comparison.sources.length).toBeGreaterThan(0);
-      // Fair to the other side: what it does better is always there.
-      expect(comparison.theyHave.length).toBeGreaterThan(2);
-    }
-  });
-});
-
 describe("the site's address comes from one setting", () => {
   it("is not set by default, and nothing has an address typed in", () => {
     expect(siteUrl(BEFORE_LAUNCH)).toBeNull();
@@ -133,14 +120,9 @@ describe("the site's address comes from one setting", () => {
       "https://www.example.com/pricing",
       "https://www.example.com/demo",
       "https://www.example.com/commission-calculator",
-      "https://www.example.com/vs",
       "https://www.example.com/blog",
       "https://www.example.com/about",
       "https://www.example.com/contact",
-      "https://www.example.com/vs/owner",
-      "https://www.example.com/vs/chownow",
-      "https://www.example.com/vs/toast",
-      "https://www.example.com/vs/lightspeed",
       "https://www.example.com/blog/delivery-app-commission-cost",
       "https://www.example.com/blog/take-orders-on-your-own-website",
       "https://www.example.com/blog/phone-orders-with-fewer-mistakes",
@@ -213,14 +195,9 @@ describe("search engines stay out until launch", () => {
         "/pricing",
         "/demo",
         "/commission-calculator",
-        "/vs",
         "/blog",
         "/about",
         "/contact",
-        "/vs/owner",
-        "/vs/chownow",
-        "/vs/toast",
-        "/vs/lightspeed",
         "/blog/delivery-app-commission-cost",
         "/blog/take-orders-on-your-own-website",
         "/blog/phone-orders-with-fewer-mistakes",

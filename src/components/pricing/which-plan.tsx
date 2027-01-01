@@ -19,8 +19,8 @@ import {
 } from "@/lib/pricing";
 
 const PAD =
-  "px-[6px] first:pl-0 last:pr-0 md:px-[14px] md:first:pl-[14px] md:last:pr-[14px]";
-const HEAD = `${PAD} border-b border-line py-[10px] align-bottom text-[11px] font-bold tracking-[0.02em] text-mut uppercase md:text-[12px] md:tracking-[0.06em]`;
+  "px-[0.375rem] first:pl-0 last:pr-0 md:px-[0.875rem] md:first:pl-[0.875rem] md:last:pr-[0.875rem]";
+const HEAD = `${PAD} border-b border-line py-[0.625rem] align-bottom text-[0.6875rem] font-bold tracking-[0.02em] text-mut uppercase md:text-[0.75rem] md:tracking-[0.06em]`;
 const CELL = `${PAD} border-b border-line py-3 align-middle`;
 
 /** What a screen reader hears when the number of orders changes. */
@@ -54,8 +54,12 @@ export function WhichPlan() {
           />
         </div>
         {ORDER_VOLUMES.map((orders, index) => (
-          <Panel key={orders} a={index} className="mt-[clamp(18px,2.8vw,32px)]">
-            <table className="tbl w-full border-collapse text-[14px] md:text-[16px]">
+          <Panel
+            key={orders}
+            a={index}
+            className="mt-[clamp(1.125rem,2.8vw,2rem)]"
+          >
+            <table className="tbl w-full border-collapse text-[0.875rem] md:text-[1rem]">
               <caption className="sr">
                 What each plan costs in a month at {count(orders)} card orders
               </caption>
@@ -101,7 +105,7 @@ export function WhichPlan() {
                 })}
               </tbody>
             </table>
-            <p className="mt-[14px] max-w-[46em]">{planVerdict(orders)}</p>
+            <p className="mt-[0.875rem] max-w-[46em]">{planVerdict(orders)}</p>
           </Panel>
         ))}
         <LiveResult
@@ -112,7 +116,7 @@ export function WhichPlan() {
             ]),
           )}
         />
-        <p className="mt-2 max-w-[46em] text-[15px] text-mut">
+        <p className="mt-2 max-w-[46em] text-[0.9375rem] text-mut">
           {PROCESSING_NOTE} The {price(setupFeeCents())} set-up fee on{" "}
           {setupPlanNames().withFee} is paid once and is not in these sums.
           {LATER_MONTHLY_CENTS !== null &&

@@ -7,7 +7,8 @@
 export const SHOT_WIDTHS = [360, 720, 1080, 1280] as const;
 // A photo fills a phone from edge to edge. 828 is there so that a phone that
 // needs just over 720 doesn't have to fetch 1080.
-export const PHOTO_WIDTHS = [360, 720, 828, 1080, 1280] as const;
+// 1900 is for the opening on a large screen.
+export const PHOTO_WIDTHS = [360, 720, 828, 1080, 1280, 1900] as const;
 
 export default function shotLoader({
   src,

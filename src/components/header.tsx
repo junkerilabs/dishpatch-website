@@ -19,7 +19,7 @@ export function Header({
 }: HeaderProps) {
   return (
     <header className="relative border-b border-line bg-paper">
-      <div className="wrap flex min-h-[68px] items-center gap-2 sm:gap-4">
+      <div className="wrap flex min-h-[4.25rem] items-center gap-2 sm:gap-4">
         <Link
           href="/"
           aria-label={`${SITE_NAME} home`}
@@ -37,7 +37,7 @@ export function Header({
                 key={href}
                 href={href}
                 aria-current={label === current ? "page" : undefined}
-                className={`inline-flex min-h-[44px] items-center px-3 decoration-2 underline-offset-[6px] hover:opacity-80 ${
+                className={`inline-flex min-h-[2.75rem] items-center px-3 decoration-2 underline-offset-[0.375rem] hover:opacity-80 ${
                   label === current ? "underline" : "no-underline"
                 }`}
               >

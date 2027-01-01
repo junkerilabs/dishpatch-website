@@ -620,25 +620,6 @@ export const CLAIMS: Claim[] = [
     ],
   },
   {
-    id: "comparisons",
-    status: "true",
-    source:
-      "Each company’s own pages, listed with the day they were read in src/content/sources.ts; the figures are in src/lib/market.ts. What we do not have yet is item 12 of Manish’s checklist",
-    note: "Manish decides whether pages that name other companies go online.",
-    says: [
-      "Prices from each company’s own pages, with the day we read them, and what each one does better than we do.",
-      `${SITE_NAME} costs less, and on Monthly your guests pay no fee.`,
-      `${SITE_NAME} includes the rewards program at a lower monthly price.`,
-      `${SITE_NAME} is your own ordering website, and the POS you have stays where it is.`,
-      "Card processing comes on top on every line, and so does our set-up fee on Pay per order, which is paid once.",
-      "We are not connected to it, and it has not reviewed this page.",
-      `Choose ${SITE_NAME} if you want your own ordering site at a lower price, and no percentage on your guests’ bill.`,
-      `Choose ${SITE_NAME} if you want rewards included, no set-up fee on Monthly, and a site built around your restaurant.`,
-      `Choose ${SITE_NAME} if your POS does its job and all you are missing is a way for guests to order from you online.`,
-      `Choose ${SITE_NAME} if your POS does its job and all you are missing is a way for guests to order from you online, with rewards.`,
-    ],
-  },
-  {
     id: "design-changes-by-us",
     status: "waiting",
     source: `${DECIDED}, decision 1. The same promise as “design-change-request”, without the screen`,
@@ -763,19 +744,6 @@ export const NOT_CLAIMS: { why: string; says: string[] }[] = [
       "Please call the restaurant itself.",
       "Put the same questions to us.",
       "Say it in the voicemail and while people hold: “You can also order on our website.”",
-    ],
-  },
-  {
-    why: "The heading of a comparison.",
-    says: [
-      `${SITE_NAME} or Owner.com: prices side by side`,
-      `${SITE_NAME} or ChowNow: prices side by side`,
-      `${SITE_NAME} beside Toast: add ordering, keep your POS`,
-      `${SITE_NAME} beside Lightspeed: add ordering, keep your POS`,
-      "What Owner.com has that we do not",
-      "What ChowNow has that we do not",
-      "What Toast has that we do not",
-      "What Lightspeed Restaurant has that we do not",
     ],
   },
 ];

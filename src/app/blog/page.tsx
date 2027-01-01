@@ -13,7 +13,7 @@ export default function BlogPage() {
     <>
       <Header />
       <main id="main">
-        <div className="wrap pt-[clamp(28px,5vw,64px)] pb-[clamp(44px,6.4vw,88px)]">
+        <div className="wrap pt-[clamp(1.75rem,5vw,4rem)] pb-[clamp(2.75rem,6.4vw,5.5rem)]">
           <h1 className="d h1">For restaurant owners</h1>
           <p className="lead mt-4 mb-8 max-w-[38em]">
             Short guides to orders, apps and the phone. Every figure has its

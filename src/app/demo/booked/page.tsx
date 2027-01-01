@@ -36,13 +36,13 @@ export default function DemoBookedPage() {
       <Header />
       <main
         id="main"
-        className="wrap pt-[clamp(32px,5.6vw,80px)] pb-[clamp(44px,6.4vw,88px)]"
+        className="wrap pt-[clamp(2rem,5.6vw,5rem)] pb-[clamp(2.75rem,6.4vw,5.5rem)]"
       >
         <Booked />
-        <h2 className="mt-[clamp(32px,5vw,56px)] text-[20px] font-bold">
+        <h2 className="mt-[clamp(2rem,5vw,3.5rem)] text-[1.25rem] font-bold">
           Have a look around before the call
         </h2>
-        <ul className="mt-[14px] grid list-none grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-[clamp(16px,2.4vw,28px)] p-0">
+        <ul className="mt-[0.875rem] grid list-none grid-cols-[repeat(auto-fit,minmax(min(17.5rem,100%),1fr))] gap-[clamp(1rem,2.4vw,1.75rem)] p-0">
           {LOOK_AROUND.map(({ file, height, alt, title, text }, at) => (
             <li key={file}>
               <span className="block aspect-[16/10] overflow-hidden rounded-md border border-line">
@@ -56,8 +56,8 @@ export default function DemoBookedPage() {
                   className="rounded-none border-0"
                 />
               </span>
-              <b className="mt-[10px] block">{title}</b>
-              <span className="text-[15px] text-mut">{text}</span>
+              <b className="mt-[0.625rem] block">{title}</b>
+              <span className="text-[0.9375rem] text-mut">{text}</span>
             </li>
           ))}
         </ul>

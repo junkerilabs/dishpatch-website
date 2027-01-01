@@ -18,10 +18,10 @@ export function LiveOrders() {
       {/* On a phone the screenshot keeps a readable size and scrolls sideways.
           The link gives the keyboard a way into that box, and opens the
           picture on its own for a closer look. */}
-      <div className="wide mt-[clamp(18px,2.8vw,32px)]">
+      <div className="wide mt-[clamp(1.125rem,2.8vw,2rem)]">
         <a
           href="/shots/admin-orders-1280.webp"
-          className="block min-w-[620px] md:min-w-0"
+          className="block min-w-[38.75rem] md:min-w-0"
         >
           <Shot
             file="admin-orders.webp"
@@ -32,7 +32,7 @@ export function LiveOrders() {
           />
         </a>
       </div>
-      <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-x-[clamp(20px,3.2vw,40px)] p-0">
+      <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(15rem,100%),1fr))] gap-x-[clamp(1.25rem,3.2vw,2.5rem)] p-0">
         {POINTS.map((point, index) => (
           <li key={point} className="flex gap-3 border-b border-line py-4">
             <span className="m" aria-hidden="true">

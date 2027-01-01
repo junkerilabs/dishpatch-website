@@ -42,36 +42,6 @@ export const SOURCES = {
     href: "https://www.pcisecuritystandards.org/faqs/1319/",
     readOn: "January 1, 2027",
   },
-  owner: {
-    name: "Owner.com, pricing",
-    href: "https://www.owner.com/pricing",
-    readOn: "January 1, 2027",
-  },
-  chownow: {
-    name: "ChowNow, pricing plans",
-    href: "https://get.chownow.com/pricing/",
-    readOn: "January 1, 2027",
-  },
-  chownowLite: {
-    name: "ChowNow, Launch Lite offer",
-    href: "https://get.chownow.com/get-started/launch-lite/",
-    readOn: "January 1, 2027",
-  },
-  toast: {
-    name: "Toast, pricing",
-    href: "https://pos.toasttab.com/pricing",
-    readOn: "January 1, 2027",
-  },
-  toastVsLightspeed: {
-    name: "Toast, its own comparison with Lightspeed",
-    href: "https://pos.toasttab.com/compare/toast-vs-lightspeed",
-    readOn: "January 1, 2027",
-  },
-  lightspeed: {
-    name: "Lightspeed Restaurant, pricing",
-    href: "https://www.lightspeedhq.com/pos/restaurant/pricing/",
-    readOn: "January 1, 2027",
-  },
 } as const satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof SOURCES;

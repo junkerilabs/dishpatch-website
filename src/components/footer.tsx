@@ -21,14 +21,14 @@ export function Footer({
 }) {
   return (
     <footer className="border-t border-line bg-card">
-      <div className="wrap pt-[clamp(32px,4vw,56px)] pb-6">
-        <div className="flex flex-wrap gap-x-[clamp(24px,6vw,96px)] gap-y-7">
-          <div className="flex-[1_1_280px]">
-            <Logo height={28} />
-            <p className="mt-3 max-w-[26em] text-[16px] text-ink2">{TAGLINE}</p>
+      <div className="wrap pt-[clamp(2rem,4vw,3.5rem)] pb-6">
+        <div className="flex flex-wrap gap-x-[clamp(1.5rem,6vw,6rem)] gap-y-7">
+          <div className="flex-[1_1_17.5rem]">
+            <Logo className="h-7" />
+            <p className="mt-3 max-w-[26em] text-[1rem] text-ink2">{TAGLINE}</p>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="mt-1 inline-flex min-h-[40px] items-center text-[16px] font-semibold"
+              className="mt-1 inline-flex min-h-[2.5rem] items-center text-[1rem] font-semibold"
             >
               {CONTACT_EMAIL}
             </a>
@@ -36,7 +36,7 @@ export function Footer({
           {links.length > 0 && (
             <nav
               aria-label={SITE_NAME}
-              className="max-w-[420px] flex-[1_1_280px]"
+              className="max-w-[26.25rem] flex-[1_1_17.5rem]"
             >
               <h2 className="eb">{SITE_NAME}</h2>
               <ul className="mt-2 grid list-none grid-cols-2 gap-x-6 p-0">
@@ -44,7 +44,7 @@ export function Footer({
                   <li key={href}>
                     <Link
                       href={href}
-                      className="inline-flex min-h-[40px] items-center text-[16px] font-semibold no-underline hover:opacity-80"
+                      className="inline-flex min-h-[2.5rem] items-center text-[1rem] font-semibold no-underline hover:opacity-80"
                     >
                       {label}
                     </Link>
@@ -54,7 +54,7 @@ export function Footer({
             </nav>
           )}
         </div>
-        <p className="mt-7 border-t border-line pt-4 text-[14px] text-mut">
+        <p className="mt-7 border-t border-line pt-4 text-[0.875rem] text-mut">
           © {year} {SITE_NAME}
         </p>
       </div>

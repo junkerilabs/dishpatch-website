@@ -1,18 +1,25 @@
-import { chromium, devices } from "@playwright/test";
+import { chromium } from "@playwright/test";
 import { startServer } from "./scripts/serve.ts";
 startServer("out", 4322);
+startServer("before/out", 4323);
 const b = await chromium.launch();
-const small = { viewport: { width: 360, height: 640 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
-const shots = [["home","/"],["contact","/contact"],["about","/about"],["blog","/blog"],["commission","/blog/delivery-app-commission-cost"],["website","/blog/take-orders-on-your-own-website"],["phoneorders","/blog/phone-orders-with-fewer-mistakes"],["calculator","/commission-calculator"],["vs","/vs"],["vs-owner","/vs/owner"],["vs-chownow","/vs/chownow"],["vs-toast","/vs/toast"],["vs-lightspeed","/vs/lightspeed"],["demo","/demo?plan=monthly"]];
-for (const [n, o] of [["d1440", { viewport: { width: 1440, height: 900 } }], ["p360", small]]) {
-  const c = await b.newContext({ ...o, defaultBrowserType: undefined });
-  const p = await c.newPage();
-  for (const [name, path] of shots) {
-    await p.goto("http://localhost:4322" + path, { waitUntil: "networkidle" });
-    await p.addStyleTag({ content: ".phone-bar{position:static!important}" });
-    if (name === "home") await p.getByRole("contentinfo").screenshot({ path: `pictures/${n}-footer.png` });
-    else await p.screenshot({ path: `pictures/${n}-${name}.png`, fullPage: true });
-  }
+const B = `
+.hero{position:relative;grid-template-columns:1fr!important;background:#14110f;color:#f6f2e9}
+.hero-text{position:relative;z-index:1;max-width:calc(var(--hero-left) + 36rem)}
+.hero>div:last-child{position:absolute!important;inset:0 0 0 auto;width:76%;-webkit-mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.25) 15%,rgba(0,0,0,.6) 30%,#000 52%);mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.25) 15%,rgba(0,0,0,.6) 30%,#000 52%)}
+.hero>div:last-child img{object-position:50% 35%!important}
+.hero .lead{color:#e9e3d6}`;
+for (const [w, h] of [[1440, 820], [1920, 970], [2560, 1347], [3440, 1300]]) {
+  const p = await (await b.newContext({ viewport: { width: w, height: h } })).newPage();
+  await p.goto("http://localhost:4323/", { waitUntil: "networkidle" });
+  await p.screenshot({ path: `pictures/${w}-before.png` });
+  await p.screenshot({ path: `pictures/${w}-before-full.png`, fullPage: true });
+  await p.goto("http://localhost:4322/", { waitUntil: "networkidle" });
+  await p.screenshot({ path: `pictures/${w}-A.png` });
+  await p.screenshot({ path: `pictures/${w}-full.png`, fullPage: true });
+  await p.addStyleTag({ content: B });
+  await p.waitForTimeout(300);
+  await p.screenshot({ path: `pictures/${w}-B.png` });
 }
 await b.close();
 process.exit(0);

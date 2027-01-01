@@ -28,7 +28,7 @@ export default function CalculatorPage() {
     <>
       <Header />
       <main id="main">
-        <div className="wrap pt-[clamp(28px,5vw,64px)] pb-[clamp(36px,5vw,64px)]">
+        <div className="wrap pt-[clamp(1.75rem,5vw,4rem)] pb-[clamp(2.25rem,5vw,4rem)]">
           <h1 className="d h1 max-w-[16em]">
             Delivery app commission calculator
           </h1>

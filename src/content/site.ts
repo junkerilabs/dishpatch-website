@@ -30,7 +30,6 @@ export const FOOTER_LINKS: NavLink[] = [
   { label: "Pricing", href: "/pricing" },
   { label: "Calculator", href: "/commission-calculator" },
   { label: "Book a demo", href: "/demo" },
-  { label: "Comparisons", href: "/vs" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },

@@ -13,11 +13,6 @@ const PAGES = [
   "/blog/delivery-app-commission-cost",
   "/blog/take-orders-on-your-own-website",
   "/blog/phone-orders-with-fewer-mistakes",
-  "/vs",
-  "/vs/owner",
-  "/vs/chownow",
-  "/vs/toast",
-  "/vs/lightspeed",
   "/about",
   "/contact",
 ];

@@ -15,9 +15,9 @@ export function ArticleList({
       {articles.map((article) => (
         <li
           key={article.slug}
-          className="border-t border-line py-[clamp(20px,2.4vw,30px)] last:border-b"
+          className="border-t border-line py-[clamp(1.25rem,2.4vw,1.875rem)] last:border-b"
         >
-          <Heading className="d text-[clamp(22px,2.2vw,28px)]">
+          <Heading className="d text-[clamp(1.375rem,2.2vw,1.75rem)]">
             <Link
               href={articlePath(article)}
               className="no-underline hover:underline"
@@ -26,7 +26,7 @@ export function ArticleList({
             </Link>
           </Heading>
           <p className="mt-2 max-w-[44em] text-ink2">{article.description}</p>
-          <p className="mt-2 text-[14px] text-mut">
+          <p className="mt-2 text-[0.875rem] text-mut">
             <time dateTime={article.published}>
               {dayInWords(article.published)}
             </time>
