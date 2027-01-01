@@ -64,7 +64,7 @@ export const CLAIMS: Claim[] = [
     source: `${BRIEF}, the opening, and ${HAS}`,
     says: [
       "Online ordering on your own website.",
-      `${SITE_NAME} builds an independent restaurant its own website with pickup and delivery ordering, a rewards program, and a live list of orders for the kitchen.`,
+      `${SITE_NAME} builds your restaurant its own website with pickup and delivery ordering, a rewards program, and a live list of orders for the kitchen.`,
       "A site your guests can order from",
       "Every order in one list",
       "Rewards and promo codes that bring guests back",
@@ -606,7 +606,7 @@ export const CLAIMS: Claim[] = [
     status: "true",
     source: `${HAS}, Ordering: pickup and delivery. Own drivers, several locations and keeping the POS are the claims “own-drivers”, “one-admin” and “live-orders-list”`,
     says: [
-      "Independent restaurants that take pickup orders, deliver with their own drivers, or do both.",
+      "Restaurants that take pickup orders, deliver with their own drivers, or do both.",
       "It works for one location or several.",
       "It is not a marketplace.",
       "It does not list you beside other restaurants, and it has no drivers to send.",

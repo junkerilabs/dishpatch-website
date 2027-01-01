@@ -3,7 +3,7 @@ import { ARTICLES, articlePath } from "../src/content/articles.ts";
 import { SITE_NAME, SOCIAL_IMAGE_ALT } from "../src/content/site.ts";
 
 const PAGES = [
-  ["/", `Online ordering for small, independent restaurants · ${SITE_NAME}`],
+  ["/", `Online ordering on your own website, no commission · ${SITE_NAME}`],
   ["/pricing", `Restaurant online ordering prices · ${SITE_NAME}`],
   ["/demo", `Book a demo of restaurant online ordering · ${SITE_NAME}`],
   ["/demo/booked", `Demo booked · ${SITE_NAME}`],
@@ -11,8 +11,8 @@ const PAGES = [
     "/commission-calculator",
     `Delivery app commission calculator for restaurants · ${SITE_NAME}`,
   ],
-  ["/blog", `Guides for independent restaurant owners · ${SITE_NAME}`],
-  ["/about", `About ${SITE_NAME}, online ordering for small restaurants`],
+  ["/blog", `Guides for restaurant owners · ${SITE_NAME}`],
+  ["/about", `About ${SITE_NAME}, online ordering for restaurants`],
   ["/contact", `Contact ${SITE_NAME}`],
   ["/privacy", `Privacy Policy · ${SITE_NAME}`],
   ["/terms", `Terms and Conditions · ${SITE_NAME}`],

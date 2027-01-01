@@ -34,8 +34,8 @@ export const DESCRIPTION_LIMIT = 160;
 export const PAGES = {
   home: {
     path: "/",
-    title: `Online ordering for small, independent restaurants · ${SITE_NAME}`,
-    description: `${SITE_NAME} gives small, independent restaurants their own website with pickup and delivery ordering, rewards and live kitchen orders. No commission on food.`,
+    title: `Online ordering on your own website, no commission · ${SITE_NAME}`,
+    description: `${SITE_NAME} gives your restaurant its own website with pickup and delivery ordering, rewards and live kitchen orders. No commission on food.`,
     listed: true,
   },
   pricing: {
@@ -60,16 +60,16 @@ export const PAGES = {
   },
   blog: {
     path: "/blog",
-    title: `Guides for independent restaurant owners · ${SITE_NAME}`,
+    title: `Guides for restaurant owners · ${SITE_NAME}`,
     description:
-      "Short guides for independent restaurants: what delivery apps cost, taking orders on your own website, and phone orders with fewer mistakes.",
+      "Short guides for restaurant owners: what delivery apps cost, taking orders on your own website, and phone orders with fewer mistakes.",
     listed: true,
     ownPicture: true,
   },
   about: {
     path: "/about",
-    title: `About ${SITE_NAME}, online ordering for small restaurants`,
-    description: `What ${SITE_NAME} is, who it is for and what it is not: websites with online ordering for small, independent restaurants, with no commission on food.`,
+    title: `About ${SITE_NAME}, online ordering for restaurants`,
+    description: `What ${SITE_NAME} is, who it is for and what it is not: websites with online ordering for restaurants, with no commission on food.`,
     listed: true,
     ownPicture: true,
   },
