@@ -18,7 +18,7 @@ export function Footer({
       <div className="wrap pt-[clamp(32px,4vw,56px)] pb-6">
         <div className="flex flex-wrap gap-x-[clamp(24px,6vw,96px)] gap-y-7">
           <div className="flex-[1_1_280px]">
-            <Logo size={20} mark={24} />
+            <Logo height={28} />
             <p className="mt-3 max-w-[26em] text-[16px] text-ink2">{TAGLINE}</p>
           </div>
           {links.length > 0 && (

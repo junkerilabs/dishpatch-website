@@ -34,15 +34,14 @@ describe("Hero", () => {
     expect(screen.queryByText(/see a restaurant/i)).toBeNull();
   });
 
-  it("captions the restaurant in the screenshot as a sample, and loads that picture first", async () => {
+  it("shows a cook at work in a kitchen, with no caption, and loads that photo first", async () => {
     const { Hero } = await import("./hero");
     render(<Hero demoHref={null} />);
     const image = screen.getByRole("img");
-    expect(image).toHaveAccessibleName(/home page of a restaurant site/);
+    expect(image).toHaveAccessibleName(/cook laughs .* restaurant kitchen/);
     expect(image).toHaveAttribute("loading", "eager");
-    expect(image.closest("figure")).toHaveTextContent(
-      "Namche Kitchen, a sample restaurant",
-    );
+    expect(image.getAttribute("src")).toContain("kitchen-flame");
+    expect(image.closest("figure")).toBeNull();
   });
 });
 

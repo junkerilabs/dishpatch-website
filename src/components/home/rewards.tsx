@@ -28,7 +28,7 @@ export function Rewards() {
       <div className="hidden min-w-0 flex-[1.3_1_420px] md:block">
         <Shot
           file="admin-promos.webp"
-          alt="The rewards and promos screen: members, promo codes with how often each was used, and the rewards programme settings."
+          alt="The rewards and promos screen: members, promo codes with how often each was used, and the rewards program settings."
           width={1280}
           height={860}
           sizes="(min-width: 1280px) 620px, 50vw"

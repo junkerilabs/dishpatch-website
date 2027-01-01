@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 // The one place a browser test spells the name out: it checks what a person
 // sees, not what the code says the name is.
-const NAME = "Coneeko";
+const NAME = "Heyord";
 const OLD_NAME = /dishpatch/i;
 
 test.beforeEach(({ isMobile }) => {
@@ -17,7 +17,7 @@ for (const path of ["/", "/pricing", "/demo", "/demo/booked", "/no-such-page"])
     await expect(page).toHaveTitle(new RegExp(NAME));
     await expect(
       page.getByRole("banner").getByRole("link", { name: `${NAME} home` }),
-    ).toHaveText(NAME.toLowerCase());
+    ).toBeVisible();
     await expect(page.getByRole("contentinfo")).toContainText(NAME);
     // Everything a person, a screen reader or a preview can read: the text and
     // every tag's attributes. Scripts and styles are left out.

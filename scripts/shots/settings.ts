@@ -21,7 +21,7 @@ export const settings = {
   workDir: resolve(".shots"),
   /** The Docker Compose project of this run's own database, mail and MQTT. */
   composeProject: env.SHOTS_COMPOSE_PROJECT ?? "coneeko-shots",
-  // Ports no other Coneeko project on this computer uses by default.
+  // Ports no other Heyord project on this computer uses by default.
   ports: {
     api: port("SHOTS_API_PORT", 8195),
     storefront: port("SHOTS_STOREFRONT_PORT", 3295),

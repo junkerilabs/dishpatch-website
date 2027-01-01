@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { checkPage, fitsWidth, pressTab, watch } from "./support.ts";
 
 test.describe("home: opening, cost figures and ordering", () => {
-  test("shows the headline, the sample screenshot and the three cost figures", async ({
+  test("shows the headline, the kitchen photo and the three cost figures", async ({
     page,
   }) => {
     const problems = watch(page);
@@ -14,7 +14,7 @@ test.describe("home: opening, cost figures and ordering", () => {
       }),
     ).toBeVisible();
     const hero = page.getByRole("img", {
-      name: /home page of a restaurant site/,
+      name: /cook laughs .* restaurant kitchen/,
     });
     await expect(hero).toBeVisible();
     await expect(
@@ -42,11 +42,11 @@ test.describe("home: opening, cost figures and ordering", () => {
     // Preloaded from the <head>, so the browser fetches it before it reads the body.
     await expect(
       page.locator(
-        'head link[rel="preload"][as="image"][imagesrcset*="store-home"]',
+        'head link[rel="preload"][as="image"][imagesrcset*="kitchen-flame"]',
       ),
     ).toHaveCount(1);
     const hero = page.getByRole("img", {
-      name: /home page of a restaurant site/,
+      name: /cook laughs .* restaurant kitchen/,
     });
     const drawn = await hero.evaluate(async (image: HTMLImageElement) => {
       await image.decode();
@@ -55,10 +55,12 @@ test.describe("home: opening, cost figures and ordering", () => {
         needed: image.getBoundingClientRect().width * window.devicePixelRatio,
       };
     });
-    // The saved file is the smallest of 360, 720, 1080 and 1280 px that is still sharp here.
-    const fileWidth = Number(drawn.file.match(/store-home-(\d+)\.webp$/)?.[1]);
+    // The saved file is the smallest of 360, 720, 828, 1080 and 1280 px that is still sharp here.
+    const fileWidth = Number(
+      drawn.file.match(/kitchen-flame-(\d+)\.webp$/)?.[1],
+    );
     const wanted =
-      [360, 720, 1080, 1280].find((w) => w >= drawn.needed) ?? 1280;
+      [360, 720, 828, 1080, 1280].find((w) => w >= drawn.needed) ?? 1280;
     expect(fileWidth).toBe(wanted);
 
     // The pictures further down wait until they are needed.

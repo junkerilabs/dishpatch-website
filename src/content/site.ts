@@ -7,7 +7,7 @@
  * social image, its description and docs/claims.md with the new name.
  * The repository, the package and names in the code keep the older name.
  */
-export const SITE_NAME = "Coneeko";
+export const SITE_NAME = "Heyord";
 
 /** What the social preview image says, for people who cannot see it. */
 export const SOCIAL_IMAGE_ALT = `${SITE_NAME}. Online ordering on your own website. No commission. A website, ordering and rewards for independent restaurants.`;
@@ -33,6 +33,12 @@ export const FOOTER_LINKS: NavLink[] = [
 
 /** Where "Book a demo" leads. */
 export const DEMO_HREF: string | null = "/demo";
+
+/**
+ * Where an owner writes to book a demo while the form cannot send, such as
+ * hello@example.com. Manish has not chosen one, so the page names none.
+ */
+export const CONTACT_EMAIL: string | null = null;
 
 /** The pricing page. */
 export const PRICING_HREF: string | null = "/pricing";

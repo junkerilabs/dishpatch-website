@@ -21,13 +21,13 @@ export const PAGES = {
   home: {
     path: "/",
     title: `${SITE_NAME}: online ordering on your own website, with no commission`,
-    description: `${SITE_NAME} builds an independent restaurant its own website with pickup and delivery ordering, a rewards programme and a live list of orders for the kitchen. No commission on food.`,
+    description: `${SITE_NAME} builds an independent restaurant its own website with pickup and delivery ordering, a rewards program and a live list of orders for the kitchen. No commission on food.`,
     listed: true,
   },
   pricing: {
     path: "/pricing",
     title: `Pricing · ${SITE_NAME}`,
-    description: `Start with no monthly fee and ${usd(ORDER_FEE_CENTS)} per card order, paid by the guest. Or pay a flat ${price(PLAN_CENTS.monthly)} a month, or ${price(PLAN_CENTS.annual)} a month paid yearly. Every plan has the whole product.`,
+    description: `Start with no monthly fee and ${usd(ORDER_FEE_CENTS)} per card order, paid by the guest. Or pay a flat ${price(PLAN_CENTS.monthly)} a month, or ${price(PLAN_CENTS.annual)} a month paid yearly.`,
     listed: true,
   },
   demo: {

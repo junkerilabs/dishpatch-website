@@ -432,7 +432,7 @@ export class StripeStandIn {
                       type: "application_fee",
                       amount: movement.platformFee,
                       currency: "usd",
-                      description: "Coneeko application fee",
+                      description: "Heyord application fee",
                     },
                   ]
                 : []),

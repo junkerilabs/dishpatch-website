@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { BookDemo } from "@/components/demo/book-demo";
+import { BookingSoon } from "@/components/demo/booking-soon";
 import { Header } from "@/components/header";
 import { CaptionedShot } from "@/components/shot";
 import { pageMetadata } from "@/content/pages";
-import { CALL_MINUTES } from "@/lib/booking";
+import { BOOKINGS_OPEN, CALL_MINUTES } from "@/lib/booking";
 
 export const metadata: Metadata = pageMetadata("demo");
 
@@ -49,7 +50,7 @@ export default function DemoPage() {
             first
           />
         </div>
-        <BookDemo />
+        {BOOKINGS_OPEN ? <BookDemo /> : <BookingSoon />}
       </main>
     </>
   );
