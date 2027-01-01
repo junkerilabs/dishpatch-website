@@ -545,7 +545,7 @@ export const CLAIMS: Claim[] = [
     says: [
       "What a month of orders costs you",
       "At #% marketplace commission and a $# order, the $# Monthly plan pays for itself in about # orders a month.",
-      "At # orders it leaves you $# more each month.",
+      "At # orders it leaves you $# more each month than the marketplace.",
       "Tax and tip are left out.",
     ],
   },
@@ -584,7 +584,6 @@ export const NOT_CLAIMS: { why: string; says: string[] }[] = [
     says: [
       "Rewards and promo codes",
       "Commission you pay a marketplace",
-      "Average order, in dollars",
       "You pay in a month",
       "Guests pay in fees",
       `${SITE_NAME}, Pay per order`,

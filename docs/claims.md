@@ -434,7 +434,7 @@ Note: Its price page does not give a card processing rate. The page counts the s
 
 - “What a month of orders costs you”
 - “At #% marketplace commission and a $# order, the $# Monthly plan pays for itself in about # orders a month.”
-- “At # orders it leaves you $# more each month.”
+- “At # orders it leaves you $# more each month than the marketplace.”
 - “Tax and tip are left out.”
 
 Checked in: src/lib/pricing.ts: monthColumns and ordersToCoverMonthly, each with unit tests.
@@ -451,7 +451,6 @@ A heading, a label or the name of a control.
 
 - “Rewards and promo codes”
 - “Commission you pay a marketplace”
-- “Average order, in dollars”
 - “You pay in a month”
 - “Guests pay in fees”
 - “Heyord, Pay per order”

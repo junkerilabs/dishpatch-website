@@ -29,7 +29,7 @@ test.describe("home: what it costs", () => {
         );
 
     await expect(section.getByRole("status")).toHaveText(
-      "At 25% marketplace commission and a $40 order, the $99 Monthly plan pays for itself in about 12 orders a month. At 300 orders it leaves you $2,463 more each month.",
+      "At 25% marketplace commission and a $40 order, the $99 Monthly plan pays for itself in about 12 orders a month. At 300 orders it leaves you $2,463 more each month than the marketplace.",
     );
     await expect(column(page, "monthly")).toContainText(
       "You pay in a month$537",
@@ -49,7 +49,7 @@ test.describe("home: what it costs", () => {
     await page.goto("/#cost");
     const section = page.locator("#cost");
     await section.getByLabel("Orders a month").fill("100");
-    await section.getByLabel("Average order, in dollars").fill("20");
+    await section.getByLabel("Average order ($)").fill("20");
     await section.getByRole("radio", { name: "15%" }).check();
     for (const [id, pays] of Object.entries({
       monthly: "$187",

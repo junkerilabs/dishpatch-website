@@ -121,7 +121,7 @@ export function monthVerdict(month: Month): string {
   const more = marketplace.ownerCents - monthly.ownerCents;
   return `${at}, the ${price(PLAN_CENTS.monthly)} Monthly plan pays for itself in about ${count(cover)} ${cover === 1 ? "order" : "orders"} a month.${
     more > 0
-      ? ` At ${count(orders)} orders it leaves you ${price(more)} more each month.`
+      ? ` At ${count(orders)} orders it leaves you ${price(more)} more each month than the marketplace.`
       : ""
   }`;
 }
@@ -171,7 +171,7 @@ export function Calculator() {
           />
         </div>
         <div className="lb md:w-[170px]">
-          <label htmlFor={`${id}-order`}>Average order, in dollars</label>
+          <label htmlFor={`${id}-order`}>Average order ($)</label>
           <input
             id={`${id}-order`}
             className="in"
@@ -230,7 +230,7 @@ export function Calculator() {
       <p role="status" className="mt-5 max-w-[44em] font-bold">
         {monthVerdict(month)}
       </p>
-      <div className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(230px,100%),1fr))] gap-x-[clamp(20px,2.4vw,32px)] gap-y-7 text-[16px]">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-x-[clamp(20px,2.4vw,32px)] gap-y-7 text-[16px] sm:grid-cols-2 min-[1100px]:grid-cols-4">
         {monthColumns(month).map((column) => (
           <Column key={column.id} column={column} />
         ))}
