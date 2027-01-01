@@ -1,6 +1,6 @@
 # dishpatch-website
 
-The marketing site for HeyOrd: home, pricing and book a demo. The repository,
+The marketing site for Heyord: home, pricing and book a demo. The repository,
 the package and names in the code keep the platform's older name, Dishpatch. It
 is a static Next.js site: `npm run build` writes every page to `out/`, and nothing needs a
 server.
