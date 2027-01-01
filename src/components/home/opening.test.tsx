@@ -34,13 +34,13 @@ describe("Hero", () => {
     expect(screen.queryByText(/see a restaurant/i)).toBeNull();
   });
 
-  it("shows people at work in a kitchen, with no caption, and loads that photo first", async () => {
+  it("shows a cook at work in a kitchen, with no caption, and loads that photo first", async () => {
     const { Hero } = await import("./hero");
     render(<Hero demoHref={null} />);
     const image = screen.getByRole("img");
-    expect(image).toHaveAccessibleName(/cooks in a restaurant kitchen/);
+    expect(image).toHaveAccessibleName(/cook laughs .* restaurant kitchen/);
     expect(image).toHaveAttribute("loading", "eager");
-    expect(image.getAttribute("src")).toContain("kitchen-team");
+    expect(image.getAttribute("src")).toContain("kitchen-flame");
     expect(image.closest("figure")).toBeNull();
   });
 });
