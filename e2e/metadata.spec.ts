@@ -14,6 +14,9 @@ const PAGES = [
   ["/blog", `Guides for independent restaurant owners · ${SITE_NAME}`],
   ["/about", `About ${SITE_NAME}, online ordering for small restaurants`],
   ["/contact", `Contact ${SITE_NAME}`],
+  ["/privacy", `Privacy Policy · ${SITE_NAME}`],
+  ["/terms", `Terms and Conditions · ${SITE_NAME}`],
+  ["/partner-terms", `Partner Terms and Conditions · ${SITE_NAME}`],
   // A long title goes without the name, so the start is what counts.
   ...Object.values(ARTICLES).map(
     (article) =>

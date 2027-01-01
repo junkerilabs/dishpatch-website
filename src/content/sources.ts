@@ -27,6 +27,11 @@ export const SOURCES = {
     href: "https://stripe.com/payments/pricing",
     readOn: "January 1, 2027",
   },
+  googleAds: {
+    name: "Google, ad settings",
+    href: "https://www.google.com/settings/ads",
+    readOn: "January 1, 2027",
+  },
   googleOrdering: {
     name: "Google Business Profile Help, online ordering options",
     href: "https://support.google.com/business/answer/10842217?hl=en",
