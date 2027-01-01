@@ -82,17 +82,14 @@ export const announcement = (combination: (typeof COMBINATIONS)[number]) =>
  * processing off the Dishpatch side; see the note for Manish in DWEB-13.
  */
 export function Comparison() {
-  const lowest = Math.min(...COMMISSION_PERCENTS);
-  const highest = Math.max(...COMMISSION_PERCENTS);
   return (
     <section id="cost" className="band">
       <Switcher className="wrap sec flex flex-wrap items-start gap-[clamp(24px,5.6vw,80px)]">
         <div className="min-w-0 flex-[1_1_340px]">
           <h2 className="d h2">What a {price(ORDER)} order leaves you</h2>
           <p className="lead mt-3 max-w-[30em]">
-            A marketplace app takes a commission on each order, commonly between{" "}
-            {percent(lowest)} and {percent(highest)}. Ads, sponsored listings
-            and promotions are charged on top. Set what you pay and compare.
+            A marketplace app takes a commission on each order. Set what you pay
+            and compare.
           </p>
           <div className="mt-5 grid gap-4">
             <Pick

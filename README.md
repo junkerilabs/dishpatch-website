@@ -105,6 +105,9 @@ both DNS records and certificates: the two names must not have a record yet.
 Then add Cloudflare's "Redirect from WWW to root" rule. To go back to an earlier
 version: the Worker, Deployments, Rollback.
 
+Book a demo cannot send a booking yet, so its page says so and shows no form.
+To let owners write instead, set `CONTACT_EMAIL` in `src/content/site.ts`.
+
 Search engines stay out, as on staging, until `NEXT_PUBLIC_ALLOW_SEARCH=true` is
 added to the build command.
 

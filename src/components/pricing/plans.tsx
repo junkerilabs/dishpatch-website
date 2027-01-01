@@ -65,8 +65,8 @@ export function Plans({
         Start with no monthly fee. Switch when it pays to.
       </h1>
       <p className="lead mt-4 max-w-[38em]">
-        Every plan has the whole product and takes no commission on your food.
-        The plans differ only in how you pay for it.
+        No plan takes a commission on your food. The plans differ in how you
+        pay.
       </p>
 
       <div

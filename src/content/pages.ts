@@ -27,7 +27,7 @@ export const PAGES = {
   pricing: {
     path: "/pricing",
     title: `Pricing · ${SITE_NAME}`,
-    description: `Start with no monthly fee and ${usd(ORDER_FEE_CENTS)} per card order, paid by the guest. Or pay a flat ${price(PLAN_CENTS.monthly)} a month, or ${price(PLAN_CENTS.annual)} a month paid yearly. Every plan has the whole product.`,
+    description: `Start with no monthly fee and ${usd(ORDER_FEE_CENTS)} per card order, paid by the guest. Or pay a flat ${price(PLAN_CENTS.monthly)} a month, or ${price(PLAN_CENTS.annual)} a month paid yearly.`,
     listed: true,
   },
   demo: {
