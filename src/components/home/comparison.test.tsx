@@ -49,11 +49,11 @@ describe("the calculator", () => {
   it("opens on 300 orders of $40 at 25% commission and no ads", () => {
     const { container } = render(<Comparison />);
     expect(screen.getByLabelText("Orders a month")).toHaveValue(300);
-    expect(screen.getByLabelText("Average order, in dollars")).toHaveValue(40);
+    expect(screen.getByLabelText("Average order ($)")).toHaveValue(40);
     expect(screen.getByRole("radio", { name: "25%" })).toBeChecked();
     expect(screen.getByRole("radio", { name: "None" })).toBeChecked();
     expect(screen.getByRole("status")).toHaveTextContent(
-      "At 25% marketplace commission and a $40 order, the $99 Monthly plan pays for itself in about 12 orders a month. At 300 orders it leaves you $2,463 more each month.",
+      "At 25% marketplace commission and a $40 order, the $99 Monthly plan pays for itself in about 12 orders a month. At 300 orders it leaves you $2,463 more each month than the marketplace.",
     );
     expect(column(container, "monthly")).toHaveTextContent(
       "Plan$99Share of sales$0Card processing$438You pay in a month$537Guests pay in fees$0Set-up, once$0",
@@ -75,7 +75,7 @@ describe("the calculator", () => {
     const orders = screen.getByLabelText("Orders a month");
     await user.clear(orders);
     await user.type(orders, "100");
-    const order = screen.getByLabelText("Average order, in dollars");
+    const order = screen.getByLabelText("Average order ($)");
     await user.clear(order);
     await user.type(order, "20");
     await user.click(screen.getByRole("radio", { name: "15%" }));
@@ -94,7 +94,7 @@ describe("the calculator", () => {
       "Set-up, once$500",
     );
     expect(screen.getByRole("status")).toHaveTextContent(
-      "At 15% marketplace commission, 5% on ads and a $20 order, the $99 Monthly plan pays for itself in about 32 orders a month. At 100 orders it leaves you $213 more each month.",
+      "At 15% marketplace commission, 5% on ads and a $20 order, the $99 Monthly plan pays for itself in about 32 orders a month. At 100 orders it leaves you $213 more each month than the marketplace.",
     );
   });
 
