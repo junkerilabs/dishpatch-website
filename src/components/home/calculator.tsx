@@ -230,7 +230,7 @@ export function Calculator() {
       <p role="status" className="mt-5 max-w-[44em] font-bold">
         {monthVerdict(month)}
       </p>
-      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-x-[clamp(20px,2.4vw,32px)] gap-y-7 text-[16px] sm:grid-cols-2 min-[1100px]:grid-cols-4">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-x-[clamp(20px,2.4vw,32px)] gap-y-7 text-[16px] sm:grid-cols-2 min-[69rem]:grid-cols-4">
         {monthColumns(month).map((column) => (
           <Column key={column.id} column={column} />
         ))}
