@@ -1,0 +1,19 @@
+// Cloudflare serves the built pages in `out/` as static files. See README, "Online".
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "heyord-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // /pricing is pricing.html, and /pricing/ goes to /pricing.
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // The site answers on these addresses only, not on a workers.dev one.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "heyord.com", "custom_domain": true },
+    { "pattern": "www.heyord.com", "custom_domain": true }
+  ]
+}

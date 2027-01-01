@@ -50,3 +50,6 @@ next-env.d.ts
 # deploys on the server
 !deploy/.env.example
 /deploy/deploys.log
+
+# Cloudflare's local run
+/.wrangler/

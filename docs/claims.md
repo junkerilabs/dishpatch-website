@@ -20,7 +20,7 @@ Waits for: The new storefront, checked on a phone and a laptop. Its real screens
 
 ### own-drivers
 
-- “Does Coneeko deliver the food?”
+- “Does HeyOrd deliver the food?”
 - “Delivery is by your own drivers.”
 
 Checked in: Nothing in the brief or DWEB-22 says who delivers..
@@ -67,7 +67,7 @@ Waits for: A check that a refund can be for one item of an order, not only the w
 
 - “You do not pick a template and fill it in.”
 
-Checked in: docs/dishpatch-build/README.md in makalu-web/frontend-next, section 3 “Decisions Manish has made”, decisions 1 to 3: the site is built from presets over one section library, chosen by Coneeko.
+Checked in: docs/dishpatch-build/README.md in makalu-web/frontend-next, section 3 “Decisions Manish has made”, decisions 1 to 3: the site is built from presets over one section library, chosen by HeyOrd.
 
 Waits for: Manish to confirm the wording. The owner does not pick a template, but the site is built from a set of designs.
 
@@ -89,7 +89,7 @@ Waits for: The backend storing a site's content and sections, and the Website sc
 - “Send a note from the Website screen and we change it for you.”
 - “For a change to the design, send a note from the Website screen and we make it.”
 
-Checked in: docs/dishpatch-build/README.md in makalu-web/frontend-next, section 5 “What the backend does not have yet”, row 3: no endpoint for a note from an owner to Coneeko.
+Checked in: docs/dishpatch-build/README.md in makalu-web/frontend-next, section 5 “What the backend does not have yet”, row 3: no endpoint for a note from an owner to HeyOrd.
 
 Waits for: An endpoint for a design-change note, and the Website screen in the admin.
 
@@ -136,7 +136,7 @@ Waits for: Manish to confirm how Annual and the set-up fee are billed until the 
 
 - “Most restaurants switch when the fees their guests pay in a month come to more than a plan would cost.”
 
-Checked in: The pricing board. Coneeko has no restaurants to count yet..
+Checked in: The pricing board. HeyOrd has no restaurants to count yet..
 
 Waits for: Manish to confirm or reword. “Most restaurants switch” reads as a fact about customers.
 
@@ -146,7 +146,7 @@ Waits for: Manish to confirm or reword. “Most restaurants switch” reads as a
 - “Ads, sponsored listings and promotions are charged on top.”
 - “Some apps also charge for a tablet, for joining, or a higher rate on orders that came through an ad.”
 - “On a marketplace the guest belongs to the app.”
-- “A marketplace also brings new guests and drivers; Coneeko is for the guests who already know your name.”
+- “A marketplace also brings new guests and drivers; HeyOrd is for the guests who already know your name.”
 
 Checked in: docs/dishpatch-build/README.md in makalu-web/frontend-next, section 3: the comparison’s three commission choices.
 
@@ -215,7 +215,7 @@ Note: The Payments screenshot is the real screen since DWEB-21. It lists each pa
 - “Can the site use my own domain name?”
 - “We connect your domain with you: you add one TXT record at your domain provider, and the site moves to your domain once the record is found.”
 
-Checked in: Jira DWEB-22, checked against the backend's contract on 2026-12-24: only a Coneeko operator can add a domain. docs/dishpatch-build/README.md in makalu-web/frontend-next, section 4 “What the backend gives you today”, Platform: domains verified by a TXT record.
+Checked in: Jira DWEB-22, checked against the backend's contract on 2026-12-24: only a HeyOrd operator can add a domain. docs/dishpatch-build/README.md in makalu-web/frontend-next, section 4 “What the backend gives you today”, Platform: domains verified by a TXT record.
 
 Before: “Add the domain in the admin.”
 
@@ -224,7 +224,7 @@ Before: “Add the domain in the admin.”
 ### what-it-is
 
 - “Online ordering on your own website.”
-- “Coneeko builds an independent restaurant its own website with pickup and delivery ordering, a rewards programme, and a live list of orders for the kitchen.”
+- “HeyOrd builds an independent restaurant its own website with pickup and delivery ordering, a rewards programme, and a live list of orders for the kitchen.”
 - “A site your guests can order from”
 - “Every order in one list”
 - “Rewards and promo codes that bring guests back”
@@ -307,7 +307,7 @@ Checked in: docs/DISHPATCH_UI_PLAN.md in makalu-web/frontend-next, section 6: or
 - “Open orders from every location, new ones first, in a browser or on a tablet by the pass.”
 - “Every open order in one list, from new to out for delivery, in a browser or on a tablet.”
 - “Do I have to change my point of sale?”
-- “Coneeko does not plug into your till.”
+- “HeyOrd does not plug into your till.”
 - “Orders arrive in the live orders list in a browser or on a tablet, and the ticket prints on a kitchen printer.”
 
 Checked in: docs/dishpatch-build/README.md in makalu-web/frontend-next, section 3 “Decisions Manish has made”, decision 4: orders in the admin are a list. docs/dishpatch-build/README.md in makalu-web/frontend-next, section 4 “What the backend gives you today”, Order statuses and Admin: printers. docs/DISHPATCH_UI_PLAN.md in makalu-web/frontend-next, section 6, N-06: print jobs.
@@ -366,13 +366,13 @@ Checked in: docs/dishpatch-build/README.md in makalu-web/frontend-next, section 
 - “We design and build it”
 - “From your menu, your photos and your brand colour, on your own domain name.”
 - “You see it before it goes live.”
-- “Designed and built for your restaurant by Coneeko, on your own domain name.”
+- “Designed and built for your restaurant by HeyOrd, on your own domain name.”
 - “Do I build the website myself?”
 - “We design and build it from your menu, your photos and your brand, and you see it before it goes live.”
 - “We build it.”
 - “We make design changes”
 
-Checked in: docs/dishpatch-build/README.md in makalu-web/frontend-next, section 3 “Decisions Manish has made”, decisions 1 and 2: Coneeko sells a custom-built website.
+Checked in: docs/dishpatch-build/README.md in makalu-web/frontend-next, section 3 “Decisions Manish has made”, decisions 1 and 2: HeyOrd sells a custom-built website.
 
 ### no-self-sign-up
 
@@ -415,7 +415,7 @@ Checked in: src/lib/pricing.ts. Prices decided by Manish; fees as seeded in the 
 - “The plans differ only in how you pay for it.”
 - “Nothing below is an add-on, and no plan leaves any of it out.”
 
-Checked in: docs/dishpatch-build/README.md in makalu-web/frontend-next, section 3: every plan, Pay per order too, gets a website built by Coneeko.
+Checked in: docs/dishpatch-build/README.md in makalu-web/frontend-next, section 3: every plan, Pay per order too, gets a website built by HeyOrd.
 
 ### which-plan-costs-least
 
@@ -431,7 +431,7 @@ Checked in: src/lib/pricing.ts: planCosts, lowestPlans, planVerdict and breakEve
 ### comparison-sums
 
 - “What a $# order leaves you”
-- “That is $# more from every $# card order, on any Coneeko plan.”
+- “That is $# more from every $# card order, on any HeyOrd plan.”
 - “Tax and tip are left out to keep the sums short.”
 
 Checked in: src/lib/pricing.ts: dishpatchKeepsCents, marketplaceKeepsCents and dishpatchAdvantageCents, each with unit tests.
@@ -449,7 +449,7 @@ A heading, a label or the name of a control.
 - “Rewards and promo codes”
 - “Commission you pay a marketplace”
 - “If you spend this on its ads and promotions”
-- “On your Coneeko site”
+- “On your HeyOrd site”
 - “On a marketplace app”
 - “Set hours and switch on”
 - “Then take orders.”

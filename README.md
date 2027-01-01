@@ -1,6 +1,6 @@
 # dishpatch-website
 
-The marketing site for Coneeko: home, pricing and book a demo. The repository,
+The marketing site for HeyOrd: home, pricing and book a demo. The repository,
 the package and names in the code keep the platform's older name, Dishpatch. It
 is a static Next.js site: `npm run build` writes every page to `out/`, and nothing needs a
 server.
@@ -82,6 +82,35 @@ green. `npm run check:links` fails the run when a page links to a page, file or
 `#anchor` that is not in the built site, or to another site that is not on the
 allowed list in `scripts/check-links.ts`.
 
+## Online: heyord.com
+
+The public site is a Cloudflare Worker that only serves the files in `out/`
+(`wrangler.jsonc`, and `public/_headers` for the headers). It runs no code of
+ours, so nothing there can break but the files. Cloudflare builds it from
+`main` after every merge.
+
+In Cloudflare, Workers & Pages, Create, Import a repository:
+
+| Setting                   | Value                                                   |
+| ------------------------- | ------------------------------------------------------- |
+| Repository                | `junkerilabs/dishpatch-website`                         |
+| Project name              | `heyord-website`                                        |
+| Production branch         | `main`                                                  |
+| Build command             | `NEXT_PUBLIC_SITE_URL=https://heyord.com npm run build` |
+| Deploy command            | `npx wrangler@4.177.0 deploy`                           |
+| Builds for other branches | off                                                     |
+
+The first deploy puts the site on `heyord.com` and `www.heyord.com` and makes
+both DNS records and certificates: the two names must not have a record yet.
+Then add Cloudflare's "Redirect from WWW to root" rule. To go back to an earlier
+version: the Worker, Deployments, Rollback.
+
+Search engines stay out, as on staging, until `NEXT_PUBLIC_ALLOW_SEARCH=true` is
+added to the build command.
+
+To see it as Cloudflare serves it: `npm run build`, then
+`npx wrangler@4.177.0 dev`.
+
 ## Staging
 
 Staging is one container on the same server as the backend: nginx with the
@@ -138,11 +167,11 @@ sh deploy/deploy.sh rollback
 
 ## Launch settings
 
-Two settings, read at build time. Neither is set yet.
+Two settings, read at build time.
 
 - `NEXT_PUBLIC_SITE_URL`: the site's address, such as `https://www.example.com`.
-  It goes into the sitemap, the canonical links and the social tags. The
-  address is not chosen yet, so nothing in the code has one typed in.
+  It goes into the sitemap, the canonical links and the social tags.
+  Nothing in the code has one typed in.
 - `NEXT_PUBLIC_ALLOW_SEARCH=true`: lets search engines in. Without it,
   `robots.txt` turns every crawler away and every page says `noindex`. The
   build refuses this setting when the site's address is missing.

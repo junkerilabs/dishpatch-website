@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 // The one place a browser test spells the name out: it checks what a person
 // sees, not what the code says the name is.
-const NAME = "Coneeko";
+const NAME = "HeyOrd";
 const OLD_NAME = /dishpatch/i;
 
 test.beforeEach(({ isMobile }) => {
