@@ -10,10 +10,10 @@
 export const SITE_NAME = "Heyord";
 
 /** What the social preview image says, for people who cannot see it. */
-export const SOCIAL_IMAGE_ALT = `${SITE_NAME}. Online ordering on your own website. No commission. A website, ordering and rewards for independent restaurants.`;
+export const SOCIAL_IMAGE_ALT = `${SITE_NAME}. Online ordering on your own website. No commission. A website, ordering and rewards for your restaurant.`;
 
 export const TAGLINE =
-  "A website, online ordering and rewards for independent restaurants, with no commission on food.";
+  "A website, online ordering and rewards for your restaurant, with no commission on food.";
 
 export type NavLink = { label: string; href: string };
 

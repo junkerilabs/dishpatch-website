@@ -55,7 +55,7 @@ p{margin:0;font:500 32px/1.35 Text;color:#3D372F;max-width:22em}
   }
 }
 
-const LINE = "A website, ordering and rewards for independent restaurants.";
+const LINE = "A website, ordering and rewards for your restaurant.";
 await draw(
   "src/app",
   "Online ordering on your own website. No commission.",
