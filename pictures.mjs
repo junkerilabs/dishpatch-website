@@ -8,6 +8,7 @@ for (const [n, o] of [["d1440", { viewport: { width: 1440, height: 900 } }], ["d
   for (const [name, path] of [["home", "/"]]) {
     await p.goto("http://localhost:4322" + path, { waitUntil: "networkidle" });
     await p.screenshot({ path: `pictures/${n}-${name}.png` });
+    await p.screenshot({ path: `pictures/${n}-${name}-tall.png`, clip: { x: 0, y: 0, width: p.viewportSize().width, height: 1900 }, fullPage: true });
   }
 }
 await b.close();

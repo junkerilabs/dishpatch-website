@@ -16,7 +16,7 @@
 // contract on 2026-12-23, and Jira card DWEB-22, checked against the contract
 // on 2026-12-24. Anything neither of them covers is marked "waiting".
 
-import { SITE_NAME } from "./site.ts";
+import { SHOW_COST_STRIP, SITE_NAME } from "./site.ts";
 
 export type ClaimStatus =
   /** Checked, and it holds. */
@@ -74,7 +74,7 @@ export const CLAIMS: Claim[] = [
     source: PRICES,
     says: [
       "No commission.",
-      "commission on your food",
+      ...(SHOW_COST_STRIP ? ["commission on your food"] : []),
       "No plan takes a commission on your food.",
     ],
   },
@@ -415,8 +415,12 @@ export const CLAIMS: Claim[] = [
     status: "true",
     source: PRICES,
     says: [
-      "to start, with $# per card order",
-      "card processing, through Stripe",
+      ...(SHOW_COST_STRIP
+        ? [
+            "to start, with $# per card order",
+            "card processing, through Stripe",
+          ]
+        : []),
       "Start with no monthly fee.",
       "Nothing to pay each month and nothing to pay up front.",
       "The $# is added to the guest’s bill as a service fee on card orders.",

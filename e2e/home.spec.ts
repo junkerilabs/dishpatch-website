@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { checkPage, fitsWidth, pressTab, watch } from "./support.ts";
 
-test.describe("home: opening, cost figures and ordering", () => {
-  test("shows the headline, the kitchen photo and the three cost figures", async ({
+test.describe("home: opening and ordering", () => {
+  test("shows the headline and the kitchen photo, and no cost figures", async ({
     page,
   }) => {
     const problems = watch(page);
@@ -21,12 +21,10 @@ test.describe("home: opening, cost figures and ordering", () => {
       page.getByText("Namche Kitchen, a sample restaurant"),
     ).toBeVisible();
 
-    const costs = page.getByRole("region", { name: "What it costs" });
-    await expect(costs.getByRole("definition")).toHaveText([
-      "$0",
-      "$0 a month",
-      "2.9% + 30¢",
-    ]);
+    // Hidden for now: SHOW_COST_STRIP in src/content/site.ts.
+    await expect(
+      page.getByRole("region", { name: "What it costs" }),
+    ).toHaveCount(0);
     await expect(
       page.getByRole("heading", { name: "A site your guests can order from" }),
     ).toBeVisible();
@@ -55,12 +53,12 @@ test.describe("home: opening, cost figures and ordering", () => {
         needed: image.getBoundingClientRect().width * window.devicePixelRatio,
       };
     });
-    // The saved file is the smallest of 360, 720, 1080 and 1280 px that is still sharp here.
+    // The saved file is the smallest of 360, 720, 828, 1080 and 1280 px that is still sharp here.
     const fileWidth = Number(
       drawn.file.match(/kitchen-flame-(\d+)\.webp$/)?.[1],
     );
     const wanted =
-      [360, 720, 1080, 1280].find((w) => w >= drawn.needed) ?? 1280;
+      [360, 720, 828, 1080, 1280].find((w) => w >= drawn.needed) ?? 1280;
     expect(fileWidth).toBe(wanted);
 
     // The pictures further down wait until they are needed.
