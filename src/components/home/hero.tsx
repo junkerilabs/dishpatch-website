@@ -9,10 +9,23 @@ import { DEMO_HREF, SITE_NAME } from "@/content/site";
  * "See a restaurant's site" from the board is left out until there is a live
  * sample site to open.
  */
-export function Hero({ demoHref = DEMO_HREF }: { demoHref?: string | null }) {
+export type HeroPhoto = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  focus: string;
+};
+export function Hero({
+  demoHref = DEMO_HREF,
+  photo,
+}: {
+  demoHref?: string | null;
+  photo: HeroPhoto;
+}) {
   return (
-    <section className="wrap flex flex-wrap items-center gap-[clamp(28px,4.8vw,64px)] pt-[clamp(32px,5.6vw,80px)] pb-[clamp(36px,5vw,64px)]">
-      <div className="min-w-0 flex-[1.15_1_420px]">
+    <section className="grid grid-cols-[minmax(0,1fr)] md:min-h-[clamp(480px,43vw,680px)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
+      <div className="flex min-w-0 flex-col justify-center py-[clamp(32px,5vw,72px)] max-md:px-5 md:pr-[clamp(28px,4vw,64px)] md:pl-[max(clamp(20px,5.6vw,72px),calc((100vw-1280px)/2+72px))]">
         <h1 className="d h1">
           Online ordering on your own website.{" "}
           <span className="block">No commission.</span>
@@ -30,17 +43,18 @@ export function Hero({ demoHref = DEMO_HREF }: { demoHref?: string | null }) {
           </p>
         )}
       </div>
-      <div className="min-w-0 flex-[1.3_1_440px]">
+      <div className="relative min-w-0 max-md:aspect-[5/4]">
         <Image
-          src="/photos/kitchen-team.webp"
-          alt="Four cooks in a restaurant kitchen, finishing two plates together."
-          width={1280}
-          height={853}
-          sizes="(min-width: 1280px) 590px, (min-width: 981px) 48vw, 90vw"
+          src={photo.src}
+          alt={photo.alt}
+          width={photo.width}
+          height={photo.height}
+          sizes="(min-width: 701px) 56vw, 100vw"
           preload
           fetchPriority="high"
           loading="eager"
-          className="block h-auto w-full rounded-[10px]"
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{ objectPosition: photo.focus }}
         />
       </div>
     </section>

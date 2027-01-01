@@ -22,7 +22,15 @@ export default function HomePage() {
     <>
       <Header />
       <main id="main">
-        <Hero />
+        <Hero
+          photo={{
+            src: "/photos/kitchen-team.webp",
+            alt: "x",
+            width: 1280,
+            height: 853,
+            focus: "50% 50%",
+          }}
+        />
         <CostStrip />
         <section
           id="product"
