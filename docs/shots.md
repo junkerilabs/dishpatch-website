@@ -136,9 +136,9 @@ To add a photo, confirm its licence at its source first, then add it to
 `scripts/shots/photos.ts` and to the table above. A test fails when a sample
 restaurant uses a photo that is not in both.
 
-## The name in the admin pictures
+## The logo in the admin pictures
 
 The six admin pictures were taken on December 28, 2026, before the platform was
-renamed. The name beside the mark at the top left was changed in the saved files
-to what the renamed admin shows; nothing else in them was touched. The next
+renamed. The logo at the top left was changed in the saved files to the new one,
+as the renamed admin shows it; nothing else in them was touched. The next
 `npm run shots` replaces them.

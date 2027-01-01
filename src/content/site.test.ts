@@ -13,8 +13,8 @@ const filesIn = (folder: string): string[] =>
   );
 
 describe("the platform's name", () => {
-  it("is HeyOrd", () => {
-    expect(SITE_NAME).toBe("HeyOrd");
+  it("is Heyord", () => {
+    expect(SITE_NAME).toBe("Heyord");
   });
 
   it("is written in one file: every other file reads it from there", () => {

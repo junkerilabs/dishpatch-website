@@ -7,7 +7,7 @@
  * social image, its description and docs/claims.md with the new name.
  * The repository, the package and names in the code keep the older name.
  */
-export const SITE_NAME = "HeyOrd";
+export const SITE_NAME = "Heyord";
 
 /** What the social preview image says, for people who cannot see it. */
 export const SOCIAL_IMAGE_ALT = `${SITE_NAME}. Online ordering on your own website. No commission. A website, ordering and rewards for independent restaurants.`;
