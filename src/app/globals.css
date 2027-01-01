@@ -30,6 +30,12 @@
     scroll-behavior: smooth;
     scroll-padding-top: 16px;
   }
+  /* Keep what has focus clear of the bar at the bottom of a phone. */
+  @media (max-width: 700px) {
+    html {
+      scroll-padding-bottom: 88px;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -205,6 +211,22 @@
   }
   .more:hover {
     opacity: 0.82;
+  }
+
+  /* the two buttons a phone keeps at the bottom of the screen */
+  .phone-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    display: flex;
+    gap: 8px;
+    padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-line);
+    background: var(--color-paper);
+  }
+  .phone-bar > .btn {
+    flex: 1 1 0;
+    min-height: 48px;
   }
 
   /* the frame for a screenshot of the product */

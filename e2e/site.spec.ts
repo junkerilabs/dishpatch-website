@@ -50,18 +50,10 @@ test("the header and footer are on the page, in the house look", async ({
   ).toHaveCount(2);
 });
 
-test("Log in leads to the console, from the header or the phone menu", async ({
-  page,
-  isMobile,
-}) => {
+test("no page offers a sign-in link", async ({ page }) => {
   await page.goto("/");
-  const header = page.getByRole("banner");
-  if (isMobile) await header.getByLabel("Menu").click();
-  const login = header
-    .getByRole("link", { name: "Log in" })
-    .filter({ visible: true });
-  await expect(login).toHaveCount(1);
-  await expect(login).toHaveAttribute("href", "https://app.heyord.com");
+  await expect(page.getByRole("link", { name: /sign in/i })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /sign in/i })).toHaveCount(0);
 });
 
 test("the keyboard reaches a skip link first", async ({ page }) => {

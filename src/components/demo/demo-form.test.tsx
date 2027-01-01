@@ -49,6 +49,8 @@ const DAYS: BookingDay[] = [
   },
 ];
 
+const MOBILE = "Mobile number (optional)";
+
 function setup(
   options: { open?: boolean; days?: BookingDay[]; result?: BookingResult } = {},
 ) {
@@ -73,7 +75,7 @@ async function fillDetails(user: ReturnType<typeof userEvent.setup>) {
   await user.type(screen.getByLabelText("Your name"), "Asha Gurung");
   await user.type(screen.getByLabelText("Restaurant name"), "Namche Kitchen");
   await user.type(screen.getByLabelText("Email"), "asha@example.com");
-  await user.type(screen.getByLabelText("Mobile number"), "(555) 010-0199");
+  await user.type(screen.getByLabelText(MOBILE), "(555) 010-0199");
 }
 
 afterEach(() => {
@@ -81,7 +83,7 @@ afterEach(() => {
 });
 
 describe("DemoForm: the fields", () => {
-  it("asks for name, restaurant, email, mobile, locations, how they take orders today and the plan in mind", async () => {
+  it("asks only for name, restaurant, email, a mobile number if they like, and how they take orders today", async () => {
     setup();
     expect(screen.getByLabelText("Your name")).toHaveAttribute(
       "autocomplete",
@@ -96,64 +98,21 @@ describe("DemoForm: the fields", () => {
       "autocomplete",
       "email",
     );
-    expect(screen.getByLabelText("Mobile number")).toHaveAttribute(
-      "type",
-      "tel",
-    );
-    const options = (label: string) =>
-      within(screen.getByLabelText(label))
+    expect(screen.getByLabelText(MOBILE)).toHaveAttribute("type", "tel");
+    expect(screen.getAllByRole("textbox")).toHaveLength(4);
+    expect(screen.getAllByRole("combobox")).toHaveLength(1);
+    expect(
+      within(screen.getByLabelText("Online orders today"))
         .getAllByRole("option")
-        .map((option) => option.textContent);
-    expect(options("Locations")).toEqual([
-      "One",
-      "Two",
-      "Three to five",
-      "More than five",
-    ]);
-    expect(options("Online orders today")).toEqual([
+        .map((option) => option.textContent),
+    ).toEqual([
       "We do not take them yet",
       "Marketplace apps only",
       "Our own website",
       "Both",
     ]);
-    expect(options("Plan you have in mind")).toEqual([
-      "Not sure yet",
-      "Pay per order",
-      "Monthly",
-      "Annual",
-    ]);
+    expect(screen.queryByRole("checkbox")).toBeNull();
     await screen.findByRole("group", { name: "Day" });
-  });
-
-  it("does not tick the product news box beforehand", async () => {
-    setup();
-    expect(
-      screen.getByRole("checkbox", {
-        name: "Also send me occasional product news by email.",
-      }),
-    ).not.toBeChecked();
-    await screen.findByRole("group", { name: "Day" });
-  });
-
-  it("leaves the plan on “Not sure yet” when the owner did not come from a plan box", async () => {
-    setup();
-    await screen.findByRole("group", { name: "Day" });
-    expect(screen.getByLabelText("Plan you have in mind")).toHaveValue(
-      "Not sure yet",
-    );
-  });
-
-  it.each([
-    ["?plan=pay-per-order", "Pay per order"],
-    ["?plan=monthly", "Monthly"],
-    ["?plan=annual", "Annual"],
-    ["?plan=something-else", "Not sure yet"],
-  ])("fills in the plan from the address %s", async (search, plan) => {
-    window.history.replaceState(null, "", `/demo${search}`);
-    setup();
-    await waitFor(() =>
-      expect(screen.getByLabelText("Plan you have in mind")).toHaveValue(plan),
-    );
   });
 });
 
@@ -228,7 +187,7 @@ describe("DemoForm: errors", () => {
     await waitFor(() => expectError("Your name", "Enter your name."));
     expectError("Restaurant name", "Enter your restaurant’s name.");
     expectError("Email", "Enter an email address, like name@example.com.");
-    expectError("Mobile number", "Enter a mobile number we can reach you on.");
+    expect(screen.getByLabelText(MOBILE)).not.toHaveAttribute("aria-invalid");
     expect(
       screen.getByRole("group", { name: "Day" }),
     ).toHaveAccessibleDescription("Pick a day.");
@@ -261,13 +220,11 @@ describe("DemoForm: errors", () => {
     async (mobile) => {
       const { user } = setup();
       await screen.findByRole("group", { name: "Day" });
-      await user.type(screen.getByLabelText("Mobile number"), mobile);
+      await user.type(screen.getByLabelText(MOBILE), mobile);
       await user.click(screen.getByRole("button", { name: "Book the call" }));
       await waitFor(() =>
-        expect(
-          screen.getByLabelText("Mobile number"),
-        ).toHaveAccessibleDescription(
-          "Enter a mobile number we can reach you on.",
+        expect(screen.getByLabelText(MOBILE)).toHaveAccessibleDescription(
+          "Enter a mobile number we can reach you on, or leave it empty.",
         ),
       );
     },
@@ -300,14 +257,9 @@ describe("DemoForm: sending", () => {
     const { user, submit, onBooked } = setup();
     await screen.findByRole("group", { name: "Day" });
     await fillDetails(user);
-    await user.selectOptions(screen.getByLabelText("Locations"), "Two");
     await user.selectOptions(
       screen.getByLabelText("Online orders today"),
       "Marketplace apps only",
-    );
-    await user.selectOptions(
-      screen.getByLabelText("Plan you have in mind"),
-      "Annual",
     );
     await user.click(screen.getByRole("radio", { name: "Tue, Dec 29" }));
     await user.click(screen.getByRole("radio", { name: "2:00 pm" }));
@@ -319,11 +271,9 @@ describe("DemoForm: sending", () => {
       restaurant: "Namche Kitchen",
       email: "asha@example.com",
       mobile: "(555) 010-0199",
-      locations: "Two",
       ordersToday: "Marketplace apps only",
-      plan: "Annual",
+      plan: "Not sure yet",
       start: "2026-12-29T19:00:00.000Z",
-      productNews: false,
     });
     expect(await screen.findByRole("status")).toHaveTextContent(
       "BookedTuesday, December 29 at 2:00 pm Eastern",
@@ -331,16 +281,22 @@ describe("DemoForm: sending", () => {
     expect(onBooked).toHaveBeenCalledWith("2026-12-29T19:00:00.000Z");
   });
 
-  it("sends the product news choice only when the owner ticks it", async () => {
+  it.each([
+    ["?plan=pay-per-order", "Pay per order"],
+    ["?plan=monthly", "Monthly"],
+    ["?plan=annual", "Annual"],
+    ["?plan=something-else", "Not sure yet"],
+  ])("sends the plan whose button led here: %s", async (search, plan) => {
+    window.history.replaceState(null, "", `/demo${search}`);
     const { user, submit } = setup();
     await screen.findByRole("group", { name: "Day" });
     await fillDetails(user);
-    await user.click(screen.getByRole("checkbox", { name: /product news/ }));
+    await user.clear(screen.getByLabelText(MOBILE));
     await user.click(screen.getByRole("radio", { name: "Mon, Dec 28" }));
     await user.click(screen.getByRole("radio", { name: "9:30 am" }));
     await user.click(screen.getByRole("button", { name: "Book the call" }));
     await waitFor(() => expect(submit).toHaveBeenCalledTimes(1));
-    expect(submit.mock.calls[0][0].productNews).toBe(true);
+    expect(submit.mock.calls[0][0]).toMatchObject({ plan, mobile: "" });
   });
 
   it("says so when the time was taken in the meantime, and keeps the form", async () => {

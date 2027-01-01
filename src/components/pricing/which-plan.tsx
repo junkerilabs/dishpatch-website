@@ -10,7 +10,8 @@ import {
   planCosts,
   planVerdict,
   price,
-  SETUP_FEE_CENTS,
+  setupFeeCents,
+  setupPlanNames,
   usd,
 } from "@/lib/pricing";
 
@@ -109,10 +110,11 @@ export function WhichPlan() {
           )}
         />
         <p className="mt-2 max-w-[46em] text-[15px] text-mut">
-          {PROCESSING_NOTE} The {price(SETUP_FEE_CENTS)} set-up fee is paid once
-          and is not in these sums. A flat plan passes Pay per order at{" "}
-          {count(breakEvenOrders("monthly"))} card orders a month on Monthly and{" "}
-          {count(breakEvenOrders("annual"))} on Annual.
+          {PROCESSING_NOTE} The {price(setupFeeCents())} set-up fee on{" "}
+          {setupPlanNames().withFee} is paid once and is not in these sums. A
+          flat plan passes Pay per order at {count(breakEvenOrders("monthly"))}{" "}
+          card orders a month on Monthly and {count(breakEvenOrders("annual"))}{" "}
+          on Annual.
         </p>
       </Switcher>
     </section>

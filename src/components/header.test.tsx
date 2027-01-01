@@ -44,34 +44,13 @@ describe("Header", () => {
   });
 
   it("has no menu and no empty navigation when there are no links", () => {
-    render(<Header links={[]} demoHref={null} loginHref={null} />);
+    render(<Header links={[]} demoHref={null} />);
     expect(screen.queryByRole("navigation")).toBeNull();
     expect(screen.queryByText("Menu")).toBeNull();
   });
 
-  it("offers Log in beside Book a demo and last in the phone menu", () => {
-    render(
-      <Header links={links} demoHref="/demo" loginHref="https://app.test" />,
-    );
-    const logins = screen.getAllByRole("link", {
-      name: "Log in",
-      hidden: true,
-    });
-    expect(logins.map((link) => link.getAttribute("href"))).toEqual([
-      "https://app.test",
-      "https://app.test",
-    ]);
-    const phone = screen.getByRole("navigation", {
-      name: "Main, phone",
-      hidden: true,
-    });
-    expect(
-      within(phone).getAllByRole("link", { hidden: true }).at(-1),
-    ).toHaveTextContent("Log in");
-  });
-
-  it("has no Log in when there is nowhere to log in", () => {
-    render(<Header links={links} demoHref="/demo" loginHref={null} />);
-    expect(screen.queryByText("Log in")).toBeNull();
+  it("never offers a sign-in link", () => {
+    render(<Header links={links} demoHref="/demo" />);
+    expect(screen.queryByText(/sign in/i)).toBeNull();
   });
 });

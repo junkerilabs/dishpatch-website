@@ -1,13 +1,6 @@
 import { PLAN_SLUGS } from "@/content/site";
 import { PLAN_NAMES } from "@/lib/pricing";
 
-export const LOCATION_CHOICES = [
-  "One",
-  "Two",
-  "Three to five",
-  "More than five",
-] as const;
-
 export const ORDERS_TODAY_CHOICES = [
   "We do not take them yet",
   "Marketplace apps only",

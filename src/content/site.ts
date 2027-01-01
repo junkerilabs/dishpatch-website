@@ -25,18 +25,10 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Questions", href: "/#faq" },
 ];
 
-/**
- * Where "Log in" leads: the operator console, on its own address. Asked for by
- * Manish on January 1, 2027. A restaurant's own admin is at /admin on that
- * restaurant's site, not here. Null takes the link off every page.
- */
-export const LOGIN_HREF: string | null = "https://app.heyord.com";
-
 /** The footer's column of links, headed with the name. */
 export const FOOTER_LINKS: NavLink[] = [
   { label: "Pricing", href: "/pricing" },
   { label: "Book a demo", href: "/demo" },
-  ...(LOGIN_HREF ? [{ label: "Log in", href: LOGIN_HREF }] : []),
 ];
 
 /** Where "Book a demo" leads. */
@@ -54,6 +46,13 @@ export const CONTACT_EMAIL: string | null = null;
  * them back in e2e/home.spec.ts.
  */
 export const SHOW_COST_STRIP: boolean = false;
+
+/**
+ * A live sample restaurant where an owner can place a test order. None exists
+ * yet, so the opening shows no "See a live sample" button. Put its address here
+ * and in ALLOWED_EXTERNAL (scripts/check-links.ts) and the button shows.
+ */
+export const LIVE_SAMPLE_HREF: string | null = null;
 
 /** The pricing page. */
 export const PRICING_HREF: string | null = "/pricing";

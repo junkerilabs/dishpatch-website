@@ -99,6 +99,64 @@ test.describe("home: opening and ordering", () => {
   });
 });
 
+test("the price, Book a demo and See pricing show without scrolling", async ({
+  page,
+  isMobile,
+}) => {
+  if (isMobile) await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto("/");
+  const main = page.getByRole("main");
+  for (const part of [
+    main.getByText("from $99 a month", { exact: false }).first(),
+    main.getByRole("link", { name: "Book a demo" }).first(),
+    main.getByRole("link", { name: "See pricing" }).first(),
+  ])
+    await expect(part).toBeInViewport({ ratio: 1 });
+});
+
+test.describe("the bar at the bottom of a phone", () => {
+  const bar = (page: import("@playwright/test").Page) =>
+    page.getByRole("navigation", { name: "Pricing and demo" });
+
+  test("stays away from the opening and the closing call, and shows in between", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, "phones only");
+    for (const width of [360, 390]) {
+      await page.setViewportSize({ width, height: 740 });
+      await page.goto("/");
+      await expect(bar(page)).not.toBeInViewport();
+      await page.evaluate(() =>
+        document
+          .querySelector("#cost")
+          ?.scrollIntoView({ behavior: "instant" }),
+      );
+      await expect(bar(page)).toBeInViewport({ ratio: 1 });
+      await expect(
+        bar(page).getByRole("link", { name: "See pricing" }),
+      ).toHaveAttribute("href", "/pricing");
+      for (const link of await bar(page).getByRole("link").all()) {
+        const box = await link.boundingBox();
+        expect(box?.height).toBeGreaterThanOrEqual(44);
+      }
+      await page.evaluate(() =>
+        window.scrollTo({
+          top: document.body.scrollHeight,
+          behavior: "instant",
+        }),
+      );
+      await expect(bar(page)).not.toBeInViewport();
+    }
+  });
+
+  test("is not there on a wide screen", async ({ page, isMobile }) => {
+    test.skip(isMobile, "wide screens only");
+    await page.goto("/");
+    await expect(bar(page)).toBeHidden();
+  });
+});
+
 test.describe("the phone menu", () => {
   test.beforeEach(async ({ page, isMobile }) => {
     test.skip(!isMobile, "the menu button shows only at phone width");

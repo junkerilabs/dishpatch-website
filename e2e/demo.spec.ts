@@ -50,7 +50,7 @@ test.describe("book a demo, on a built site", () => {
     for (const path of ["/", "/pricing"]) {
       await page.goto(path);
       const demoLinks = page.getByRole("link", {
-        name: /^(Book a demo|Reach out to get set up|Start on Pay per order|Choose Monthly|Choose Annual)$/,
+        name: /^(Book a demo|Reach out to get set up|Start on Pay per order|Choose Pay per order|Choose Monthly|Choose Annual)$/,
       });
       const hrefs = await demoLinks.evaluateAll((links) =>
         links.map((link) => link.getAttribute("href")),

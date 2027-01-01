@@ -18,10 +18,26 @@ jobs:
           cache: npm
       - run: npm ci
       - run: NEXT_PUBLIC_SITE_URL=https://heyord.com npm run build
-      - run: npx --yes wrangler@4.177.0 deploy --dry-run
       - run: npx playwright install --with-deps chromium
       - run: node pictures.mjs
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan out && git rm -rfq --cached . && git add -f pictures && git commit -qm pictures && git push -f origin HEAD:scratch/heyord-pictures-out
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: rm pictures.mjs && npm run lint && npm run typecheck && npm test && npm run build && npm run check:links
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:browser
+      - if: ${{ !cancelled() }}
+        run: npm run check:speed

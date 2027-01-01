@@ -20,16 +20,16 @@ test.describe("pricing: the plan boxes and what every plan includes", () => {
     await expect(payPerOrder.getByRole("definition")).toHaveText([
       "$0",
       "$1.00",
-      "$0",
+      "$500",
       "2.9% + 30¢",
     ]);
     const monthly = page.locator('[data-plan="monthly"]');
-    await expect(monthly).toContainText("$149 a month");
-    await expect(monthly).toContainText("$99 set-up, once");
+    await expect(monthly).toContainText("$99 a month");
+    await expect(monthly).toContainText("No set-up fee");
     const annual = page.locator('[data-plan="annual"]');
-    await expect(annual).toContainText("$139 a month");
-    await expect(annual).toContainText("One year paid up front: $1,668.");
-    await expect(annual).toContainText("$120 less a year than paying monthly");
+    await expect(annual).toContainText("$79 a month");
+    await expect(annual).toContainText("One year paid up front: $948.");
+    await expect(annual).toContainText("$240 less a year than paying monthly");
     for (const plan of [payPerOrder, monthly, annual])
       await expect(plan).toContainText("2.9% + 30¢");
     await expect(

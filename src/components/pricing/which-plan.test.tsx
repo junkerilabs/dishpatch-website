@@ -38,8 +38,8 @@ describe("WhichPlan", () => {
     render(<WhichPlan />);
     expect(rows("60")).toEqual([
       ["Pay per order · lowest", "$0.00", "$60.00", "$60.00"],
-      ["Monthly", "$149.00", "$0.00", "$149.00"],
-      ["Annual", "$139.00", "$0.00", "$139.00"],
+      ["Monthly", "$99.00", "$0.00", "$99.00"],
+      ["Annual", "$79.00", "$0.00", "$79.00"],
     ]);
   });
 
@@ -47,8 +47,8 @@ describe("WhichPlan", () => {
     render(<WhichPlan />);
     expect(rows("150")).toEqual([
       ["Pay per order", "$0.00", "$150.00", "$150.00"],
-      ["Monthly", "$149.00", "$0.00", "$149.00"],
-      ["Annual · lowest", "$139.00", "$0.00", "$139.00"],
+      ["Monthly", "$99.00", "$0.00", "$99.00"],
+      ["Annual · lowest", "$79.00", "$0.00", "$79.00"],
     ]);
   });
 
@@ -56,8 +56,8 @@ describe("WhichPlan", () => {
     render(<WhichPlan />);
     expect(rows("400")).toEqual([
       ["Pay per order", "$0.00", "$400.00", "$400.00"],
-      ["Monthly", "$149.00", "$0.00", "$149.00"],
-      ["Annual · lowest", "$139.00", "$0.00", "$139.00"],
+      ["Monthly", "$99.00", "$0.00", "$99.00"],
+      ["Annual · lowest", "$79.00", "$0.00", "$79.00"],
     ]);
   });
 
@@ -83,7 +83,7 @@ describe("WhichPlan", () => {
   it("puts the worked-out sentence under each table", () => {
     render(<WhichPlan />);
     expect(table("60").parentElement).toHaveTextContent(
-      "At this volume Pay per order costs least, and none of it comes from you.",
+      "At this volume Pay per order costs least each month, and your guests pay all of it.",
     );
     expect(table("150").parentElement).toHaveTextContent(
       "once the $150 your guests would pay in fees is counted",
@@ -97,7 +97,7 @@ describe("WhichPlan", () => {
     render(<WhichPlan />);
     expect(
       screen.getByText(
-        "Additional card processing fees may apply. The $99 set-up fee is paid once and is not in these sums. A flat plan passes Pay per order at 149 card orders a month on Monthly and 139 on Annual.",
+        "Additional card processing fees may apply. The $500 set-up fee on Pay per order is paid once and is not in these sums. A flat plan passes Pay per order at 99 card orders a month on Monthly and 79 on Annual.",
       ),
     ).toBeInTheDocument();
   });
@@ -116,7 +116,7 @@ describe("WhichPlan", () => {
     await user.keyboard("{ArrowLeft}");
     expect(screen.getByRole("radio", { name: "60" })).toBeChecked();
     expect(screen.getByRole("status")).toHaveTextContent(
-      "60 card orders a month. At this volume Pay per order costs least, and none of it comes from you.",
+      "60 card orders a month. At this volume Pay per order costs least each month, and your guests pay all of it.",
     );
     await user.keyboard("{ArrowRight}{ArrowRight}");
     expect(screen.getByRole("radio", { name: "400" })).toBeChecked();
