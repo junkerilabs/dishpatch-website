@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { ARTICLES, articlePath } from "../src/content/articles.ts";
+import { COMPARISONS, comparisonPath } from "../src/content/comparisons.ts";
 import { SITE_NAME, SOCIAL_IMAGE_ALT } from "../src/content/site.ts";
 
 const PAGES = [
