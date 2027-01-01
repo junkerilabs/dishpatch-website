@@ -72,6 +72,37 @@
   .sec {
     padding-block: clamp(44px, 6.4vw, 88px);
   }
+  /* The opening: text on the page's left line, the photo to the right edge. */
+  .hero {
+    --hero-left: max(
+      clamp(20px, 5.6vw, 72px),
+      calc((100vw - 1280px) / 2 + 72px)
+    );
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(32px, 5vw, 72px) clamp(20px, 4vw, 56px)
+      clamp(32px, 5vw, 72px) var(--hero-left);
+  }
+  @media (min-width: 701px) {
+    .hero {
+      grid-template-columns: max(48%, calc(var(--hero-left) + 560px)) minmax(
+          0,
+          1fr
+        );
+      min-height: clamp(420px, 43vw, 680px);
+    }
+  }
+  @media (min-width: 701px) and (max-width: 1160px) {
+    .hero {
+      grid-template-columns: 52% minmax(0, 1fr);
+    }
+  }
   .band {
     border-block: 1px solid var(--color-line);
     background: var(--color-card);

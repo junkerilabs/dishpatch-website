@@ -14,7 +14,7 @@ test.describe("home: opening, cost figures and ordering", () => {
       }),
     ).toBeVisible();
     const hero = page.getByRole("img", {
-      name: /cooks in a restaurant kitchen/,
+      name: /cook laughs .* restaurant kitchen/,
     });
     await expect(hero).toBeVisible();
     await expect(
@@ -42,11 +42,11 @@ test.describe("home: opening, cost figures and ordering", () => {
     // Preloaded from the <head>, so the browser fetches it before it reads the body.
     await expect(
       page.locator(
-        'head link[rel="preload"][as="image"][imagesrcset*="kitchen-team"]',
+        'head link[rel="preload"][as="image"][imagesrcset*="kitchen-flame"]',
       ),
     ).toHaveCount(1);
     const hero = page.getByRole("img", {
-      name: /cooks in a restaurant kitchen/,
+      name: /cook laughs .* restaurant kitchen/,
     });
     const drawn = await hero.evaluate(async (image: HTMLImageElement) => {
       await image.decode();
@@ -57,7 +57,7 @@ test.describe("home: opening, cost figures and ordering", () => {
     });
     // The saved file is the smallest of 360, 720, 1080 and 1280 px that is still sharp here.
     const fileWidth = Number(
-      drawn.file.match(/kitchen-team-(\d+)\.webp$/)?.[1],
+      drawn.file.match(/kitchen-flame-(\d+)\.webp$/)?.[1],
     );
     const wanted =
       [360, 720, 1080, 1280].find((w) => w >= drawn.needed) ?? 1280;
