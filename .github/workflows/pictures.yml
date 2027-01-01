@@ -17,13 +17,14 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: NEXT_PUBLIC_SITE_URL=https://heyord.com npm run build
       - run: npx playwright install --with-deps chromium
+      - run: node scripts/make-social-image.ts
+      - run: NEXT_PUBLIC_SITE_URL=https://heyord.com npm run build
       - run: node pictures.mjs
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout --orphan out && git rm -rfq --cached . && git add -f pictures && git commit -qm pictures && git push -f origin HEAD:scratch/heyord-pictures-out
+          git checkout --orphan out && git rm -rfq --cached . ; (find src/app -name "*-image.*" -o -name apple-icon.png) | tar -cf pictures/social.tar -T - && git add -f pictures && git commit -qm pictures && git push -f origin HEAD:scratch/heyord-pictures-out
   check-off:
     if: false
     runs-on: ubuntu-24.04

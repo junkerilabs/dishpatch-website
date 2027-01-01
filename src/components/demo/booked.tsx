@@ -39,7 +39,7 @@ export function Booked({
           No call is booked from this page yet
         </h1>
         <p className="lead mt-4 max-w-[36em]">
-          This page shows your call right after you book it. Pick a day and time
+          This page shows your call right after you book it. You can ask for one
           on the Book a demo page.
         </p>
         <p className="mt-[22px]">

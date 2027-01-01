@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { ARTICLES, articlePath } from "../src/content/articles.ts";
 import { SITE_NAME, SOCIAL_IMAGE_ALT } from "../src/content/site.ts";
 
 const PAGES = [
@@ -6,6 +7,21 @@ const PAGES = [
   ["/pricing", `Pricing · ${SITE_NAME}`],
   ["/demo", `Book a demo · ${SITE_NAME}`],
   ["/demo/booked", `Demo booked · ${SITE_NAME}`],
+  [
+    "/commission-calculator",
+    `Delivery app commission calculator for restaurants · ${SITE_NAME}`,
+  ],
+  ["/vs", `Compare ${SITE_NAME} with Owner.com, ChowNow, Toast and Lightspeed`],
+  ["/blog", `Blog for restaurant owners · ${SITE_NAME}`],
+  ["/about", `About ${SITE_NAME}`],
+  ["/contact", `Contact ${SITE_NAME}`],
+  ...Object.values(COMPARISONS).map(
+    (comparison) => [comparisonPath(comparison), comparison.title] as const,
+  ),
+  ...Object.values(ARTICLES).map(
+    (article) =>
+      [articlePath(article), `${article.title} · ${SITE_NAME}`] as const,
+  ),
 ] as const;
 
 test.beforeEach(({ isMobile }) => {
@@ -84,7 +100,9 @@ test("the sitemap lists every page but the booked page", async ({
   const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
     (match) => new URL(match[1]).pathname,
   );
-  expect(paths).toEqual(["/", "/pricing", "/demo"]);
+  expect(paths).toEqual(
+    PAGES.map(([path]) => path).filter((path) => path !== "/demo/booked"),
+  );
   // Every address in the sitemap opens.
   for (const path of paths)
     expect((await request.get(path)).status()).toBe(200);

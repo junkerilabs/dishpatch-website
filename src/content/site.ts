@@ -28,17 +28,22 @@ export const NAV_LINKS: NavLink[] = [
 /** The footer's column of links, headed with the name. */
 export const FOOTER_LINKS: NavLink[] = [
   { label: "Pricing", href: "/pricing" },
+  { label: "Commission calculator", href: "/commission-calculator" },
   { label: "Book a demo", href: "/demo" },
+  { label: "Compare with others", href: "/vs" },
+  { label: "Blog", href: "/blog" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 /** Where "Book a demo" leads. */
 export const DEMO_HREF: string | null = "/demo";
 
 /**
- * Where an owner writes to book a demo while the form cannot send, such as
- * hello@example.com. Manish has not chosen one, so the page names none.
+ * Where an owner writes: to book a demo, or about anything else. Cloudflare
+ * Email Routing forwards it. Chosen by Manish on January 1, 2027.
  */
-export const CONTACT_EMAIL: string | null = null;
+export const CONTACT_EMAIL = "hello@heyord.com";
 
 /**
  * The three cost figures under the home page's opening. Hidden for now, as

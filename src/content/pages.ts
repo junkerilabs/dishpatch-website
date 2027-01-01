@@ -8,7 +8,9 @@ import {
   price,
   usd,
 } from "@/lib/pricing";
+import { ARTICLES, type ArticleId, articlePath } from "./articles";
 import { CLAIMS, type Claim, claimsStoppingLaunch } from "./claims";
+import { COMPARISONS, type ComparisonId, comparisonPath } from "./comparisons";
 import { SITE_NAME } from "./site";
 import { LOCAL_SITE_URL, searchAllowed, siteUrl } from "./site-settings";
 
@@ -43,6 +45,38 @@ export const PAGES = {
     description: `A ${CALL_MINUTES}-minute video call with someone who knows the product: a restaurant’s site, an order from checkout to the kitchen ticket, and the admin.`,
     listed: true,
   },
+  calculator: {
+    path: "/commission-calculator",
+    title: `Delivery app commission calculator for restaurants · ${SITE_NAME}`,
+    description:
+      "Type in your orders, your average order and your commission, and see what a month costs on a delivery app and on your own ordering website.",
+    listed: true,
+  },
+  compare: {
+    path: "/vs",
+    title: `Compare ${SITE_NAME} with Owner.com, ChowNow, Toast and Lightspeed`,
+    description: `What ${SITE_NAME} and four other companies charge a restaurant, from their own price pages, and what each of them does better.`,
+    listed: true,
+  },
+  blog: {
+    path: "/blog",
+    title: `Blog for restaurant owners · ${SITE_NAME}`,
+    description:
+      "Short guides for independent restaurants: what delivery apps cost, taking orders on your own website, and phone orders with fewer mistakes.",
+    listed: true,
+  },
+  about: {
+    path: "/about",
+    title: `About ${SITE_NAME}`,
+    description: `What ${SITE_NAME} is, who it is for and what it is not: websites with online ordering for independent restaurants, with no commission on food.`,
+    listed: true,
+  },
+  contact: {
+    path: "/contact",
+    title: `Contact ${SITE_NAME}`,
+    description: `How to reach ${SITE_NAME}: one email address for a demo, prices, starting out and help with your restaurant’s site.`,
+    listed: true,
+  },
   booked: {
     path: "/demo/booked",
     title: `Demo booked · ${SITE_NAME}`,
@@ -54,8 +88,53 @@ export const PAGES = {
 export type PageId = keyof typeof PAGES;
 
 /** The metadata for one page: its title, description, address and social tags. */
-export function pageMetadata(id: PageId, env: Env = process.env): Metadata {
-  const page: PageInfo = PAGES[id];
+export const pageMetadata = (id: PageId, env: Env = process.env): Metadata =>
+  metadataFor(PAGES[id], env);
+
+/** The same for an article, with its days. */
+export function articleMetadata(
+  id: ArticleId,
+  env: Env = process.env,
+): Metadata {
+  const article = ARTICLES[id];
+  const metadata = metadataFor(
+    {
+      path: articlePath(article),
+      title: `${article.title} · ${SITE_NAME}`,
+      description: article.description,
+      listed: true,
+    },
+    env,
+  );
+  return {
+    ...metadata,
+    openGraph: {
+      ...metadata.openGraph,
+      type: "article",
+      publishedTime: article.published,
+      modifiedTime: article.updated,
+    },
+  };
+}
+
+/** The same for a comparison. */
+export function comparisonMetadata(
+  id: ComparisonId,
+  env: Env = process.env,
+): Metadata {
+  const comparison = COMPARISONS[id];
+  return metadataFor(
+    {
+      path: comparisonPath(comparison),
+      title: comparison.title,
+      description: comparison.description,
+      listed: true,
+    },
+    env,
+  );
+}
+
+function metadataFor(page: PageInfo, env: Env): Metadata {
   const indexed = page.listed && searchAllowed(env);
   return {
     title: { absolute: page.title },
@@ -120,7 +199,16 @@ export function robotsRules(env: Env = process.env): MetadataRoute.Robots {
 /** The sitemap: every listed page, with the site's address from the one setting. */
 export function sitemapEntries(env: Env = process.env): MetadataRoute.Sitemap {
   const base = siteUrl(env) ?? LOCAL_SITE_URL;
-  return Object.values(PAGES)
-    .filter((page: PageInfo) => page.listed)
-    .map((page) => ({ url: `${base}${page.path}` }));
+  return [
+    ...Object.values(PAGES)
+      .filter((page: PageInfo) => page.listed)
+      .map((page) => ({ url: `${base}${page.path}` })),
+    ...Object.values(COMPARISONS).map((comparison) => ({
+      url: `${base}${comparisonPath(comparison)}`,
+    })),
+    ...Object.values(ARTICLES).map((article) => ({
+      url: `${base}${articlePath(article)}`,
+      lastModified: article.updated,
+    })),
+  ];
 }
