@@ -1,10 +1,12 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
+import { sitemapEntries } from "../src/content/pages.ts";
 import { LIMITS, middle, PAGES, problemsWith } from "./speed.ts";
 
 describe("the speed check", () => {
   it("measures every page of the site", () => {
-    expect(PAGES).toEqual(["/", "/pricing", "/demo", "/demo/booked"]);
+    const listed = sitemapEntries({}).map(({ url }) => new URL(url).pathname);
+    expect([...PAGES].sort()).toEqual([...listed, "/demo/booked"].sort());
   });
 
   it("holds each page to 95 for speed, 100 for accessibility and under 2 seconds", () => {
