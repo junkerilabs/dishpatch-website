@@ -51,6 +51,15 @@ test("each page has its own title, description and social tags", async ({
       "href",
       new RegExp(`${path === "/" ? "" : path}/?$`),
     );
+    // Passed on in a message, every page shows one picture, and it exists.
+    for (const tag of ['property="og:image"', 'name="twitter:image"']) {
+      const picture = page.locator(`meta[${tag}]`);
+      await expect(picture).toHaveCount(1);
+      const address = (await picture.getAttribute("content")) as string;
+      expect((await page.request.get(new URL(address).pathname)).status()).toBe(
+        200,
+      );
+    }
   }
   expect(seen.size).toBe(PAGES.length);
 });

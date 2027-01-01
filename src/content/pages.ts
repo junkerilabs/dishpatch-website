@@ -10,7 +10,7 @@ import {
 } from "@/lib/pricing";
 import { ARTICLES, type ArticleId, articlePath } from "./articles";
 import { CLAIMS, type Claim, claimsStoppingLaunch } from "./claims";
-import { SITE_NAME } from "./site";
+import { SITE_NAME, SOCIAL_IMAGE_ALT } from "./site";
 import { LOCAL_SITE_URL, searchAllowed, siteUrl } from "./site-settings";
 
 type Env = Record<string, string | undefined>;
@@ -110,6 +110,17 @@ export function articleMetadata(
   };
 }
 
+/**
+ * The picture shown when a page is passed on. A page with its own
+ * opengraph-image.png beside it shows that one: Next.js puts the file first.
+ */
+const SHARE_PICTURE = {
+  url: "/opengraph-image.png",
+  width: 1200,
+  height: 630,
+  alt: SOCIAL_IMAGE_ALT,
+};
+
 function metadataFor(page: PageInfo, env: Env): Metadata {
   const indexed = page.listed && searchAllowed(env);
   return {
@@ -125,11 +136,13 @@ function metadataFor(page: PageInfo, env: Env): Metadata {
       title: page.title,
       description: page.description,
       url: page.path,
+      images: [SHARE_PICTURE],
     },
     twitter: {
       card: "summary_large_image",
       title: page.title,
       description: page.description,
+      images: [SHARE_PICTURE],
     },
   };
 }
