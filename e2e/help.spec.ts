@@ -60,7 +60,7 @@ test("an article's page searches too, and Enter opens the first result", async (
 
 test("the header leads to the help center", async ({ page, isMobile }) => {
   await page.goto("/");
-  if (isMobile) await page.getByLabel("Menu", { exact: true }).click();
+  if (isMobile) await page.locator("summary").click();
   await page
     .getByRole("banner")
     .getByRole("link", { name: "Help", exact: true })

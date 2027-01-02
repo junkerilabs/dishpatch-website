@@ -68,7 +68,7 @@ export const TOPICS = {
   menu: { name: "Menu", readers: ["manager"] },
   website: { name: "Your website", readers: ["manager"] },
   channels: {
-    name: "DoorDash, Grubhub and other channels",
+    name: "Delivery apps",
     readers: ["manager"],
   },
   loyalty: { name: "Loyalty, promos and gift cards", readers: ["manager"] },

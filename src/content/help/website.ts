@@ -64,7 +64,7 @@ export const WEBSITE: HelpArticle[] = [
   },
   {
     slug: "take-orders-in-admin",
-    title: "How do I find, move along or refund an order in the admin?",
+    title: "How do I manage or refund an order in the admin?",
     topic: "orders",
     readers: ["staff", "manager"],
     place: "Admin",

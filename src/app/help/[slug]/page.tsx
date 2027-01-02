@@ -157,7 +157,8 @@ const Figure = ({
     alt={alt}
     width={width}
     height={height}
-    sizes="(max-width: 760px) 92vw, 720px"
+    sizes={`(max-width: 760px) 92vw, ${Math.min(width, 720)}px`}
     className="shot"
+    style={{ maxWidth: width }}
   />
 );

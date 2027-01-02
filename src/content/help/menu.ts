@@ -48,7 +48,7 @@ export const MENU: HelpArticle[] = [
         points: [
           "The switch changes one location only. Your other locations keep selling the item.",
           "**Sold out today** ends by itself when that location next opens, so there's nothing to turn back on.",
-          "Staff can do this on the POS or the KDS, without the admin.",
+          "Staff can do this on the POS, without the admin.",
         ],
       },
     ],

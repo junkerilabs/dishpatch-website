@@ -7,7 +7,7 @@ const server = startServer("out", 4322);
 const browser = await chromium.launch();
 const shots = [
   ["home", "/help"], ["search", "/help?q=refund"], ["search-pin", "/help?q=add%20employee"], ["none", "/help?q=xylophone"],
-  ["article", "/help/add-team-member"], ["article-take-order", "/help/take-an-order"], ["article-from", "/help/zoom-and-dark-mode"], ["topic", "/help/topics/orders"], ["refund", "/help/refund-an-order"],
+  ["article", "/help/add-team-member"], ["article-take-order", "/help/take-an-order"], ["article-from", "/help/zoom-and-dark-mode"], ["topic", "/help/topics/orders"], ["refund", "/help/refund-an-order"], ["take-cash", "/help/take-cash"],
 ];
 for (const [kind, options] of [
   ["computer", { viewport: { width: 1280, height: 860 } }],
@@ -20,6 +20,8 @@ for (const [kind, options] of [
     await page.goto(`http://localhost:4322${path}`, { waitUntil: "networkidle" });
     await page.waitForTimeout(300);
     await page.screenshot({ path: `out-site/${name}-${kind}.png` });
+    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); });
+    await page.waitForLoadState("networkidle");
     await page.screenshot({ path: `out-site/${name}-${kind}-whole.png`, fullPage: true });
     console.log(name, kind, await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]));
   }

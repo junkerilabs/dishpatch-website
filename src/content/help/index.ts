@@ -13,6 +13,7 @@ import { MENU } from "./menu";
 import { MONEY } from "./money";
 import { ORDERS } from "./orders";
 import { PAYMENTS } from "./payments";
+import { PICTURES } from "./pictures";
 import { POS_SETUP } from "./pos-setup";
 import { PRINTERS } from "./printers";
 import { PROBLEMS } from "./problems";
@@ -31,6 +32,22 @@ import { WEBSITE } from "./website";
 /** The articles say {name} where the platform is named: src/content/site.ts has it. */
 const named = (articles: HelpArticle[]): HelpArticle[] =>
   JSON.parse(JSON.stringify(articles).replaceAll("{name}", SITE_NAME));
+
+/** Puts the picture of an article into its part: the one it names, or the first with steps. */
+const pictured = (article: HelpArticle): HelpArticle => {
+  const found = PICTURES[article.slug];
+  if (!found) return article;
+  const { under, ...picture } = found;
+  const at = article.parts.findIndex((part) =>
+    under ? part.heading === under : part.steps,
+  );
+  return {
+    ...article,
+    parts: article.parts.map((part, n) =>
+      n === at ? { ...part, picture } : part,
+    ),
+  };
+};
 
 /** Every article, in the order that its topic lists it. */
 export const HELP: HelpArticle[] = named(
@@ -56,7 +73,9 @@ export const HELP: HelpArticle[] = named(
     MONEY,
     ACCOUNT,
     STAFF_APP,
-  ].flat(),
+  ]
+    .flat()
+    .map(pictured),
 );
 
 /** The day the articles were last checked against the product. Change it with any of them. */

@@ -12,6 +12,7 @@ const PAGES = [
     `Delivery app commission calculator for restaurants · ${SITE_NAME}`,
   ],
   ["/blog", `Guides for restaurant owners · ${SITE_NAME}`],
+  ["/help", `Help center for restaurant staff and owners · ${SITE_NAME}`],
   ["/about", `About ${SITE_NAME}, online ordering for restaurants`],
   ["/contact", `Contact ${SITE_NAME}`],
   ["/privacy", `Privacy Policy · ${SITE_NAME}`],
@@ -109,7 +110,10 @@ test("the sitemap lists every page but the booked page", async ({
   const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
     (match) => new URL(match[1]).pathname,
   );
-  expect(paths).toEqual(
+  // The help center's articles are checked with the articles themselves.
+  const help = paths.filter((path) => path.startsWith("/help/"));
+  expect(help.length).toBeGreaterThan(100);
+  expect(paths.filter((path) => !help.includes(path))).toEqual(
     PAGES.map(([path]) => path).filter((path) => path !== "/demo/booked"),
   );
   // Every address in the sitemap opens.

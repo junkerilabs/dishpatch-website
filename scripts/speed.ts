@@ -21,6 +21,8 @@ export const PAGES = [
   "/blog/delivery-app-commission-cost",
   "/blog/take-orders-on-your-own-website",
   "/blog/phone-orders-with-fewer-mistakes",
+  "/help",
+  "/help/add-team-member",
   "/about",
   "/contact",
   "/privacy",

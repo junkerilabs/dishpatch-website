@@ -11,6 +11,8 @@ const PAGES = [
   "/commission-calculator",
   "/blog",
   "/blog/delivery-app-commission-cost",
+  "/help",
+  "/help/add-team-member",
   "/about",
   "/contact",
   "/privacy",

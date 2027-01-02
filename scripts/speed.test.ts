@@ -4,8 +4,13 @@ import { sitemapEntries } from "../src/content/pages.ts";
 import { LIMITS, middle, PAGES, problemsWith } from "./speed.ts";
 
 describe("the speed check", () => {
-  it("measures every page of the site", () => {
-    const listed = sitemapEntries({}).map(({ url }) => new URL(url).pathname);
+  it("measures every page of the site, and one of the help center's articles", () => {
+    const listed = sitemapEntries({})
+      .map(({ url }) => new URL(url).pathname)
+      .filter(
+        (path) =>
+          !path.startsWith("/help/") || path === "/help/add-team-member",
+      );
     expect([...PAGES].sort()).toEqual([...listed, "/demo/booked"].sort());
   });
 
