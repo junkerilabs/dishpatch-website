@@ -99,7 +99,7 @@ In Cloudflare, Workers & Pages, Create, Import a repository:
 | Project name              | `heyord-website`                                                                      |
 | Production branch         | `main`                                                                                |
 | Build command             | `NEXT_PUBLIC_SITE_URL=https://heyord.com NEXT_PUBLIC_ALLOW_SEARCH=true npm run build` |
-| Deploy command            | `npx wrangler@4.177.0 deploy`                                                         |
+| Deploy command            | `npx wrangler deploy`                                                                 |
 | Builds for other branches | off                                                                                   |
 
 The first deploy puts the site on `heyord.com` and `www.heyord.com` and makes
@@ -114,7 +114,7 @@ Search engines are let in since January 1, 2027. To keep them out again, take
 `NEXT_PUBLIC_ALLOW_SEARCH=true` out of the build command and build again.
 
 To see it as Cloudflare serves it: `npm run build`, then
-`npx wrangler@4.177.0 dev`.
+`npx wrangler dev`. Wrangler is in the lockfile, so both commands run the same version.
 
 ## Staging
 
