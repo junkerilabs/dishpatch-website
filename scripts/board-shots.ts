@@ -2,19 +2,21 @@
 //   node scripts/board-shots.ts <board> <path> <width> [name]
 //   node scripts/board-shots.ts SiteHome / 1280
 //   SESSION="dishpatch-demo-booked=2026-12-29T19:00:00.000Z" node scripts/board-shots.ts SiteDemoBooked /demo/booked 1280
-// The boards are not in this repository. BOARDS_DIR says where they are.
+// The boards are not in this repository. BOARDS_DIR has to say where they are.
 // Start `npm run preview` first. Pictures go to docs/board-checks/.
 import { readFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 
-const BOARDS_DIR =
-  process.env.BOARDS_DIR ??
-  "/Users/manish/Projects/ideas/makalu-web/frontend-next/docs/storefront-theme-generator/html";
+const BOARDS_DIR = process.env.BOARDS_DIR;
 const SITE = process.env.SITE ?? "http://localhost:4322";
 
 const [board, path, widthArg, nameArg] = process.argv.slice(2);
 if (!board || !path || !widthArg) {
   console.error("usage: board-shots.ts <board> <path> <width> [name]");
+  process.exit(1);
+}
+if (!BOARDS_DIR) {
+  console.error("Set BOARDS_DIR to the folder the design boards are in.");
   process.exit(1);
 }
 const width = Number(widthArg);
