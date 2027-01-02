@@ -129,6 +129,25 @@ describe("calendarFile", () => {
     );
   });
 
+  it("splits a long line into parts of at most 75 bytes that join to the same text", () => {
+    const description = "Crème brûlée, 20 minutes 🍮; ".repeat(12);
+    const file = calendarFile({ ...event, description });
+    const bytes = (line: string) => new TextEncoder().encode(line).length;
+    for (const line of file.split("\r\n"))
+      expect(bytes(line), line).toBeLessThanOrEqual(75);
+    expect(value(file.replace(/\r\n /g, ""), "DESCRIPTION")).toBe(
+      description.replace(/([,;])/g, "\\$1"),
+    );
+  });
+
+  it("keeps any kind of line break inside the text", () => {
+    const file = calendarFile({
+      ...event,
+      description: "one\r\ntwo\rthree\nfour",
+    });
+    expect(value(file, "DESCRIPTION")).toBe("one\\ntwo\\nthree\\nfour");
+  });
+
   it("holds no personal detail", () => {
     expect(calendarFile(event)).not.toMatch(
       new RegExp(`@(?!${SITE_NAME.toLowerCase()})|ATTENDEE|ORGANIZER`),
