@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { SITE_NAME } from "@/content/site";
 
 afterEach(() => {
   vi.resetModules();
@@ -26,7 +27,7 @@ describe("Hero", () => {
     ).toEqual([
       "Online ordering on your own website. No commission.",
       "Book a demoSee pricing",
-      "Heyord builds your restaurant its own website with pickup and delivery ordering, a rewards program, and a live list of orders for the kitchen. Guests pay you directly.",
+      `${SITE_NAME} builds your restaurant its own website with pickup and delivery ordering, a rewards program, and a live list of orders for the kitchen. Guests pay you directly.`,
     ]);
   });
 
