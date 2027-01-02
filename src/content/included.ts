@@ -17,7 +17,7 @@ export const INCLUDED: IncludedGroup[] = [
       },
       {
         name: "Checkout",
-        text: "Card, Apple Pay or Google Pay, or cash at pickup and on delivery. No account needed.",
+        text: "Card, or cash at pickup and on delivery. No account needed.",
       },
       {
         name: "Order tracking",

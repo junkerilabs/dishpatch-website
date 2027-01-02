@@ -13,7 +13,7 @@ export const HOME_FAQ: FaqItem[] = [
     id: "faq-delivery",
     question: `Does ${SITE_NAME} deliver the food?`,
     answer:
-      "No. Delivery is by your own drivers. You draw the delivery zones and set the fee and minimum order for each one. Guests who choose pickup collect at the counter.",
+      "No. For now, delivery is by your own drivers. You draw the delivery zones and set the fee and minimum order for each one. Guests who choose pickup collect at the counter.",
   },
   {
     id: "faq-who-builds",

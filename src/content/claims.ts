@@ -53,6 +53,8 @@ const CARD =
 const CHECKLIST =
   "Manish’s checklist for the website and his messages after it, January 1, 2027";
 const PRICES = `src/lib/pricing.ts. Prices from ${CHECKLIST}; fees as seeded in the backend (${HAS}, Fees)`;
+const CONFIRMED =
+  "Confirmed by Manish on January 1, 2027, in his answer to the list of facts";
 const RUNS =
   "Read in the code that runs on January 1, 2027: the server at 8a8a6c81 and the restaurant websites and admin at f83b3d4";
 
@@ -134,12 +136,11 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: "own-drivers",
-    status: "waiting",
-    source: `${RUNS}: the restaurant delivers unless a location switches DoorDash Drive on, which has been tried only against a stand-in (docs/operations/doordash.md in the backend)`,
-    waitsFor: "Manish to confirm that own drivers is all we offer for now.",
+    status: "true",
+    source: `${CONFIRMED}. ${RUNS}: the restaurant delivers unless a location switches DoorDash Drive on, which has been tried only against a stand-in (docs/operations/doordash.md in the backend)`,
     says: [
       `Does ${SITE_NAME} deliver the food?`,
-      "Delivery is by your own drivers.",
+      "For now, delivery is by your own drivers.",
     ],
   },
   {
@@ -151,15 +152,15 @@ export const CLAIMS: Claim[] = [
     ],
   },
   {
-    id: "apple-pay-google-pay",
-    status: "waiting",
-    source: `${RUNS}: checkout offers Apple Pay and Google Pay where the phone and the Stripe account have them (src/storefront/ordering/card-payment.tsx)`,
-    waitsFor:
-      "One test order paid with Apple Pay on a real iPhone. None has been recorded.",
+    id: "ways-to-pay",
+    status: "changed",
+    source: `${RUNS}: a card at checkout, or cash where the location allows it`,
+    was: "Card, Apple Pay or Google Pay, or cash if you allow it",
     says: [
-      "Card, Apple Pay or Google Pay, or cash if you allow it",
-      "Card, Apple Pay or Google Pay, or cash at pickup and on delivery.",
+      "Card, or cash if you allow it",
+      "Card, or cash at pickup and on delivery.",
     ],
+    note: "Checkout offers Apple Pay and Google Pay where the phone and the Stripe account have them. They come back here after one paid test order on a real iPhone.",
   },
   {
     id: "guest-checkout-and-tracking",
@@ -338,10 +339,8 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: "not-a-template",
-    status: "waiting",
-    source: `${DECIDED}, decisions 1 to 3: the site is built from designs over one set of sections, chosen by ${SITE_NAME}`,
-    waitsFor:
-      "Manish to confirm the wording. The owner picks no template, but the site starts from one of our designs.",
+    status: "true",
+    source: `${CONFIRMED}. ${DECIDED}, decisions 1 to 3: the site is built from designs over one set of sections, chosen by ${SITE_NAME}`,
     says: ["You do not pick a template and fill it in."],
   },
   {
@@ -450,10 +449,8 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: "switching-plans",
-    status: "waiting",
-    source: `${HAS}, Fees and Platform: a flat plan gives a location its own fee tier, set by an operator. In the backend a plan’s price is “per location and billing period” and each location has its own subscription (Plan.java, V427), read on 2027-01-01`,
-    waitsFor:
-      "Manish to confirm the terms: switching at any time, stopping Monthly at any time, and one plan for each location.",
+    status: "true",
+    source: `${CONFIRMED}. ${HAS}, Fees and Platform: a flat plan gives a location its own fee tier, set by an operator. In the backend a plan’s price is “per location and billing period” and each location has its own subscription (Plan.java, V427), read on 2027-01-01`,
     says: [
       "Switch when it pays to.",
       `Switch to ${FLAT_PLAN_NAMES.replace(" and ", " or ")} whenever you like.`,
@@ -470,10 +467,8 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: "annual-and-set-up-fee",
-    status: "waiting",
-    source: `${LACKS}, row 11: annual billing paid up front was not found in the plan model, and the set-up fee is charged outside the product`,
-    waitsFor:
-      "Manish to confirm how Annual and the set-up fee are billed until the backend has them.",
+    status: "true",
+    source: `${CONFIRMED}. ${LACKS}, row 11: annual billing paid up front was not found in the plan model, and the set-up fee is charged outside the product`,
     says: [
       ...(OFFER_ANNUAL ? ["One year paid up front: $#."] : []),
       "The $# set-up fee on Pay per order is paid once and is not in these sums.",
@@ -545,10 +540,8 @@ export const CLAIMS: Claim[] = [
   // ── The demo call ────────────────────────────────────────────────────────
   {
     id: "demo-call",
-    status: "waiting",
-    source: `The demo board. ${LACKS}, row 12: “Book a demo” has no endpoint`,
-    waitsFor:
-      "Manish to choose where bookings go and to confirm the call: its length, that it is by video, and what is shown.",
+    status: "true",
+    source: `${CONFIRMED}. The demo board. ${LACKS}, row 12: “Book a demo” has no endpoint`,
     says: [
       "A #-minute call with someone who knows the product.",
       "We walk through a restaurant’s site, live orders and the admin, and answer what you ask.",
@@ -608,10 +601,8 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: "design-changes-by-us",
-    status: "waiting",
-    source: `${DECIDED}, decision 1. The same promise as “design-change-request”, which works`,
-    waitsFor:
-      "Manish to confirm that design changes are included in every plan.",
+    status: "true",
+    source: `${CONFIRMED}. ${DECIDED}, decision 1. The same promise as “design-change-request”, which works`,
     says: [
       "After that you run it yourself, and we make the design changes you ask for.",
     ],
