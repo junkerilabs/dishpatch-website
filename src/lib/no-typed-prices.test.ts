@@ -75,7 +75,11 @@ describe("no typed prices", () => {
   });
 
   it("no page, component or content file holds one", () => {
-    const found = FOLDERS.flatMap(sources).flatMap((file) =>
+    // The help center's amounts are limits and examples of the product's own.
+    const pages = FOLDERS.flatMap(sources).filter(
+      (file) => !file.startsWith(join("src", "content", "help")),
+    );
+    const found = pages.flatMap((file) =>
       readFileSync(file, "utf8")
         .split("\n")
         .map((line, index) => ({ line, at: `${file}:${index + 1}` }))

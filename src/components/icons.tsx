@@ -41,3 +41,10 @@ export const CheckIcon = ({ className }: { className?: string }) => (
     <path d="m5 12 5 5 9-10" />
   </Icon>
 );
+
+export const SearchIcon = ({ className }: { className?: string }) => (
+  <Icon className={className}>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-4-4" />
+  </Icon>
+);

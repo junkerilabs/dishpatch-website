@@ -3,6 +3,8 @@
 import { describe, expect, it } from "vitest";
 import { SITE_NAME } from "@/content/site";
 import { ARTICLES, articlePath } from "./articles";
+import { HELP, articlePath as helpPath, topicPath } from "./help";
+import { TOPICS, type TopicId } from "./help/types";
 import {
   articleMetadata,
   baseMetadata,
@@ -15,6 +17,10 @@ import {
 } from "./pages";
 import { searchAllowed, siteUrl } from "./site-settings";
 
+const HELP_PATHS = [
+  ...(Object.keys(TOPICS) as TopicId[]).map(topicPath),
+  ...HELP.map(({ slug }) => helpPath(slug)),
+];
 const BEFORE_LAUNCH = {};
 const LIVE = {
   NEXT_PUBLIC_SITE_URL: "https://www.example.com/",
@@ -133,6 +139,7 @@ describe("the site's address comes from one setting", () => {
       "https://www.example.com/demo",
       "https://www.example.com/commission-calculator",
       "https://www.example.com/blog",
+      "https://www.example.com/help",
       "https://www.example.com/about",
       "https://www.example.com/contact",
       "https://www.example.com/privacy",
@@ -141,6 +148,7 @@ describe("the site's address comes from one setting", () => {
       "https://www.example.com/blog/delivery-app-commission-cost",
       "https://www.example.com/blog/take-orders-on-your-own-website",
       "https://www.example.com/blog/phone-orders-with-fewer-mistakes",
+      ...HELP_PATHS.map((path) => `https://www.example.com${path}`),
     ]);
     expect(robotsRules(LIVE).sitemap).toBe(
       "https://www.example.com/sitemap.xml",
@@ -239,6 +247,7 @@ describe("search engines stay out until launch", () => {
         "/demo",
         "/commission-calculator",
         "/blog",
+        "/help",
         "/about",
         "/contact",
         "/privacy",
@@ -247,6 +256,7 @@ describe("search engines stay out until launch", () => {
         "/blog/delivery-app-commission-cost",
         "/blog/take-orders-on-your-own-website",
         "/blog/phone-orders-with-fewer-mistakes",
+        ...HELP_PATHS,
       ]);
   });
 });

@@ -577,6 +577,24 @@ mark {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+  /* An article of the help center: steps to follow with a device in the other hand. */
+  .help h2:not(.eb) {
+    font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+  }
+  .help h2.eb {
+    margin: 0;
+    line-height: 1.5;
+  }
+  .help section > * + * {
+    margin-top: 0.75em;
+  }
+  .help ol > li {
+    padding-left: 0.25em;
+  }
+  .help ol > li::marker {
+    font-weight: 700;
+    color: var(--color-ink);
+  }
   .prose blockquote {
     padding: 2px 0 2px 1.25rem;
     border-left: 3px solid var(--color-acc);

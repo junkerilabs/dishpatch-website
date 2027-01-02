@@ -23,6 +23,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Compare", href: "/#cost" },
   { label: "Pricing", href: "/pricing" },
   { label: "Questions", href: "/#faq" },
+  { label: "Help", href: "/help" },
 ];
 
 /** The footer's column of links, headed with the name. */
@@ -30,6 +31,7 @@ export const FOOTER_LINKS: NavLink[] = [
   { label: "Pricing", href: "/pricing" },
   { label: "Calculator", href: "/commission-calculator" },
   { label: "Book a demo", href: "/demo" },
+  { label: "Help center", href: "/help" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },

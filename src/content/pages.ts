@@ -10,6 +10,15 @@ import {
 } from "@/lib/pricing";
 import { ARTICLES, type ArticleId, articlePath } from "./articles";
 import { CLAIMS, type Claim, claimsStoppingLaunch } from "./claims";
+import {
+  HELP,
+  HELP_UPDATED,
+  articlePath as helpPath,
+  inTopic,
+  plain,
+  topicPath,
+} from "./help";
+import { type HelpArticle, TOPICS, type TopicId } from "./help/types";
 import { SITE_NAME, SOCIAL_IMAGE_ALT } from "./site";
 import { LOCAL_SITE_URL, searchAllowed, siteUrl } from "./site-settings";
 
@@ -73,6 +82,13 @@ export const PAGES = {
     listed: true,
     ownPicture: true,
   },
+  help: {
+    path: "/help",
+    title: `Help center for restaurant staff and owners · ${SITE_NAME}`,
+    description: `Short steps for the ${SITE_NAME} POS, KDS, admin and website: orders, payments, printers, PINs, hours and the menu. Search or pick a topic.`,
+    updated: HELP_UPDATED,
+    listed: true,
+  },
   about: {
     path: "/about",
     title: `About ${SITE_NAME}, online ordering for restaurants`,
@@ -130,12 +146,10 @@ export function articleMetadata(
   env: Env = process.env,
 ): Metadata {
   const article = ARTICLES[id];
-  // The name goes where there is room for it: a search result cuts a long title.
-  const named = `${article.title} · ${SITE_NAME}`;
   const metadata = metadataFor(
     {
       path: articlePath(article),
-      title: named.length <= TITLE_LIMIT ? named : article.title,
+      title: withName(article.title),
       description: article.description,
       updated: article.updated,
       listed: true,
@@ -153,6 +167,54 @@ export function articleMetadata(
     },
   };
 }
+
+/** As much of a text as a search result shows, cut between two words. */
+const shortened = (text: string) =>
+  text.length <= DESCRIPTION_LIMIT
+    ? text
+    : `${text.slice(0, DESCRIPTION_LIMIT - 1).replace(/\s+\S*$/, "")}…`;
+
+/** The title with the name after it, where there is room. */
+const withName = (title: string) => {
+  const named = `${title} · ${SITE_NAME}`;
+  return named.length <= TITLE_LIMIT ? named : title;
+};
+
+/** An article of the help center. */
+export const helpMetadata = (
+  { slug, title, answer }: HelpArticle,
+  env: Env = process.env,
+): Metadata =>
+  metadataFor(
+    {
+      path: helpPath(slug),
+      title: withName(title),
+      description: shortened(plain(answer)),
+      updated: HELP_UPDATED,
+      listed: true,
+    },
+    env,
+  );
+
+/** A topic of the help center. */
+export const topicMetadata = (
+  topic: TopicId,
+  env: Env = process.env,
+): Metadata =>
+  metadataFor(
+    {
+      path: topicPath(topic),
+      title: `${TOPICS[topic].name} · ${SITE_NAME} help`,
+      description: shortened(
+        inTopic(topic)
+          .map(({ title }) => title)
+          .join(" "),
+      ),
+      updated: HELP_UPDATED,
+      listed: true,
+    },
+    env,
+  );
 
 /** The picture shown when a page is passed on: its own where it has one, or the site's. */
 const sharePicture = ({ path, title, ownPicture }: PageInfo) => ({
@@ -258,5 +320,11 @@ export function sitemapEntries(env: Env = process.env): MetadataRoute.Sitemap {
       url: `${base}${articlePath(article)}`,
       lastModified: article.updated,
     })),
+    ...[
+      ...(Object.keys(TOPICS) as TopicId[])
+        .filter((topic) => inTopic(topic).length > 0)
+        .map(topicPath),
+      ...HELP.map(({ slug }) => helpPath(slug)),
+    ].map((path) => ({ url: `${base}${path}`, lastModified: HELP_UPDATED })),
   ];
 }
