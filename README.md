@@ -176,7 +176,7 @@ Two settings, read at build time.
 
 - `NEXT_PUBLIC_SITE_URL`: the site's address, such as `https://www.example.com`.
   It goes into the sitemap, the canonical links and the social tags.
-  Nothing in the code has one typed in.
+  Nothing in the code has one typed in. Cloudflare's build fails without it.
 - `NEXT_PUBLIC_ALLOW_SEARCH=true`: lets search engines in. Without it,
   `robots.txt` turns every crawler away and every page says `noindex`. The
   build refuses this setting when the site's address is missing.

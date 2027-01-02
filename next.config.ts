@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
-import { searchAllowed } from "./src/content/site-settings.ts";
+import { searchAllowed, siteUrl } from "./src/content/site-settings.ts";
+
+// Stops a build for Cloudflare at the start when the site's address is missing.
+siteUrl();
 
 const nextConfig: NextConfig = {
   // Every page is written to `out/` at build time. Nothing needs a server.

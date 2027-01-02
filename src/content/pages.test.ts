@@ -147,6 +147,15 @@ describe("the site's address comes from one setting", () => {
     );
   });
 
+  it("has to be set where Cloudflare builds what goes online", () => {
+    expect(() => siteUrl({ WORKERS_CI: "1" })).toThrow(
+      "NEXT_PUBLIC_SITE_URL is not set",
+    );
+    expect(siteUrl({ ...LIVE, WORKERS_CI: "1" })).toBe(
+      "https://www.example.com",
+    );
+  });
+
   it("refuses an address that is not https", () => {
     expect(() =>
       siteUrl({ NEXT_PUBLIC_SITE_URL: "http://www.example.com" }),
