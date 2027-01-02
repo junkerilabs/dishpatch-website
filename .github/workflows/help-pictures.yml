@@ -1,0 +1,49 @@
+name: Help pictures
+on:
+  push:
+    branches: [scratch/help-pictures]
+permissions:
+  contents: write
+concurrency:
+  group: help-pictures
+  cancel-in-progress: true
+jobs:
+  pictures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: dishpatch-website
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: junkerilabs/dishpatch-storefront
+          ref: 5b3e86230742531bb512a373087b6c125a7727ac
+          path: dishpatch-storefront
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: junkerilabs/dishpatch
+          ref: 9073bc703edf919a66dea78770aed6b3ef836cda
+          path: dishpatch
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: dishpatch-website/.nvmrc
+      - run: cd dishpatch-storefront && npm ci
+      - run: cd dishpatch-website && npm ci && npx playwright install --with-deps chromium
+      - run: echo "127.0.0.1 namche-kitchen.localhost tony-and-dees.localhost ash-and-oak.localhost saigon-steam.localhost" | sudo tee -a /etc/hosts
+      - name: Servers, sample data, then the walk
+        working-directory: dishpatch-website
+        run: |
+          export SHOTS_JAVA_HOME=$JAVA_HOME_21_X64
+          (npm run shots -- up > up.log 2>&1; echo STOPPED >> up.log) &
+          for i in $(seq 1 1200); do grep -qE "Ready\. The sites|STOPPED" up.log && break; sleep 1; done
+          tail -30 up.log
+          mkdir -p out-help; cp up.log out-help/; cp .shots/*.log out-help/ 2>/dev/null || true
+          grep -q "Ready" up.log && node scripts/help/look.mjs 2>&1 | tee out-help/look.log || true
+      - name: Keep what was seen
+        if: always()
+        working-directory: dishpatch-website
+        run: |
+          cp -r out-help /tmp/out-help && cd /tmp && rm -rf keep && mkdir keep && cd keep && git init -q . && cp -r /tmp/out-help/* . && rm -f operator* && git add -A && git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm pictures && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/scratch/help-pictures-out
