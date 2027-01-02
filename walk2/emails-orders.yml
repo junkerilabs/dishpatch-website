@@ -1,0 +1,124 @@
+- alert
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin
+    - link "Orders":
+      - /url: /admin/orders
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - link "Gift cards":
+      - /url: /admin/gift-cards
+    - link "Reviews":
+      - /url: /admin/reviews
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports
+    - link "Time sheets":
+      - /url: /admin/time-sheets
+    - link "Payments":
+      - /url: /admin/payments
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website
+    - link "Settings":
+      - /url: /admin/settings
+    - link "Activity log":
+      - /url: /admin/activity
+  - text: Downtown Open now · closes 12:00 AM Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - heading "Settings" [level=1]
+  - paragraph: Downtown
+  - tablist "Settings":
+    - tab "Locations"
+    - tab "Delivery zones"
+    - tab "Printers"
+    - tab "Stations"
+    - tab "Devices"
+    - tab "Floor plan"
+    - tab "Payment methods"
+    - tab "Emails" [selected]
+    - tab "Taxes and fees"
+    - tab "Subscriptions"
+    - tab "Team"
+    - tab "Security"
+  - tabpanel "Emails":
+    - heading "Email notifications" [level=2]
+    - list:
+      - listitem:
+        - text: Send emails to guests
+        - switch "Send emails to guests" [checked]
+      - listitem: Order confirmation and cancellation Always on
+      - listitem:
+        - text: Order accepted Orders are auto-accepted, so guests get this with their confirmation.
+        - switch "Order accepted" [checked]
+      - listitem:
+        - text: Ready for pickup
+        - switch "Ready for pickup" [checked]
+      - listitem:
+        - text: Out for delivery
+        - switch "Out for delivery" [checked]
+    - heading "Replies" [level=2]
+    - text: Reply-to email
+    - textbox "Reply-to email"
+    - paragraph: Leave blank to use the sender address.
+    - button "Save"
+    - heading "Email orders" [level=2]
+    - paragraph: Turn order emails into orders on your POS and KDS.
+    - list "Email orders":
+      - listitem:
+        - text: Other website
+        - group "Other website":
+          - button "Off" [pressed]
+          - button "Test"
+          - button "On"
+      - listitem:
+        - text: DoorDash
+        - group "DoorDash":
+          - button "Off" [pressed]
+          - button "Test"
+          - button "On"
+      - listitem:
+        - text: Grubhub
+        - group "Grubhub":
+          - button "Off" [pressed]
+          - button "Test"
+          - button "On"
+    - region "Email account":
+      - heading "Email account" [level=2]
+      - paragraph: Send guest emails from your own address. Applies to all locations.
+      - paragraph: Sending from Heyord’s address.
+      - text: Sender name
+      - textbox "Sender name"
+      - text: Sender address
+      - textbox "Sender address"
+      - text: SMTP server
+      - textbox "SMTP server":
+        - /placeholder: smtp.example.com
+      - text: Security
+      - combobox "Security":
+        - option "STARTTLS" [selected]
+        - option "TLS (or SSL)"
+      - text: Port
+      - textbox "Port": "587"
+      - text: Username
+      - textbox "Username"
+      - text: Password
+      - textbox "Password"
+      - paragraph: Gmail needs an app password.
+      - button "Connect"

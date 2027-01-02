@@ -1,0 +1,30 @@
+- dialog "Create modifier set":
+  - heading "Create modifier set" [level=2]
+  - paragraph: For all locations.
+  - text: Name
+  - textbox "Name": Choose your size
+  - paragraph: Shown to guests, such as “Choose your spice”.
+  - text: Minimum modifiers
+  - textbox "Minimum modifiers": "0"
+  - paragraph: 0 makes it optional.
+  - text: Maximum modifiers
+  - textbox "Maximum modifiers": "1"
+  - paragraph: Leave blank for no limit.
+  - paragraph: Allow multiple quantities On the POS, staff can add the same modifier more than once. Each is charged.
+  - switch "Allow multiple quantities"
+  - group "Modifiers":
+    - text: Modifiers
+    - textbox "Modifier 1":
+      - /placeholder: Name
+      - text: Small
+    - textbox "Extra price for modifier 1":
+      - /placeholder: Extra price
+    - textbox "Modifier 2":
+      - /placeholder: Name
+      - text: Large
+    - textbox "Extra price for modifier 2":
+      - /placeholder: Extra price
+      - text: "3.00"
+    - button "Add another modifier"
+  - button "Cancel"
+  - button "Create modifier set"

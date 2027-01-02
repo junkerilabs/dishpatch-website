@@ -1,0 +1,129 @@
+- alert
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Orders":
+      - /url: /admin/orders?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Loyalty and promos":
+      - /url: /admin/promos?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Gift cards":
+      - /url: /admin/gift-cards?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Reviews":
+      - /url: /admin/reviews?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Time sheets":
+      - /url: /admin/time-sheets?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Payments":
+      - /url: /admin/payments?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Settings":
+      - /url: /admin/settings?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Activity log":
+      - /url: /admin/activity?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+  - text: Downtown Open now · closes 12:00 AM Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - navigation "Breadcrumb":
+    - link "Website":
+      - /url: /admin/website?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - text: / New announcement
+  - heading "New announcement" [level=1]
+  - text: Draft
+  - group "Type":
+    - text: Type
+    - radio "Offer pop-up" [checked]
+    - text: Offer pop-up
+    - radio "Alert pop-up"
+    - text: Alert pop-up
+    - radio "Announcement bar"
+    - text: Announcement bar
+  - paragraph: Can include a promo code.
+  - text: Title
+  - textbox "Title" [required]
+  - text: Message
+  - textbox "Message" [required]
+  - paragraph: Image (optional)
+  - paragraph: JPG, PNG, or WebP, up to 10 MB.
+  - button "Image file"
+  - button "Add image"
+  - heading "Button and promo code" [level=2]
+  - text: Button text (optional)
+  - textbox "Button text (optional)"
+  - paragraph: "Example: See the menu"
+  - text: Button link
+  - textbox "Button link":
+    - /placeholder: /menu
+  - text: Promo code
+  - textbox "Promo code"
+  - paragraph: Create the code in Loyalty and promos first.
+  - heading "Display" [level=2]
+  - text: Pages
+  - combobox "Pages":
+    - option "Every page"
+    - option "Home page" [selected]
+    - option "Menu page"
+  - text: Frequency
+  - combobox "Frequency":
+    - option "Always"
+    - option "Once per visit" [selected]
+    - option "Once per day"
+    - option "Once"
+  - text: Priority
+  - textbox "Priority": "0"
+  - paragraph: 0 to 1000. Higher shows first.
+  - heading "Schedule" [level=2]
+  - group "Starts":
+    - text: Starts Start date
+    - textbox "Start date"
+    - text: Start time
+    - textbox "Start time"
+  - group "Ends":
+    - text: Ends End date
+    - textbox "End date"
+    - text: End time
+    - textbox "End time"
+  - paragraph: "Leave blank to always show it. Time zone: America/Chicago"
+  - group "Days":
+    - text: Days
+    - checkbox "Monday"
+    - text: Monday
+    - checkbox "Tuesday"
+    - text: Tuesday
+    - checkbox "Wednesday"
+    - text: Wednesday
+    - checkbox "Thursday"
+    - text: Thursday
+    - checkbox "Friday"
+    - text: Friday
+    - checkbox "Saturday"
+    - text: Saturday
+    - checkbox "Sunday"
+    - text: Sunday
+    - paragraph: Leave blank for every day.
+  - checkbox "Show on site"
+  - text: Show on site
+  - button "Save draft"
+  - link "Back to Website":
+    - /url: /admin/website?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+  - complementary "Preview":
+    - heading "Preview" [level=2]
+    - iframe

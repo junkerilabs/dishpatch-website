@@ -1,0 +1,51 @@
+- dialog "Export hours":
+  - heading "Export hours" [level=2]
+  - paragraph: Dec 28 to Jan 3. Shifts with a missing time aren’t counted.
+  - group "Rows":
+    - text: Rows
+    - radio "By person"
+    - text: By person
+    - radio "By person and week" [checked]
+    - text: By person and week
+    - radio "By shift"
+    - text: By shift
+  - group "People":
+    - text: People
+    - radio "Everybody" [checked]
+    - text: Everybody
+    - radio "Choose people"
+    - text: Choose people
+  - group "Columns":
+    - text: Columns
+    - checkbox "Employee" [checked]
+    - text: Employee
+    - checkbox "Employee number"
+    - text: Employee number
+    - checkbox "Location"
+    - text: Location
+    - checkbox "Regular hours" [checked]
+    - text: Regular hours
+    - checkbox "Overtime hours" [checked]
+    - text: Overtime hours
+    - checkbox "Total hours" [checked]
+    - text: Total hours
+    - checkbox "Corrected"
+    - text: Corrected
+    - checkbox "Needs a look"
+    - text: Needs a look
+    - checkbox "Paid breaks"
+    - text: Paid breaks
+    - checkbox "Unpaid breaks"
+    - text: Unpaid breaks
+    - checkbox "Cash tips" [checked]
+    - text: Cash tips
+    - checkbox "Pay (estimate)"
+    - text: Pay (estimate)
+  - group "File":
+    - text: File
+    - radio "CSV" [checked]
+    - text: CSV
+    - radio "Excel"
+    - text: Excel
+  - button "Cancel"
+  - button "Export"

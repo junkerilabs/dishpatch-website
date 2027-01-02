@@ -1,0 +1,316 @@
+- alert: Loyalty and promos
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin
+    - link "Orders":
+      - /url: /admin/orders
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - link "Gift cards":
+      - /url: /admin/gift-cards
+    - link "Reviews":
+      - /url: /admin/reviews
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports
+    - link "Time sheets":
+      - /url: /admin/time-sheets
+    - link "Payments":
+      - /url: /admin/payments
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website
+    - link "Settings":
+      - /url: /admin/settings
+    - link "Activity log":
+      - /url: /admin/activity
+  - text: Downtown Open now · closes 12:00 AM Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - heading "Loyalty and promos" [level=1]
+  - link "Create promo code":
+    - /url: /admin/promos/codes/new
+  - term: Members with points
+  - definition: "10"
+  - definition: 10 active this month
+  - term: Unused points
+  - definition: 4,168
+  - definition: worth $208.40
+  - term: Points earned
+  - definition: 4,591
+  - definition: this month
+  - term: Points spent
+  - definition: "300"
+  - definition: this month
+  - region "Automatic discounts":
+    - heading "Automatic discounts" [level=2]
+    - group "Which discounts":
+      - button "On" [pressed]
+      - button "Off"
+    - link "Create discount":
+      - /url: /admin/promos/discounts/new
+    - table "Automatic discounts":
+      - rowgroup:
+        - row "Name Discount When On":
+          - columnheader "Name"
+          - columnheader "Discount"
+          - columnheader "When"
+          - columnheader "On"
+      - rowgroup:
+        - row "Happy hour 20% off the order Always Happy hour":
+          - cell "Happy hour":
+            - link "Happy hour":
+              - /url: /admin/promos/discounts/01a2d6e4-781d-7f69-87e6-92577e9d7fdc
+          - cell "20% off the order":
+            - paragraph: 20% off the order
+          - cell "Always"
+          - cell "Happy hour":
+            - switch "Happy hour" [checked]
+  - region "Promo codes":
+    - heading "Promo codes" [level=2]
+    - group "Status":
+      - button "On" [pressed]
+      - button "Off"
+    - paragraph
+    - table "Promo codes":
+      - rowgroup:
+        - row "Code Discount Used Discounts given Ends On Actions":
+          - columnheader "Code"
+          - columnheader "Discount"
+          - columnheader "Used"
+          - columnheader "Discounts given"
+          - columnheader "Ends"
+          - columnheader "On"
+          - columnheader "Actions"
+      - rowgroup:
+        - row "LUNCH10 10% off the order 0 None yet No end date LUNCH10 Edit LUNCH10 Uses of LUNCH10":
+          - cell "LUNCH10":
+            - link "LUNCH10":
+              - /url: /admin/promos/codes/01a2d6e4-6ad2-7f68-a17b-65afc9a420b8
+          - cell "10% off the order":
+            - paragraph: 10% off the order
+          - cell "0"
+          - cell "None yet"
+          - cell "No end date":
+            - paragraph: No end date
+          - cell "LUNCH10":
+            - switch "LUNCH10" [checked]
+          - cell "Edit LUNCH10 Uses of LUNCH10":
+            - link "Edit LUNCH10":
+              - /url: /admin/promos/codes/01a2d6e4-6ad2-7f68-a17b-65afc9a420b8
+            - link "Uses of LUNCH10":
+              - /url: /admin/promos/codes/01a2d6e4-6ad2-7f68-a17b-65afc9a420b8#uses
+        - row "LUNCH15 15% off the order 200 uses total 44 of 200 $182.33 Jan 22 LUNCH15 Edit LUNCH15 Uses of LUNCH15":
+          - cell "LUNCH15":
+            - link "LUNCH15":
+              - /url: /admin/promos/codes/01a2d6e0-d640-7a53-aa5d-059ad5d0b497
+          - cell "15% off the order 200 uses total":
+            - paragraph: 15% off the order
+            - paragraph: 200 uses total
+          - cell "44 of 200"
+          - cell "$182.33"
+          - cell "Jan 22":
+            - paragraph: Jan 22
+          - cell "LUNCH15":
+            - switch "LUNCH15" [checked]
+          - cell "Edit LUNCH15 Uses of LUNCH15":
+            - link "Edit LUNCH15":
+              - /url: /admin/promos/codes/01a2d6e0-d640-7a53-aa5d-059ad5d0b497
+            - link "Uses of LUNCH15":
+              - /url: /admin/promos/codes/01a2d6e0-d640-7a53-aa5d-059ad5d0b497#uses
+        - row "MOMO5 $5.00 off the order Orders of $25.00 or more · 100 uses total 19 of 100 $95.00 No end date MOMO5 Edit MOMO5 Uses of MOMO5":
+          - cell "MOMO5":
+            - link "MOMO5":
+              - /url: /admin/promos/codes/01a2d6e0-d64e-7840-bd46-2528b0a1aa7f
+          - cell "$5.00 off the order Orders of $25.00 or more · 100 uses total":
+            - paragraph: $5.00 off the order
+            - paragraph: Orders of $25.00 or more · 100 uses total
+          - cell "19 of 100"
+          - cell "$95.00"
+          - cell "No end date":
+            - paragraph: No end date
+          - cell "MOMO5":
+            - switch "MOMO5" [checked]
+          - cell "Edit MOMO5 Uses of MOMO5":
+            - link "Edit MOMO5":
+              - /url: /admin/promos/codes/01a2d6e0-d64e-7840-bd46-2528b0a1aa7f
+            - link "Uses of MOMO5":
+              - /url: /admin/promos/codes/01a2d6e0-d64e-7840-bd46-2528b0a1aa7f#uses
+        - row "WELCOME10 10% off the order First order only 0 None yet No end date WELCOME10 Edit WELCOME10 Uses of WELCOME10":
+          - cell "WELCOME10":
+            - link "WELCOME10":
+              - /url: /admin/promos/codes/01a2d6e0-d659-7ccb-a652-b5367047c634
+          - cell "10% off the order First order only":
+            - paragraph: 10% off the order
+            - paragraph: First order only
+          - cell "0"
+          - cell "None yet"
+          - cell "No end date":
+            - paragraph: No end date
+          - cell "WELCOME10":
+            - switch "WELCOME10" [checked]
+          - cell "Edit WELCOME10 Uses of WELCOME10":
+            - link "Edit WELCOME10":
+              - /url: /admin/promos/codes/01a2d6e0-d659-7ccb-a652-b5367047c634
+            - link "Uses of WELCOME10":
+              - /url: /admin/promos/codes/01a2d6e0-d659-7ccb-a652-b5367047c634#uses
+    - navigation "Pages of promo codes": Showing 1–4 of 4
+  - region "Automated campaigns":
+    - heading "Automated campaigns" [level=2]
+    - paragraph
+    - paragraph: No subscribers yet. Guests sign up at checkout or in their account.
+    - table "Automated campaigns":
+      - rowgroup:
+        - row "Campaign Offer Sent Redeemed Sales On Actions":
+          - columnheader "Campaign"
+          - columnheader "Offer"
+          - columnheader "Sent"
+          - columnheader "Redeemed"
+          - columnheader "Sales"
+          - columnheader "On"
+          - columnheader "Actions"
+      - rowgroup:
+        - row "We miss you 30 days after their last order 10% off 0 0 – We miss you Edit We miss you":
+          - cell "We miss you 30 days after their last order":
+            - link "We miss you":
+              - /url: /admin/promos/automated/win-back
+            - paragraph: 30 days after their last order
+          - cell "10% off":
+            - paragraph: 10% off
+          - cell "0"
+          - cell "0"
+          - cell "–"
+          - cell "We miss you":
+            - switch "We miss you"
+          - cell "Edit We miss you":
+            - link "Edit We miss you":
+              - /url: /admin/promos/automated/win-back
+        - row "Birthday 7 days before their birthday Free item, not chosen 0 0 – Birthday Edit Birthday":
+          - cell "Birthday 7 days before their birthday":
+            - link "Birthday":
+              - /url: /admin/promos/automated/birthday
+            - paragraph: 7 days before their birthday
+          - cell "Free item, not chosen":
+            - paragraph: Free item, not chosen
+          - cell "0"
+          - cell "0"
+          - cell "–"
+          - cell "Birthday":
+            - switch "Birthday"
+          - cell "Edit Birthday":
+            - link "Edit Birthday":
+              - /url: /admin/promos/automated/birthday
+        - row "Welcome The day after their first order No offer 0 0 – Welcome Edit Welcome":
+          - cell "Welcome The day after their first order":
+            - link "Welcome":
+              - /url: /admin/promos/automated/welcome
+            - paragraph: The day after their first order
+          - cell "No offer":
+            - paragraph: No offer
+          - cell "0"
+          - cell "0"
+          - cell "–"
+          - cell "Welcome":
+            - switch "Welcome"
+          - cell "Edit Welcome":
+            - link "Edit Welcome":
+              - /url: /admin/promos/automated/welcome
+        - row "Frequent guest After every 5th order No offer 0 0 – Frequent guest Edit Frequent guest":
+          - cell "Frequent guest After every 5th order":
+            - link "Frequent guest":
+              - /url: /admin/promos/automated/frequent-guest
+            - paragraph: After every 5th order
+          - cell "No offer":
+            - paragraph: No offer
+          - cell "0"
+          - cell "0"
+          - cell "–"
+          - cell "Frequent guest":
+            - switch "Frequent guest"
+          - cell "Edit Frequent guest":
+            - link "Edit Frequent guest":
+              - /url: /admin/promos/automated/frequent-guest
+  - region "Loyalty program":
+    - heading "Loyalty program" [level=2]
+    - paragraph: All locations
+    - text: "On"
+    - link "Members":
+      - /url: /admin/promos/members
+    - link "Edit program":
+      - /url: /admin/promos/program
+    - paragraph
+    - term: Earning
+    - definition: 1 point per $1 spent
+    - term: Spending
+    - definition: 100 points for $5.00 off
+    - term: First order
+    - definition: 25 points bonus
+    - region "Rewards":
+      - heading "Rewards" [level=3]
+      - button "Show archived rewards"
+      - link "Create reward":
+        - /url: /admin/promos/rewards/new
+      - list:
+        - listitem:
+          - text: A pot of Himalayan tea a free item 60 points 0 claimed
+          - link "Edit A pot of Himalayan tea":
+            - /url: /admin/promos/rewards/01a2d6e0-d5f4-732c-ae80-17dd9f241a2a
+          - button "Archive A pot of Himalayan tea"
+        - listitem:
+          - text: $5 off your order $5.00 off an order 100 points 0 claimed
+          - link "Edit $5 off your order":
+            - /url: /admin/promos/rewards/01a2d6e0-d60e-7a4a-8e35-47b3d3f48032
+          - button "Archive $5 off your order"
+    - region "Tiers":
+      - heading "Tiers" [level=3]
+      - button "Add tier"
+      - list:
+        - listitem:
+          - paragraph: Friend 1 member
+          - paragraph: From the first order
+          - paragraph: Points on every order
+          - paragraph:
+            - button "Edit Friend"
+            - button "Archive Friend"
+        - listitem:
+          - paragraph: Regular 6 members
+          - paragraph: 150 points in the last 12 months · earns 1.25× points
+          - paragraph: 25% more points
+          - paragraph:
+            - button "Edit Regular"
+            - button "Archive Regular"
+        - listitem:
+          - paragraph: Family 3 members
+          - paragraph: 400 points in the last 12 months · earns 1.5× points
+          - paragraph: 50% more points and a tea on us
+          - paragraph:
+            - button "Edit Family"
+            - button "Archive Family"
+  - region "Points campaigns":
+    - heading "Points campaigns" [level=2]
+    - paragraph: Extra points on certain days, items, first orders or birthdays.
+    - button "Show archived campaigns"
+    - link "Create campaign":
+      - /url: /admin/promos/campaigns/new
+    - paragraph
+    - list "Campaigns":
+      - listitem:
+        - text: Birthday bonus · On 50 points on their birthday No points given yet
+        - link "Edit Birthday bonus":
+          - /url: /admin/promos/campaigns/01a2d6e0-d627-7e0c-a2b7-eace1848d5fe
+        - button "Archive Birthday bonus"

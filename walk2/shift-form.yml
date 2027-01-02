@@ -1,0 +1,22 @@
+- dialog "Add shift":
+  - heading "Add shift" [level=2]
+  - paragraph: For an employee who didn’t clock in.
+  - text: Employee
+  - combobox "Employee":
+    - option "Select employee"
+    - option "Mara Lopez" [selected]
+    - option "Pema Lhamo"
+  - text: Day
+  - textbox "Day": 2027-01-01
+  - text: Clocked in
+  - textbox "Clocked in": 10:00
+  - text: Clocked out
+  - textbox "Clocked out": 18:30
+  - text: Cash tips
+  - textbox "Cash tips"
+  - paragraph: Don’t include card tips.
+  - text: Reason
+  - textbox "Reason": Forgot to clock in
+  - button "Cancel"
+  - button "Add shift"
+  - button "Close"

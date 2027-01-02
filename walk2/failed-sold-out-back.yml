@@ -1,0 +1,105 @@
+- alert
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin
+    - link "Orders":
+      - /url: /admin/orders
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - link "Gift cards":
+      - /url: /admin/gift-cards
+    - link "Reviews":
+      - /url: /admin/reviews
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports
+    - link "Time sheets":
+      - /url: /admin/time-sheets
+    - link "Payments":
+      - /url: /admin/payments
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website
+    - link "Settings":
+      - /url: /admin/settings
+    - link "Activity log":
+      - /url: /admin/activity
+  - text: Downtown Open 24 hours Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - heading "Menu" [level=1]
+  - link "Preview (opens in a new tab)":
+    - /url: /menu
+  - link "Create item":
+    - /url: /admin/menu/items/new?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d&category=01a2d6e0-d2a3-7553-97bf-7457c7edee52&part=shared
+  - group "Menu":
+    - button "All locations" [pressed]
+    - button "Downtown only"
+  - group "View":
+    - button "Items" [pressed]
+    - button "Modifiers"
+    - button "Archived"
+  - text: Search menu
+  - searchbox "Search menu"
+  - status
+  - paragraph: Drag to move, or use the up and down arrow keys.
+  - region "Categories":
+    - button "All items , 8 items"
+    - list:
+      - listitem:
+        - button "Momo and plates , 4 items"
+      - listitem:
+        - button "Noodles , 2 items"
+      - listitem:
+        - button "Drinks , 2 items"
+    - button "Create category"
+  - region "Items in Momo and plates":
+    - 'checkbox "Select all: Momo and plates"'
+    - heading "Momo and plates" [level=2]
+    - button "Reorder"
+    - button "Edit category"
+    - button "More for Momo and plates"
+    - list:
+      - listitem:
+        - checkbox "Select Momo and spring roll platter"
+        - link "Momo and spring roll platter":
+          - /url: /admin/menu/items/01a2d6e0-d2c2-7259-8a95-50bd6eab756b?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d&category=01a2d6e0-d2a3-7553-97bf-7457c7edee52
+        - text: Fried momo and crisp vegetable rolls with tomato achar for dipping. $13.50
+        - switch "Momo and spring roll platter in stock at Downtown" [checked]
+        - button "More for Momo and spring roll platter"
+      - listitem:
+        - checkbox "Select Chicken sekuwa"
+        - link "Chicken sekuwa":
+          - /url: /admin/menu/items/01a2d6e0-d2f3-72d6-8e41-05b5925f7082?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d&category=01a2d6e0-d2a3-7553-97bf-7457c7edee52
+        - text: Chargrilled chicken skewers with peppers, timur and lemon. $11.50
+        - switch "Chicken sekuwa in stock at Downtown" [checked]
+        - button "More for Chicken sekuwa"
+      - listitem:
+        - checkbox "Select Dal bhat"
+        - link "Dal bhat":
+          - /url: /admin/menu/items/01a2d6e0-d319-717a-891a-9e8ac1496402?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d&category=01a2d6e0-d2a3-7553-97bf-7457c7edee52
+        - text: Steamed rice with lentil and vegetable curry, the meal Nepal runs on. $14.00
+        - switch "Dal bhat in stock at Downtown" [checked]
+        - button "More for Dal bhat"
+      - listitem:
+        - checkbox "Select Sekuwa mixed grill"
+        - link "Sekuwa mixed grill":
+          - /url: /admin/menu/items/01a2d6e0-d341-7ec0-b27e-618b86a186c7?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d&category=01a2d6e0-d2a3-7553-97bf-7457c7edee52
+        - text: Lamb and vegetable skewers straight off the charcoal, to share. $18.00
+        - switch "Sekuwa mixed grill in stock at Downtown" [checked]
+        - button "More for Sekuwa mixed grill"

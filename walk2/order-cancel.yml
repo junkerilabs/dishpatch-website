@@ -1,0 +1,9 @@
+- 'dialog "Cancel order #NK-284?"':
+  - 'heading "Cancel order #NK-284?" [level=2]'
+  - paragraph: The guest is notified. This can’t be undone.
+  - paragraph: No online payment to refund.
+  - text: Reason
+  - textbox "Reason" [required]
+  - paragraph: The guest will see this.
+  - button "Cancel"
+  - button "Cancel order" [disabled]

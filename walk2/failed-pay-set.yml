@@ -1,0 +1,9 @@
+- dialog "Mara Lopez’s pay":
+  - heading "Mara Lopez’s pay" [level=2]
+  - paragraph: Hours before the start date have no cost.
+  - text: Hourly rate (USD)
+  - textbox "Hourly rate (USD)"
+  - text: Start date
+  - textbox "Start date": 2027-01-02
+  - button "Cancel"
+  - button "Save pay"

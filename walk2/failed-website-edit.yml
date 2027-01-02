@@ -1,0 +1,157 @@
+- alert
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin
+    - link "Orders":
+      - /url: /admin/orders
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - link "Gift cards":
+      - /url: /admin/gift-cards
+    - link "Reviews":
+      - /url: /admin/reviews
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports
+    - link "Time sheets":
+      - /url: /admin/time-sheets
+    - link "Payments":
+      - /url: /admin/payments
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website
+    - link "Settings":
+      - /url: /admin/settings
+    - link "Activity log":
+      - /url: /admin/activity
+  - text: Downtown Open now · closes 12:00 AM Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - heading "Website" [level=1]
+  - region "Home page":
+    - heading "Home page" [level=2]
+    - text: Published
+    - paragraph: Published January 2, 2027. Last edited by Pema Lhamo on January 2, 2027.
+    - status
+    - paragraph: Drag, or press the up and down arrow keys.
+    - list "Home page sections":
+      - listitem:
+        - paragraph: Top of page
+        - button "Edit Top of page"
+      - listitem:
+        - button "Move Featured dishes"
+        - paragraph: Featured dishes
+        - button "Edit Featured dishes"
+        - switch "Show Featured dishes on the home page" [checked]
+      - listitem:
+        - button "Move Moving strip"
+        - paragraph: Moving strip
+        - button "Edit Moving strip"
+        - switch "Show Moving strip on the home page" [checked]
+      - listitem:
+        - button "Move Our story"
+        - paragraph: Our story
+        - button "Edit Our story"
+        - switch "Show Our story on the home page" [checked]
+      - listitem:
+        - button "Move Rewards and app"
+        - paragraph: Rewards and app
+        - button "Edit Rewards and app"
+        - switch "Show Rewards and app on the home page" [checked]
+      - listitem:
+        - button "Move Questions and answers"
+        - paragraph: Questions and answers
+        - button "Edit Questions and answers"
+        - switch "Show Questions and answers on the home page" [checked]
+      - listitem:
+        - button "Move Locations and hours"
+        - paragraph: Locations and hours
+        - button "Edit Locations and hours"
+        - switch "Show Locations and hours on the home page" [checked]
+    - text: Add section
+    - combobox "Add section":
+      - option "Featured dishes" [selected]
+      - option "Dish spotlights"
+      - option "Offer of the week"
+      - option "Moving strip"
+      - option "Our story"
+      - option "Photo gallery"
+      - option "Rewards and app"
+      - option "Guest reviews"
+      - option "As featured in"
+      - option "Questions and answers"
+      - option "Locations and hours"
+      - option "Catering"
+    - button "Add"
+    - button "Publish" [disabled]
+    - button "Save draft" [disabled]
+    - button "Preview draft"
+  - region "Setup":
+    - heading "Setup" [level=2]
+    - text: 3 of 4 done
+    - list:
+      - listitem:
+        - link "Upload logo":
+          - /url: "#site-brand"
+      - listitem: "Publish home page : done"
+      - listitem: "Set up card payments at Downtown : done"
+      - listitem: "Add menu photos : done"
+  - region "Brand":
+    - heading "Brand" [level=2]
+    - paragraph: Logo
+    - paragraph: JPG, PNG, or WebP. At least 400 pixels wide.
+    - button "Logo file"
+    - button "Upload logo"
+    - text: Brand color
+    - textbox "Color picker": "#b3261e"
+    - textbox "Brand color":
+      - /placeholder: "#B3261E"
+    - paragraph: For buttons and links. Leave blank for the default.
+    - region "Button preview":
+      - paragraph: Button preview
+      - text: Order now
+      - paragraph: Easy to read
+    - text: Terms page (optional)
+    - textbox "Terms page (optional)":
+      - /placeholder: https://
+    - text: Privacy page (optional)
+    - textbox "Privacy page (optional)":
+      - /placeholder: https://
+    - button "Save brand"
+  - region "Design":
+    - heading "Design" [level=2]
+    - paragraph: Heyord manages your site’s layout, colors, and fonts. Send a request to change them.
+    - text: What should change?
+    - textbox "What should change?" [required]
+    - paragraph: "Example: Make the header darker."
+    - button "Send request"
+  - region "Announcements":
+    - heading "Announcements" [level=2]
+    - link "Add announcement":
+      - /url: /admin/website/announcements/new?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - paragraph: 0 of 20 used
+    - table "Announcements":
+      - rowgroup:
+        - row "Title Type Shown Schedule On":
+          - columnheader "Title"
+          - columnheader "Type"
+          - columnheader "Shown"
+          - columnheader "Schedule"
+          - columnheader "On"
+      - rowgroup
+    - status: No announcements yet.

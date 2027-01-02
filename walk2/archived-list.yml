@@ -1,0 +1,71 @@
+- alert
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin
+    - link "Orders":
+      - /url: /admin/orders
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - link "Gift cards":
+      - /url: /admin/gift-cards
+    - link "Reviews":
+      - /url: /admin/reviews
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports
+    - link "Time sheets":
+      - /url: /admin/time-sheets
+    - link "Payments":
+      - /url: /admin/payments
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website
+    - link "Settings":
+      - /url: /admin/settings
+    - link "Activity log":
+      - /url: /admin/activity
+  - text: Downtown Open 24 hours Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - heading "Menu" [level=1]
+  - link "Preview (opens in a new tab)":
+    - /url: /menu
+  - link "Create item":
+    - /url: /admin/menu/items/new?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d&category=01a2d6e0-d2a3-7553-97bf-7457c7edee52&part=shared
+  - group "Menu":
+    - button "All locations" [pressed]
+    - button "Downtown only"
+  - group "View":
+    - button "Items"
+    - button "Modifiers"
+    - button "Archived" [pressed]
+  - status
+  - paragraph: Drag to move, or use the up and down arrow keys.
+  - region "Archived categories":
+    - heading "Archived categories" [level=2]
+    - paragraph: No archived categories.
+  - region "Archived items":
+    - heading "Archived items" [level=2]
+    - list:
+      - listitem:
+        - text: Himalayan tea $3.00 · in Drinks
+        - button "Restore Himalayan tea"
+  - region "Archived modifier sets":
+    - heading "Archived modifier sets" [level=2]
+    - paragraph: After restoring a modifier set, add it to its items again.
+    - paragraph: No archived modifier sets.

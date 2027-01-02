@@ -1,0 +1,95 @@
+- alert
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin
+    - link "Orders":
+      - /url: /admin/orders
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - link "Gift cards":
+      - /url: /admin/gift-cards
+    - link "Reviews":
+      - /url: /admin/reviews
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports
+    - link "Time sheets":
+      - /url: /admin/time-sheets
+    - link "Payments":
+      - /url: /admin/payments
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website
+    - link "Settings":
+      - /url: /admin/settings
+    - link "Activity log":
+      - /url: /admin/activity
+  - text: Downtown Open now · closes 12:00 AM Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - heading "Loyalty program" [level=1]
+  - button "Discard" [disabled]
+  - button "Save program"
+  - navigation "Breadcrumb":
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - text: / Loyalty program
+  - status:
+    - paragraph: Saved.
+  - group:
+    - region "Status":
+      - heading "Status" [level=2]
+      - checkbox "Loyalty program on" [checked]
+      - text: Loyalty program on
+    - region "Earning points":
+      - heading "Earning points" [level=2]
+      - text: Points per $1 spent
+      - textbox "Points per $1 spent": "2"
+      - text: First-order bonus points
+      - textbox "First-order bonus points": "25"
+      - paragraph: 0 for no bonus.
+    - region "Paying with points":
+      - heading "Paying with points" [level=2]
+      - checkbox "Accept points at checkout" [checked]
+      - text: Accept points at checkout Points per discount
+      - textbox "Points per discount": "100"
+      - paragraph: Members use points in multiples of this.
+      - text: Discount amount
+      - textbox "Discount amount": "5.00"
+      - text: Minimum points per order
+      - textbox "Minimum points per order": "100"
+      - text: Maximum % of order paid with points
+      - textbox "Maximum % of order paid with points": "50"
+    - region "Expiry and tiers":
+      - heading "Expiry and tiers" [level=2]
+      - checkbox "Expire points for inactive members"
+      - text: Expire points for inactive members
+      - checkbox "Use tiers" [checked]
+      - text: Use tiers Months of points that count toward a tier
+      - textbox "Months of points that count toward a tier": "12"
+      - paragraph: 0 counts all time.
+    - region "Example":
+      - heading "Example" [level=2]
+      - paragraph: A $40.00 order earns 80 points. 200 points take $10.00 off. Points can cover up to $20.00 of this order.
+    - region "Locations":
+      - heading "Locations" [level=2]
+      - paragraph: Leave unchecked for all locations.
+      - group "Locations":
+        - text: Locations
+        - checkbox "Downtown"
+        - text: Downtown

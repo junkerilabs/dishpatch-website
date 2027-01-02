@@ -1,0 +1,128 @@
+- alert
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin
+    - link "Orders":
+      - /url: /admin/orders
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - link "Gift cards":
+      - /url: /admin/gift-cards
+    - link "Reviews":
+      - /url: /admin/reviews
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports
+    - link "Time sheets":
+      - /url: /admin/time-sheets
+    - link "Payments":
+      - /url: /admin/payments
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website
+    - link "Settings":
+      - /url: /admin/settings
+    - link "Activity log":
+      - /url: /admin/activity
+  - text: Downtown Open 24 hours Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - heading "Menu" [level=1]
+  - link "Preview (opens in a new tab)":
+    - /url: /menu
+  - link "Create item":
+    - /url: /admin/menu/items/new?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d&category=01a2d6e0-d2a3-7553-97bf-7457c7edee52&part=shared
+  - group "Menu":
+    - button "All locations" [pressed]
+    - button "Downtown only"
+  - group "View":
+    - button "Items"
+    - button "Modifiers" [pressed]
+    - button "Archived"
+  - status
+  - paragraph: Drag to move, or use the up and down arrow keys.
+  - button "Create modifier set"
+  - region "Add to your plate":
+    - heading "Add to your plate" [level=2]
+    - text: Optional Up to 3
+    - button "Edit modifier set Add to your plate"
+    - button "Archive Add to your plate"
+    - list:
+      - listitem:
+        - text: Extra achar +$1.00
+        - button "Mark as sold out at Downtown for Extra achar"
+        - switch "Extra achar in stock at all locations" [checked]
+        - button "Edit Extra achar"
+        - button "Remove Extra achar"
+      - listitem:
+        - text: Extra rice +$2.00
+        - button "Mark as sold out at Downtown for Extra rice"
+        - switch "Extra rice in stock at all locations" [checked]
+        - button "Edit Extra rice"
+        - button "Remove Extra rice"
+      - listitem:
+        - text: Fried egg +$1.50
+        - button "Mark as sold out at Downtown for Fried egg"
+        - switch "Fried egg in stock at all locations" [checked]
+        - button "Edit Fried egg"
+        - button "Remove Fried egg"
+    - button "Add modifier to Add to your plate"
+  - region "Choose your size":
+    - heading "Choose your size" [level=2]
+    - text: Optional Up to 1
+    - button "Edit modifier set Choose your size"
+    - button "Archive Choose your size"
+    - list:
+      - listitem:
+        - text: Small No extra
+        - button "Mark as sold out at Downtown for Small"
+        - switch "Small in stock at all locations" [checked]
+        - button "Edit Small"
+        - button "Remove Small"
+      - listitem:
+        - text: Large +$3.00
+        - button "Mark as sold out at Downtown for Large"
+        - switch "Large in stock at all locations" [checked]
+        - button "Edit Large"
+        - button "Remove Large"
+    - button "Add modifier to Choose your size"
+  - region "Spice level":
+    - heading "Spice level" [level=2]
+    - text: Required Choose 1
+    - button "Edit modifier set Spice level"
+    - button "Archive Spice level"
+    - list:
+      - listitem:
+        - text: Mild No extra
+        - button "Mark as sold out at Downtown for Mild"
+        - switch "Mild in stock at all locations" [checked]
+        - button "Edit Mild"
+        - button "Remove Mild"
+      - listitem:
+        - text: Medium No extra 1 chili
+        - button "Mark as sold out at Downtown for Medium"
+        - switch "Medium in stock at all locations" [checked]
+        - button "Edit Medium"
+        - button "Remove Medium"
+      - listitem:
+        - text: Hot No extra 3 chilis
+        - button "Mark as sold out at Downtown for Hot"
+        - switch "Hot in stock at all locations" [checked]
+        - button "Edit Hot"
+        - button "Remove Hot"
+    - button "Add modifier to Spice level"

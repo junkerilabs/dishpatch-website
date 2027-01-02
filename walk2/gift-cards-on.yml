@@ -1,0 +1,95 @@
+- alert
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin
+    - link "Orders":
+      - /url: /admin/orders
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - link "Gift cards":
+      - /url: /admin/gift-cards
+    - link "Reviews":
+      - /url: /admin/reviews
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports
+    - link "Time sheets":
+      - /url: /admin/time-sheets
+    - link "Payments":
+      - /url: /admin/payments
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website
+    - link "Settings":
+      - /url: /admin/settings
+    - link "Activity log":
+      - /url: /admin/activity
+  - text: Downtown Open now · closes 12:00 AM Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - heading "Gift cards" [level=1]
+  - region "Sell gift cards at the POS":
+    - heading "Sell gift cards at the POS" [level=2]
+    - paragraph: Gift cards never expire and have no fees.
+    - switch "Sell gift cards at the POS" [checked]
+  - region "Sell gift cards on your website":
+    - heading "Sell gift cards on your website" [level=2]
+    - paragraph: Adds a Gift cards page at locations that take cards online.
+    - switch "Sell gift cards on your website"
+  - region "Downtown":
+    - heading "Downtown" [level=2]
+    - paragraph: Gift cards count as sales when spent, not when sold.
+    - group "Period":
+      - button "Today"
+      - button "7 days"
+      - button "30 days" [pressed]
+      - button "1 year"
+    - term: Cards sold
+    - definition: $0.00
+    - definition: 0 cards
+    - term: Added to cards
+    - definition: $0.00
+    - definition: 0 times
+    - term: Used on orders
+    - definition: $0.00
+    - definition: 0 payments
+    - term: Refunded to guests
+    - definition: $0.00
+    - definition: Plus $0.00 returned to gift cards
+    - term: Unused balance
+    - definition: $0.00
+    - definition: 0 cards, all locations
+  - region "All gift cards":
+    - heading "All gift cards" [level=2]
+    - group "Status":
+      - button "All" [pressed]
+      - button "Blocked"
+    - text: Search gift cards
+    - searchbox "Search gift cards"
+    - table "Gift cards":
+      - rowgroup:
+        - row "Card Recipient Sold Balance Status":
+          - columnheader "Card"
+          - columnheader "Recipient"
+          - columnheader "Sold":
+            - button "Sold"
+          - columnheader "Balance":
+            - button "Balance"
+          - columnheader "Status"
+      - rowgroup
+    - status: No gift cards yet.

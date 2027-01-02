@@ -1,0 +1,167 @@
+- alert: Menu item
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Orders":
+      - /url: /admin/orders?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Loyalty and promos":
+      - /url: /admin/promos?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Gift cards":
+      - /url: /admin/gift-cards?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Reviews":
+      - /url: /admin/reviews?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Time sheets":
+      - /url: /admin/time-sheets?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Payments":
+      - /url: /admin/payments?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Settings":
+      - /url: /admin/settings?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Activity log":
+      - /url: /admin/activity?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+  - text: Downtown Open 24 hours Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - heading "Dal bhat" [level=1]
+  - paragraph: All locations
+  - button "Discard"
+  - button "Save item"
+  - navigation "Breadcrumb":
+    - link "Menu":
+      - /url: /admin/menu?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - text: / Momo and plates / Dal bhat
+  - group:
+    - region "Details":
+      - heading "Details" [level=2]
+      - img "Dal bhat"
+      - button "Photo file"
+      - button "Change photo"
+      - text: Name
+      - textbox "Name": Dal bhat
+      - text: Description
+      - textbox "Description": Steamed rice with lentil and vegetable curry, the meal Nepal runs on.
+      - text: Price
+      - textbox "Price": "14.50"
+      - text: Category
+      - textbox "Category" [disabled]: Momo and plates
+      - paragraph: Can’t be changed after the item is added.
+      - text: Labels
+      - combobox "Labels"
+      - button "Add label" [disabled]
+    - region "Modifiers":
+      - heading "Modifiers" [level=2]
+      - paragraph:
+        - link "Manage modifiers":
+          - /url: /admin/menu?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d&view=groups
+      - list:
+        - listitem:
+          - checkbox "Add to your plate" [checked]
+          - text: Add to your plate Optional · up to 3 · Extra achar, Extra rice, Fried egg · all locations
+        - listitem:
+          - checkbox "Spice level" [checked]
+          - text: Spice level Required · choose 1 · Mild, Medium, Hot · all locations
+    - region "Kitchen tickets":
+      - heading "Kitchen tickets" [level=2]
+      - region "Ticket preview": 1× Dal bhat Comments
+      - group "Icon":
+        - text: Icon
+        - radio "Same as Momo and plates" [checked]
+        - text: Same as Momo and plates
+        - radio "Flame"
+        - text: Flame
+        - radio "Timer"
+        - text: Timer
+        - radio "Star"
+        - text: Star
+        - radio "Leaf"
+        - text: Leaf
+        - radio "Meat"
+        - text: Meat
+        - radio "Fish"
+        - text: Fish
+        - radio "Bread"
+        - text: Bread
+        - radio "Pot"
+        - text: Pot
+        - radio "Bowl"
+        - text: Bowl
+        - radio "Cold"
+        - text: Cold
+        - radio "Drink"
+        - text: Drink
+        - radio "Dessert"
+        - text: Dessert
+      - group "Color":
+        - text: Color
+        - radio "Same as Momo and plates" [checked]
+        - text: Same as Momo and plates
+        - radio "Red"
+        - text: Red
+        - radio "Orange"
+        - text: Orange
+        - radio "Green"
+        - text: Green
+        - radio "Teal"
+        - text: Teal
+        - radio "Blue"
+        - text: Blue
+        - radio "Purple"
+        - text: Purple
+        - radio "Pink"
+        - text: Pink
+        - radio "Brown"
+        - text: Brown
+      - group "Prep time":
+        - text: Prep time
+        - radio "Same as Momo and plates" [checked]
+        - text: Same as Momo and plates
+        - radio "Longer"
+        - text: Longer
+        - radio "Standard"
+        - text: Standard
+  - region "Availability":
+    - heading "Availability" [level=2]
+    - list:
+      - listitem:
+        - text: All locations In stock · $14.00
+        - combobox "Stock at all locations":
+          - option "In stock" [selected]
+          - option "Sold out indefinitely"
+          - option "Hidden"
+      - listitem:
+        - text: Downtown In stock · $14.00
+        - combobox "Stock at Downtown":
+          - option "Same as all locations" [selected]
+          - option "In stock"
+          - option "Sold out until next opening"
+          - option "Sold out indefinitely"
+          - option "Hidden"
+        - textbox "Price at Downtown":
+          - /placeholder: Location price
+        - button "Set price at Downtown" [disabled]
+  - complementary "Preview":
+    - heading "Preview" [level=2]
+    - text: Website
+    - iframe
+    - heading "Remove from menu" [level=2]
+    - button "Archive item"

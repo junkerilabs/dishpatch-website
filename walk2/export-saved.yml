@@ -1,0 +1,161 @@
+- alert
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin
+    - link "Orders":
+      - /url: /admin/orders
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - link "Gift cards":
+      - /url: /admin/gift-cards
+    - link "Reviews":
+      - /url: /admin/reviews
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports
+    - link "Time sheets":
+      - /url: /admin/time-sheets
+    - link "Payments":
+      - /url: /admin/payments
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website
+    - link "Settings":
+      - /url: /admin/settings
+    - link "Activity log":
+      - /url: /admin/activity
+  - text: Downtown Open 24 hours Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - heading "Time sheets" [level=1]
+  - paragraph: Dec 28 to Jan 3 · Downtown
+  - button "Earlier dates"
+  - combobox "Dates":
+    - option "This week" [selected]
+    - option "Last week"
+    - option "Last 2 weeks"
+    - option "This month"
+    - option "Last month"
+    - option "Custom dates"
+  - button "Later dates" [disabled]
+  - button "Add shift"
+  - status:
+    - paragraph: Shift added.
+  - region "On the clock now":
+    - heading "On the clock now" [level=2]
+    - paragraph: As of 8:53 AM
+    - text: "0"
+    - paragraph: No one is clocked in.
+  - region "Needs review":
+    - heading "Needs review" [level=2]
+    - paragraph: Nothing to review.
+  - region "Hours by person":
+    - heading "Hours by person" [level=2]
+    - paragraph: Excludes incomplete shifts.
+    - button "Export hours (CSV)"
+    - button "Export shifts (CSV)"
+    - button "Customize…"
+    - table "Hours by person":
+      - rowgroup:
+        - row "Employee Regular Overtime Total Cash tips Not counted":
+          - columnheader "Employee"
+          - columnheader "Regular"
+          - columnheader "Overtime"
+          - columnheader "Total"
+          - columnheader "Cash tips"
+          - columnheader "Not counted"
+      - rowgroup:
+        - 'row "Mara Lopez : show shifts 8 h 30 min 0 min 8 h 30 min Not reported None"':
+          - 'cell "Mara Lopez : show shifts"':
+            - 'button "Mara Lopez : show shifts"'
+          - cell "8 h 30 min"
+          - cell "0 min"
+          - cell "8 h 30 min"
+          - cell "Not reported"
+          - cell "None"
+  - region "Labor cost":
+    - heading "Labor cost" [level=2]
+    - paragraph: Estimate, before taxes and tips.
+    - term: Labor cost
+    - definition: $0.00
+    - definition: 8 h 30 min
+    - term: Net sales
+    - definition: $861.08
+    - definition: After discounts, before tax, tips and fees
+    - term: Share of sales
+    - definition: None yet
+    - definition: Of net sales
+    - paragraph: Missing pay
+    - paragraph:
+      - text: "8 h 30 min not included:"
+      - link "Mara Lopez":
+        - /url: /admin/settings/team/01a2d6e3-8203-7baa-a601-da1ff584a503?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - paragraph: "Overtime: 1.5× after 40 hours a week."
+    - group "Labor cost by":
+      - button "By person" [pressed]
+      - button "By day"
+    - table "Labor cost by person":
+      - rowgroup:
+        - row "Employee Hours Overtime Labor cost":
+          - columnheader "Employee"
+          - columnheader "Hours"
+          - columnheader "Overtime"
+          - columnheader "Labor cost"
+      - rowgroup:
+        - row "Mara Lopez 8 h 30 min 0 min No pay set":
+          - cell "Mara Lopez"
+          - cell "8 h 30 min"
+          - cell "0 min"
+          - cell "No pay set"
+  - region "Shifts":
+    - heading "Shifts" [level=2]
+    - combobox "Filter by employee":
+      - option "All employees" [selected]
+      - option "Mara Lopez"
+    - table "Shifts":
+      - rowgroup:
+        - row "Day Employee Clocked in Clocked out Hours Cash tips Notes Open":
+          - columnheader "Day"
+          - columnheader "Employee"
+          - columnheader "Clocked in"
+          - columnheader "Clocked out"
+          - columnheader "Hours"
+          - columnheader "Cash tips"
+          - columnheader "Notes"
+          - columnheader "Open"
+      - rowgroup:
+        - row "Fri, Jan 1 Mara Lopez 10:00 AM 6:30 PM 8 h 30 min Not reported Edited Open Mara Lopez, Fri, Jan 1":
+          - cell "Fri, Jan 1"
+          - cell "Mara Lopez"
+          - cell "10:00 AM"
+          - cell "6:30 PM"
+          - cell "8 h 30 min"
+          - cell "Not reported"
+          - cell "Edited"
+          - cell "Open Mara Lopez, Fri, Jan 1":
+            - button "Open Mara Lopez, Fri, Jan 1"
+  - region "Time sheet settings":
+    - heading "Time sheet settings" [level=2]
+    - paragraph: Shifts past midnight count on the day they started.
+    - button "Edit"
+    - term: Week starts on
+    - definition: Monday
+    - term: Overtime
+    - definition: After 40 hours a week
+    - term: Cash tips
+    - definition: Asked at clock-out

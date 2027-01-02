@@ -1,0 +1,8 @@
+- dialog "Change Mara Lopez’s PIN":
+  - heading "Change Mara Lopez’s PIN" [level=2]
+  - paragraph: The old PIN will stop working.
+  - text: New PIN
+  - textbox "New PIN": "7395"
+  - paragraph: 4 to 6 digits.
+  - button "Cancel"
+  - button "Save PIN"

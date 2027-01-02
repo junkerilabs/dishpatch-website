@@ -1,0 +1,104 @@
+- alert: Order
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin
+    - link "Orders":
+      - /url: /admin/orders
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - link "Gift cards":
+      - /url: /admin/gift-cards
+    - link "Reviews":
+      - /url: /admin/reviews
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports
+    - link "Time sheets":
+      - /url: /admin/time-sheets
+    - link "Payments":
+      - /url: /admin/payments
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website
+    - link "Settings":
+      - /url: /admin/settings
+    - link "Activity log":
+      - /url: /admin/activity
+  - text: Downtown Open now · closes 12:00 AM Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - link "← All orders":
+    - /url: /admin/orders?view=past
+  - 'heading "Order #NK-278" [level=1]'
+  - paragraph: Pickup · placed Jan 1, 2027, 5:59 PM
+  - text: Picked up
+  - region "Next step":
+    - heading "Next step" [level=2]
+    - paragraph: Finished orders can’t be canceled. Refund it instead.
+  - region "Items":
+    - heading "Items" [level=2]
+    - list:
+      - listitem: 2 × Vegetable thukpa $22.00 Hot
+      - listitem: 1 × Chicken sekuwa $11.50 Hot
+    - term: Subtotal
+    - definition: $33.50
+    - term: Service fee
+    - definition: $1.00
+    - term: Tax
+    - definition: $2.68
+    - term: Total
+    - definition: $37.18
+  - region "Refunds":
+    - heading "Refunds" [level=2]
+    - term: Paid by card
+    - definition: $37.18
+    - term: Available to refund
+    - definition: $37.18
+    - paragraph: No refunds yet.
+    - button "Refund order"
+  - region "Activity":
+    - heading "Activity" [level=2]
+    - list:
+      - listitem: Placed by guest Jan 1, 2027, 5:59 PM
+      - listitem: "Received → Confirmed · automatically Reason: The location accepts orders automatically. Jan 1, 2027, 5:59 PM"
+      - listitem: Confirmed → In progress · by you Jan 1, 2027, 6:02 PM
+      - listitem: In progress → Ready · by you Jan 1, 2027, 6:12 PM
+      - listitem: Ready → Picked up · by you Jan 1, 2027, 6:29 PM
+  - region "Guest":
+    - heading "Guest" [level=2]
+    - term: Name
+    - definition: Clara Voss
+    - term: Phone
+    - definition:
+      - link "+12175550116":
+        - /url: tel:+12175550116
+    - term: Email
+    - definition:
+      - link "clara.voss@guests.example":
+        - /url: mailto:clara.voss@guests.example
+  - region "Payment":
+    - heading "Payment" [level=2]
+    - term: Status
+    - definition: Paid
+    - term: Total
+    - definition: $37.18
+  - region "Printing":
+    - heading "Printing" [level=2]
+    - paragraph: Nothing printed yet.
+    - button "Reprint ticket"
+    - button "Reprint receipt"

@@ -1,0 +1,175 @@
+- alert
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin
+    - link "Orders":
+      - /url: /admin/orders
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - link "Gift cards":
+      - /url: /admin/gift-cards
+    - link "Reviews":
+      - /url: /admin/reviews
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports
+    - link "Time sheets":
+      - /url: /admin/time-sheets
+    - link "Payments":
+      - /url: /admin/payments
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website
+    - link "Settings":
+      - /url: /admin/settings
+    - link "Activity log":
+      - /url: /admin/activity
+  - text: Downtown Open now · closes 12:00 AM Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - heading "Orders" [level=1]
+  - paragraph: Live
+  - group "Active or past orders":
+    - button "Active 7" [pressed]
+    - button "Past"
+  - link "Kitchen view":
+    - /url: /admin/orders/kitchen
+  - region "Sound, pause and printer":
+    - text: New order sound
+    - switch "New order sound"
+    - status: Auto-accepting orders · no kitchen printer set up
+    - button "Pause orders"
+  - region "Active orders":
+    - group "Filter orders":
+      - text: Filter orders
+      - radio "All active 7" [checked]
+      - text: All active 7
+      - radio "New 2"
+      - text: New 2
+      - radio "In progress 3"
+      - text: In progress 3
+      - radio "Ready 2"
+      - text: Ready 2
+      - radio "Out for delivery 0"
+      - text: Out for delivery 0
+    - table "Active orders":
+      - rowgroup:
+        - row "Order Guest Items Total Status Next step":
+          - columnheader "Order"
+          - columnheader "Guest"
+          - columnheader "Items"
+          - columnheader "Total"
+          - columnheader "Status"
+          - columnheader "Next step"
+      - rowgroup:
+        - row "#NK-284 Pickup 14 hr 18 min ago Ben Quill 1 × Chicken sekuwa · Mild 1 × Himalayan tea 1 × Momo and spring roll platter · Medium $33.24 Pay at pickup New Mark as in progress for order NK-284":
+          - cell "#NK-284 Pickup 14 hr 18 min ago":
+            - link "#NK-284":
+              - /url: /admin/orders/01a2d6e1-c0c8-7221-9f6d-69acd25460e5
+            - text: Pickup 14 hr 18 min ago
+          - cell "Ben Quill"
+          - cell "1 × Chicken sekuwa · Mild 1 × Himalayan tea 1 × Momo and spring roll platter · Medium":
+            - list:
+              - listitem: 1 × Chicken sekuwa · Mild
+              - listitem: 1 × Himalayan tea
+              - listitem: 1 × Momo and spring roll platter · Medium
+          - cell "$33.24 Pay at pickup"
+          - cell "New"
+          - cell "Mark as in progress for order NK-284":
+            - button "Mark as in progress for order NK-284"
+        - row "#NK-285 Pickup 14 hr 16 min ago Ivy Reeve 2 × Chicken sekuwa · Mild $25.84 Paid New Mark as in progress for order NK-285":
+          - cell "#NK-285 Pickup 14 hr 16 min ago":
+            - link "#NK-285":
+              - /url: /admin/orders/01a2d6e1-c0f8-75e2-b90f-3e053c0234d0
+            - text: Pickup 14 hr 16 min ago
+          - cell "Ivy Reeve"
+          - cell "2 × Chicken sekuwa · Mild":
+            - list:
+              - listitem: 2 × Chicken sekuwa · Mild
+          - cell "$25.84 Paid"
+          - cell "New"
+          - cell "Mark as in progress for order NK-285":
+            - button "Mark as in progress for order NK-285"
+        - row "#NK-279 Pickup 14 hr 41 min ago Miles Ashby 2 × Sekuwa mixed grill · Medium $39.88 Paid Ready Picked up for order NK-279":
+          - cell "#NK-279 Pickup 14 hr 41 min ago":
+            - link "#NK-279":
+              - /url: /admin/orders/01a2d6e1-be92-78f2-bc67-4673988ce5a3
+            - text: Pickup 14 hr 41 min ago
+          - cell "Miles Ashby"
+          - cell "2 × Sekuwa mixed grill · Medium":
+            - list:
+              - listitem: 2 × Sekuwa mixed grill · Medium
+          - cell "$39.88 Paid"
+          - cell "Ready"
+          - cell "Picked up for order NK-279":
+            - button "Picked up for order NK-279"
+        - row "#NK-280 Pickup 14 hr 33 min ago Nora Delmar 2 × Momo and spring roll platter · Medium $32.16 Pay at pickup Ready Picked up for order NK-280":
+          - cell "#NK-280 Pickup 14 hr 33 min ago":
+            - link "#NK-280":
+              - /url: /admin/orders/01a2d6e1-bf0e-7753-befd-7b7b157e3bf4
+            - text: Pickup 14 hr 33 min ago
+          - cell "Nora Delmar"
+          - cell "2 × Momo and spring roll platter · Medium":
+            - list:
+              - listitem: 2 × Momo and spring roll platter · Medium
+          - cell "$32.16 Pay at pickup"
+          - cell "Ready"
+          - cell "Picked up for order NK-280":
+            - button "Picked up for order NK-280"
+        - row "#NK-281 Pickup 14 hr 28 min ago Elena Marsh 1 × Chicken chow mein · Medium $14.50 Paid In progress Mark as ready for order NK-281":
+          - cell "#NK-281 Pickup 14 hr 28 min ago":
+            - link "#NK-281":
+              - /url: /admin/orders/01a2d6e1-bf62-7152-87ed-448ce02f2a5f
+            - text: Pickup 14 hr 28 min ago
+          - cell "Elena Marsh"
+          - cell "1 × Chicken chow mein · Medium":
+            - list:
+              - listitem: 1 × Chicken chow mein · Medium
+          - cell "$14.50 Paid"
+          - cell "In progress"
+          - cell "Mark as ready for order NK-281":
+            - button "Mark as ready for order NK-281"
+        - row "#NK-282 Pickup 14 hr 25 min ago Theo Larkin 1 × Fresh lemon soda 1 × Chicken chow mein · Medium · Fried egg $22.90 Paid In progress Mark as ready for order NK-282":
+          - cell "#NK-282 Pickup 14 hr 25 min ago":
+            - link "#NK-282":
+              - /url: /admin/orders/01a2d6e1-bfd4-74a3-b68c-0b31a29c0d90
+            - text: Pickup 14 hr 25 min ago
+          - cell "Theo Larkin"
+          - cell "1 × Fresh lemon soda 1 × Chicken chow mein · Medium · Fried egg":
+            - list:
+              - listitem: 1 × Fresh lemon soda
+              - listitem: 1 × Chicken chow mein · Medium · Fried egg
+          - cell "$22.90 Paid"
+          - cell "In progress"
+          - cell "Mark as ready for order NK-282":
+            - button "Mark as ready for order NK-282"
+        - row "#NK-283 Pickup 14 hr 22 min ago Nora Lindahl 2 × Dal bhat · Medium 2 × Chicken chow mein · Mild 1 × Chicken sekuwa · Mild $70.66 Paid In progress Mark as ready for order NK-283":
+          - cell "#NK-283 Pickup 14 hr 22 min ago":
+            - link "#NK-283":
+              - /url: /admin/orders/01a2d6e1-c049-7f4e-ba2e-6d71896ce6f2
+            - text: Pickup 14 hr 22 min ago
+          - cell "Nora Lindahl"
+          - cell "2 × Dal bhat · Medium 2 × Chicken chow mein · Mild 1 × Chicken sekuwa · Mild":
+            - list:
+              - listitem: 2 × Dal bhat · Medium
+              - listitem: 2 × Chicken chow mein · Mild
+              - listitem: 1 × Chicken sekuwa · Mild
+          - cell "$70.66 Paid"
+          - cell "In progress"
+          - cell "Mark as ready for order NK-283":
+            - button "Mark as ready for order NK-283"

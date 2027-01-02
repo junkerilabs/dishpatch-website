@@ -1,0 +1,76 @@
+- alert: Team
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin
+    - link "Orders":
+      - /url: /admin/orders
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - link "Gift cards":
+      - /url: /admin/gift-cards
+    - link "Reviews":
+      - /url: /admin/reviews
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports
+    - link "Time sheets":
+      - /url: /admin/time-sheets
+    - link "Payments":
+      - /url: /admin/payments
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website
+    - link "Settings":
+      - /url: /admin/settings
+    - link "Activity log":
+      - /url: /admin/activity
+  - text: Downtown Open 24 hours Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - navigation "Breadcrumb":
+    - link "Team":
+      - /url: /admin/settings?tab=team
+    - text: / Mara Lopez
+  - heading "Mara Lopez" [level=1]
+  - paragraph: Staff · Active
+  - heading "Details" [level=2]
+  - term: Name
+  - definition: Mara Lopez
+  - term: Email
+  - definition: None (POS only)
+  - heading "Role" [level=2]
+  - paragraph: Can see and update orders at their locations.
+  - paragraph: Staff. Add an email to change their role.
+  - heading "Locations" [level=2]
+  - checkbox "Downtown" [checked]
+  - text: Downtown
+  - heading "POS PIN" [level=2]
+  - button "Change PIN"
+  - heading "Employee number" [level=2]
+  - paragraph: Used in payroll files.
+  - text: Number
+  - textbox "Number"
+  - button "Save number" [disabled]
+  - region "Pay":
+    - heading "Pay" [level=2]
+    - paragraph: Not set
+    - button "Set pay"
+  - heading "Email" [level=2]
+  - button "Add email"
+  - heading "Access" [level=2]
+  - button "Deactivate team member"

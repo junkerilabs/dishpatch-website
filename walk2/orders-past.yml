@@ -1,0 +1,331 @@
+- alert
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin
+    - link "Orders":
+      - /url: /admin/orders
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - link "Gift cards":
+      - /url: /admin/gift-cards
+    - link "Reviews":
+      - /url: /admin/reviews
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports
+    - link "Time sheets":
+      - /url: /admin/time-sheets
+    - link "Payments":
+      - /url: /admin/payments
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website
+    - link "Settings":
+      - /url: /admin/settings
+    - link "Activity log":
+      - /url: /admin/activity
+  - text: Downtown Open now · closes 12:00 AM Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - heading "Orders" [level=1]
+  - group "Active or past orders":
+    - button "Active 7"
+    - button "Past" [pressed]
+  - link "Kitchen view":
+    - /url: /admin/orders/kitchen
+  - region "Past orders":
+    - text: Search past orders
+    - searchbox "Search past orders"
+    - combobox "Date":
+      - option "Today"
+      - option "Last 7 days" [selected]
+      - option "Last 30 days"
+      - option "Last 90 days"
+      - option "All dates"
+    - combobox "Status":
+      - option "All statuses" [selected]
+      - option "Picked up"
+      - option "Delivered"
+      - option "Served"
+      - option "Canceled"
+    - combobox "Order type":
+      - option "All types" [selected]
+      - option "Pickup"
+      - option "Delivery"
+      - option "For here"
+    - table "Past orders":
+      - rowgroup:
+        - row "Order Guest Items Placed Total Status":
+          - columnheader "Order"
+          - columnheader "Guest"
+          - columnheader "Items"
+          - columnheader "Placed"
+          - columnheader "Total"
+          - columnheader "Status"
+      - rowgroup:
+        - row "#NK-278 Pickup Clara Voss 2 × Vegetable thukpa, 1 × Chicken sekuwa Yesterday, 5:59 PM $37.18 Paid Picked up":
+          - cell "#NK-278 Pickup":
+            - link "#NK-278":
+              - /url: /admin/orders/01a2d6e1-be00-7239-bec5-ddc0cac27fa8?view=past
+            - text: Pickup
+          - cell "Clara Voss"
+          - cell "2 × Vegetable thukpa, 1 × Chicken sekuwa"
+          - cell "Yesterday, 5:59 PM"
+          - cell "$37.18 Paid"
+          - cell "Picked up"
+        - row "#NK-277 Pickup Jonah Reeve 2 × Chicken chow mein Yesterday, 5:48 PM $28.00 Paid Picked up":
+          - cell "#NK-277 Pickup":
+            - link "#NK-277":
+              - /url: /admin/orders/01a2d6e1-bd75-74a7-9ca2-49241957af06?view=past
+            - text: Pickup
+          - cell "Jonah Reeve"
+          - cell "2 × Chicken chow mein"
+          - cell "Yesterday, 5:48 PM"
+          - cell "$28.00 Paid"
+          - cell "Picked up"
+        - row "#NK-276 Pickup Tessa Quill 1 × Sekuwa mixed grill Yesterday, 5:36 PM $22.44 Paid in cash Picked up":
+          - cell "#NK-276 Pickup":
+            - link "#NK-276":
+              - /url: /admin/orders/01a2d6e1-bd12-7680-b738-f391634dfb10?view=past
+            - text: Pickup
+          - cell "Tessa Quill"
+          - cell "1 × Sekuwa mixed grill"
+          - cell "Yesterday, 5:36 PM"
+          - cell "$22.44 Paid in cash"
+          - cell "Picked up"
+        - row "#NK-275 Pickup Hugo Lindahl 1 × Chicken sekuwa, 1 × Himalayan tea Yesterday, 5:04 PM $16.66 Paid Picked up":
+          - cell "#NK-275 Pickup":
+            - link "#NK-275":
+              - /url: /admin/orders/01a2d6e1-bc89-7249-aabf-b418be3bb5a4?view=past
+            - text: Pickup
+          - cell "Hugo Lindahl"
+          - cell "1 × Chicken sekuwa, 1 × Himalayan tea"
+          - cell "Yesterday, 5:04 PM"
+          - cell "$16.66 Paid"
+          - cell "Picked up"
+        - row "#NK-274 Pickup Clara Reeve 1 × Chicken chow mein Yesterday, 1:00 PM $14.50 Paid Picked up":
+          - cell "#NK-274 Pickup":
+            - link "#NK-274":
+              - /url: /admin/orders/01a2d6e1-bbfd-7685-9bac-a099e876440c?view=past
+            - text: Pickup
+          - cell "Clara Reeve"
+          - cell "1 × Chicken chow mein"
+          - cell "Yesterday, 1:00 PM"
+          - cell "$14.50 Paid"
+          - cell "Picked up"
+        - row "#NK-273 Pickup Rosa Delmar 1 × Momo and spring roll platter Yesterday, 12:29 PM $15.58 Paid Picked up":
+          - cell "#NK-273 Pickup":
+            - link "#NK-273":
+              - /url: /admin/orders/01a2d6e1-bb6c-70d8-bafd-d3354a1e2485?view=past
+            - text: Pickup
+          - cell "Rosa Delmar"
+          - cell "1 × Momo and spring roll platter"
+          - cell "Yesterday, 12:29 PM"
+          - cell "$15.58 Paid"
+          - cell "Picked up"
+        - row "#NK-272 Pickup Felix Brandt 1 × Chicken sekuwa, 2 × Dal bhat, 2 × Himalayan tea Yesterday, 12:05 PM $53.14 Paid Picked up":
+          - cell "#NK-272 Pickup":
+            - link "#NK-272":
+              - /url: /admin/orders/01a2d6e1-bada-7b22-9b78-c9c1a8c25715?view=past
+            - text: Pickup
+          - cell "Felix Brandt"
+          - cell "1 × Chicken sekuwa, 2 × Dal bhat, 2 × Himalayan tea"
+          - cell "Yesterday, 12:05 PM"
+          - cell "$53.14 Paid"
+          - cell "Picked up"
+        - row "#NK-271 Pickup Mei Tanaka 2 × Momo and spring roll platter, 2 × Dal bhat Thu, Dec 31, 6:13 PM $54.49 Paid Picked up":
+          - cell "#NK-271 Pickup":
+            - link "#NK-271":
+              - /url: /admin/orders/01a2d6e1-ba33-792e-ad56-0344d5ee2412?view=past
+            - text: Pickup
+          - cell "Mei Tanaka"
+          - cell "2 × Momo and spring roll platter, 2 × Dal bhat"
+          - cell "Thu, Dec 31, 6:13 PM"
+          - cell "$54.49 Paid"
+          - cell "Picked up"
+        - row "#NK-270 Pickup Ivy Halloran 2 × Chicken sekuwa, 1 × Momo and spring roll platter, 1 × Sekuwa mixed grill Thu, Dec 31, 12:46 PM $60.86 Paid in cash Picked up":
+          - cell "#NK-270 Pickup":
+            - link "#NK-270":
+              - /url: /admin/orders/01a2d6e1-b9cb-7182-8457-df5cf97820bc?view=past
+            - text: Pickup
+          - cell "Ivy Halloran"
+          - cell "2 × Chicken sekuwa, 1 × Momo and spring roll platter, 1 × Sekuwa mixed grill"
+          - cell "Thu, Dec 31, 12:46 PM"
+          - cell "$60.86 Paid in cash"
+          - cell "Picked up"
+        - row "#NK-269 Pickup Lucas Moreau 1 × Momo and spring roll platter, 1 × Himalayan tea Thu, Dec 31, 12:20 PM $18.82 Paid Picked up":
+          - cell "#NK-269 Pickup":
+            - link "#NK-269":
+              - /url: /admin/orders/01a2d6e1-b92c-75f1-8b13-cfc1e457ad09?view=past
+            - text: Pickup
+          - cell "Lucas Moreau"
+          - cell "1 × Momo and spring roll platter, 1 × Himalayan tea"
+          - cell "Thu, Dec 31, 12:20 PM"
+          - cell "$18.82 Paid"
+          - cell "Picked up"
+        - row "#NK-268 Pickup Priya Raman 2 × Dal bhat Wed, Dec 30, 6:15 PM $26.70 Paid Picked up":
+          - cell "#NK-268 Pickup":
+            - link "#NK-268":
+              - /url: /admin/orders/01a2d6e1-b88d-7da7-be3e-0ce4b05a780f?view=past
+            - text: Pickup
+          - cell "Priya Raman"
+          - cell "2 × Dal bhat"
+          - cell "Wed, Dec 30, 6:15 PM"
+          - cell "$26.70 Paid"
+          - cell "Picked up"
+        - row "#NK-267 Pickup Daniel Osei 1 × Dal bhat Wed, Dec 30, 5:30 PM $21.74 Paid in cash Picked up":
+          - cell "#NK-267 Pickup":
+            - link "#NK-267":
+              - /url: /admin/orders/01a2d6e1-b817-712b-926d-730077dd8dd5?view=past
+            - text: Pickup
+          - cell "Daniel Osei"
+          - cell "1 × Dal bhat"
+          - cell "Wed, Dec 30, 5:30 PM"
+          - cell "$21.74 Paid in cash"
+          - cell "Picked up"
+        - row "#NK-266 Pickup Maya Ellis 1 × Vegetable thukpa, 2 × Chicken chow mein Wed, Dec 30, 12:08 PM $36.64 Paid Picked up":
+          - cell "#NK-266 Pickup":
+            - link "#NK-266":
+              - /url: /admin/orders/01a2d6e1-b771-770a-b818-6540de7a2814?view=past
+            - text: Pickup
+          - cell "Maya Ellis"
+          - cell "1 × Vegetable thukpa, 2 × Chicken chow mein"
+          - cell "Wed, Dec 30, 12:08 PM"
+          - cell "$36.64 Paid"
+          - cell "Picked up"
+        - row "#NK-265 Pickup Ben Arkwright 1 × Chicken sekuwa, 1 × Momo and spring roll platter, 2 × Sekuwa mixed grill Wed, Dec 30, 11:59 AM $68.88 Refunded Canceled":
+          - cell "#NK-265 Pickup":
+            - link "#NK-265":
+              - /url: /admin/orders/01a2d6e1-b4eb-79bc-a9c7-c12cc9dc72a5?view=past
+            - text: Pickup
+          - cell "Ben Arkwright"
+          - cell "1 × Chicken sekuwa, 1 × Momo and spring roll platter, 2 × Sekuwa mixed grill"
+          - cell "Wed, Dec 30, 11:59 AM"
+          - cell "$68.88 Refunded"
+          - cell "Canceled"
+        - row "#NK-264 Pickup Maya Ellis 2 × Chicken chow mein Tue, Dec 29, 8:43 PM $33.00 Paid Picked up":
+          - cell "#NK-264 Pickup":
+            - link "#NK-264":
+              - /url: /admin/orders/01a2d6e1-b449-74cd-a8b3-c0ad31c13d3c?view=past
+            - text: Pickup
+          - cell "Maya Ellis"
+          - cell "2 × Chicken chow mein"
+          - cell "Tue, Dec 29, 8:43 PM"
+          - cell "$33.00 Paid"
+          - cell "Picked up"
+        - row "#NK-263 Pickup Maya Ellis 1 × Chicken sekuwa, 1 × Dal bhat Tue, Dec 29, 8:26 PM $28.33 Paid Picked up":
+          - cell "#NK-263 Pickup":
+            - link "#NK-263":
+              - /url: /admin/orders/01a2d6e1-b3a6-7dff-a3e6-17672a330ae8?view=past
+            - text: Pickup
+          - cell "Maya Ellis"
+          - cell "1 × Chicken sekuwa, 1 × Dal bhat"
+          - cell "Tue, Dec 29, 8:26 PM"
+          - cell "$28.33 Paid"
+          - cell "Picked up"
+        - row "#NK-262 Pickup Hannah Weiss 3 × Himalayan tea Tue, Dec 29, 5:38 PM $10.72 Paid Picked up":
+          - cell "#NK-262 Pickup":
+            - link "#NK-262":
+              - /url: /admin/orders/01a2d6e1-b307-7e81-80a9-c56230726430?view=past
+            - text: Pickup
+          - cell "Hannah Weiss"
+          - cell "3 × Himalayan tea"
+          - cell "Tue, Dec 29, 5:38 PM"
+          - cell "$10.72 Paid"
+          - cell "Picked up"
+        - row "#NK-261 Pickup Maya Ellis 1 × Himalayan tea, 1 × Momo and spring roll platter, 2 × Chicken chow mein Tue, Dec 29, 11:42 AM $45.82 Paid Picked up":
+          - cell "#NK-261 Pickup":
+            - link "#NK-261":
+              - /url: /admin/orders/01a2d6e1-b267-78b2-9136-7995d8de1165?view=past
+            - text: Pickup
+          - cell "Maya Ellis"
+          - cell "1 × Himalayan tea, 1 × Momo and spring roll platter, 2 × Chicken chow mein"
+          - cell "Tue, Dec 29, 11:42 AM"
+          - cell "$45.82 Paid"
+          - cell "Picked up"
+        - row "#NK-260 Pickup Andre Fontaine 3 × Momo and spring roll platter, 1 × Vegetable thukpa Tue, Dec 29, 11:01 AM $55.62 Paid in cash Picked up":
+          - cell "#NK-260 Pickup":
+            - link "#NK-260":
+              - /url: /admin/orders/01a2d6e1-b1f1-7676-8ec6-9be830a0893f?view=past
+            - text: Pickup
+          - cell "Andre Fontaine"
+          - cell "3 × Momo and spring roll platter, 1 × Vegetable thukpa"
+          - cell "Tue, Dec 29, 11:01 AM"
+          - cell "$55.62 Paid in cash"
+          - cell "Picked up"
+        - row "#NK-259 Pickup Nora Castell 1 × Momo and spring roll platter, 1 × Chicken chow mein, 1 × Fresh lemon soda Mon, Dec 28, 8:50 PM $33.94 Paid Picked up":
+          - cell "#NK-259 Pickup":
+            - link "#NK-259":
+              - /url: /admin/orders/01a2d6e1-b161-799c-9f6f-e7b716ae5476?view=past
+            - text: Pickup
+          - cell "Nora Castell"
+          - cell "1 × Momo and spring roll platter, 1 × Chicken chow mein, 1 × Fresh lemon soda"
+          - cell "Mon, Dec 28, 8:50 PM"
+          - cell "$33.94 Paid"
+          - cell "Picked up"
+        - row "#NK-258 Pickup Ben Voss 1 × Sekuwa mixed grill Mon, Dec 28, 5:43 PM $20.44 Paid Picked up":
+          - cell "#NK-258 Pickup":
+            - link "#NK-258":
+              - /url: /admin/orders/01a2d6e1-b0d0-7e80-b4e7-317189a1b9a1?view=past
+            - text: Pickup
+          - cell "Ben Voss"
+          - cell "1 × Sekuwa mixed grill"
+          - cell "Mon, Dec 28, 5:43 PM"
+          - cell "$20.44 Paid"
+          - cell "Picked up"
+        - row "#NK-257 Pickup Tom Becker 2 × Momo and spring roll platter, 1 × Dal bhat Mon, Dec 28, 5:07 PM $45.28 Paid Picked up":
+          - cell "#NK-257 Pickup":
+            - link "#NK-257":
+              - /url: /admin/orders/01a2d6e1-b028-70e1-b0f7-68efd3d6fe39?view=past
+            - text: Pickup
+          - cell "Tom Becker"
+          - cell "2 × Momo and spring roll platter, 1 × Dal bhat"
+          - cell "Mon, Dec 28, 5:07 PM"
+          - cell "$45.28 Paid"
+          - cell "Picked up"
+        - row "#NK-256 Pickup Priya Raman 2 × Momo and spring roll platter Mon, Dec 28, 11:28 AM $24.76 Partly refunded":
+          - cell "#NK-256 Pickup":
+            - link "#NK-256":
+              - /url: /admin/orders/01a2d6e1-ad64-753b-a864-c113674c1392?view=past
+            - text: Pickup
+          - cell "Priya Raman"
+          - cell "2 × Momo and spring roll platter"
+          - cell "Mon, Dec 28, 11:28 AM"
+          - cell "$24.76"
+          - cell "Partly refunded"
+        - row "#NK-255 Pickup Maya Ellis 1 × Chicken sekuwa, 1 × Momo and spring roll platter, 1 × Dal bhat Mon, Dec 28, 11:21 AM $42.12 Paid in cash Picked up":
+          - cell "#NK-255 Pickup":
+            - link "#NK-255":
+              - /url: /admin/orders/01a2d6e1-acdb-7dd7-9c69-95cfedb3a015?view=past
+            - text: Pickup
+          - cell "Maya Ellis"
+          - cell "1 × Chicken sekuwa, 1 × Momo and spring roll platter, 1 × Dal bhat"
+          - cell "Mon, Dec 28, 11:21 AM"
+          - cell "$42.12 Paid in cash"
+          - cell "Picked up"
+        - row "#NK-254 Pickup Theo Quill 1 × Chicken chow mein, 1 × Vegetable thukpa, 1 × Dal bhat Sun, Dec 27, 8:56 PM $41.50 Paid Picked up":
+          - cell "#NK-254 Pickup":
+            - link "#NK-254":
+              - /url: /admin/orders/01a2d6e1-ac47-7779-9222-d3f982d0b0f1?view=past
+            - text: Pickup
+          - cell "Theo Quill"
+          - cell "1 × Chicken chow mein, 1 × Vegetable thukpa, 1 × Dal bhat"
+          - cell "Sun, Dec 27, 8:56 PM"
+          - cell "$41.50 Paid"
+          - cell "Picked up"
+    - button "Show more"

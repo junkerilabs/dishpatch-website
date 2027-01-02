@@ -1,0 +1,5 @@
+- dialog "Archive Himalayan tea?":
+  - heading "Archive Himalayan tea?" [level=2]
+  - paragraph: Removes Himalayan tea from the menu at all locations. You can restore it later.
+  - button "Cancel"
+  - button "Archive item"

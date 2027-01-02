@@ -1,0 +1,152 @@
+- alert
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin
+    - link "Orders":
+      - /url: /admin/orders
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - link "Gift cards":
+      - /url: /admin/gift-cards
+    - link "Reviews":
+      - /url: /admin/reviews
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports
+    - link "Time sheets":
+      - /url: /admin/time-sheets
+    - link "Payments":
+      - /url: /admin/payments
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website
+    - link "Settings":
+      - /url: /admin/settings
+    - link "Activity log":
+      - /url: /admin/activity
+  - text: Downtown Open now · closes 12:00 AM Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - heading "Settings" [level=1]
+  - paragraph: Downtown
+  - tablist "Settings":
+    - tab "Locations"
+    - tab "Delivery zones"
+    - tab "Printers"
+    - tab "Stations" [selected]
+    - tab "Devices"
+    - tab "Floor plan"
+    - tab "Payment methods"
+    - tab "Emails"
+    - tab "Taxes and fees"
+    - tab "Subscriptions"
+    - tab "Team"
+    - tab "Security"
+  - tabpanel "Stations":
+    - heading "Stations" [level=2]
+    - button "Add station"
+    - paragraph: No stations yet
+    - paragraph: Add stations such as Grill or Drinks to show each one only its own items.
+    - region "Mark orders ready from the kitchen":
+      - heading "Mark orders ready from the kitchen" [level=3]
+      - paragraph: Completing an order on Expo tells the guest it’s ready.
+      - switch "Mark orders ready from the kitchen" [checked]
+    - region "Ticket timers":
+      - heading "Ticket timers" [level=3]
+      - text: Yellow timer
+      - spinbutton "Yellow timer": "10"
+      - text: Red timer
+      - spinbutton "Red timer": "20"
+      - button "Save ticket timers"
+    - region "Comment colors":
+      - heading "Comment colors" [level=3]
+      - paragraph: Highlight comments such as “Spicy” on kitchen tickets. Allergies are always yellow.
+      - text: All comments
+      - combobox "All comments":
+        - option "Dark gray (default)" [selected]
+        - option "Red"
+        - option "Orange"
+        - option "Green"
+        - option "Teal"
+        - option "Blue"
+        - option "Purple"
+        - option "Pink"
+        - option "Brown"
+      - heading "By word" [level=4]
+      - list "Words with colors":
+        - listitem:
+          - text: mild
+          - combobox "Color of mild":
+            - option "Red"
+            - option "Orange"
+            - option "Green"
+            - option "Teal"
+            - option "Blue" [selected]
+            - option "Purple"
+            - option "Pink"
+            - option "Brown"
+          - button "Remove mild"
+        - listitem:
+          - text: medium
+          - combobox "Color of medium":
+            - option "Red"
+            - option "Orange" [selected]
+            - option "Green"
+            - option "Teal"
+            - option "Blue"
+            - option "Purple"
+            - option "Pink"
+            - option "Brown"
+          - button "Remove medium"
+        - listitem:
+          - text: spicy
+          - combobox "Color of spicy":
+            - option "Red" [selected]
+            - option "Orange"
+            - option "Green"
+            - option "Teal"
+            - option "Blue"
+            - option "Purple"
+            - option "Pink"
+            - option "Brown"
+          - button "Remove spicy"
+        - listitem:
+          - text: hot
+          - combobox "Color of hot":
+            - option "Red" [selected]
+            - option "Orange"
+            - option "Green"
+            - option "Teal"
+            - option "Blue"
+            - option "Purple"
+            - option "Pink"
+            - option "Brown"
+          - button "Remove hot"
+      - textbox "New word":
+        - /placeholder: Crispy
+      - combobox "Color":
+        - option "Red" [selected]
+        - option "Orange"
+        - option "Green"
+        - option "Teal"
+        - option "Blue"
+        - option "Purple"
+        - option "Pink"
+        - option "Brown"
+      - button "Add word" [disabled]
+      - button "Save comment colors" [disabled]

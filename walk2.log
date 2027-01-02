@@ -1,0 +1,45 @@
+login 200
+OK add-team-member-form
+OK add-team-member-done
+OK change-pin
+OK deactivate
+OK reactivate
+OK reactivated
+OK special-hours-saved
+OK payment-methods
+OK payment-method-form
+OK payment-method-added
+FAILED pay-set TimeoutError: locator.fill: Timeout 8000ms exceeded. Call log:   - waiting for getByLabel('Hourly rate', { exact: true }).first()
+OK shift-form
+OK shift-added
+OK export-form
+file hours-2026-12-28-to-2027-01-03.csv
+OK export-saved
+FAILED sold-out-back TimeoutError: locator.click: Timeout 8000ms exceeded. Call log:   - waiting for getByRole('button', { name: /^Sold out/ }).first()
+OK price
+OK availability
+OK archive
+FAILED archived TimeoutError: locator.click: Timeout 8000ms exceeded. Call log:   - waiting for getByRole('button', { name: 'Restore', exact: true }).first()
+OK modifier-set
+OK promo-saved
+OK discount-saved
+OK program-saved
+FAILED announcement-saved TimeoutError: locator.click: Timeout 8000ms exceeded. Call log:   - waiting for getByRole('button', { name: 'Announcement bar', exact: true }).first()
+FAILED website-edit TimeoutError: locator.click: Timeout 8000ms exceeded. Call log:   - waiting for getByRole('button', { name: 'Edit', exact: true }).first()
+OK review-added
+OK gift-cards-on
+OK tax-saved
+OK delivery-zone-form
+OK emails-orders
+OK stations
+OK customer
+OK orders
+OK pause-menu
+OK paused
+OK resumed
+FAILED order-moved TimeoutError: locator.click: Timeout 8000ms exceeded. Call log:   - waiting for getByRole('button', { name: 'Mark as in progress', exact: true }).first()
+OK orders-past
+OK order-open
+OK refund-form
+OK refund-done
+OK order-cancel

@@ -1,0 +1,84 @@
+- alert: Menu
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Orders":
+      - /url: /admin/orders?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Loyalty and promos":
+      - /url: /admin/promos?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Gift cards":
+      - /url: /admin/gift-cards?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Reviews":
+      - /url: /admin/reviews?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Time sheets":
+      - /url: /admin/time-sheets?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Payments":
+      - /url: /admin/payments?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Settings":
+      - /url: /admin/settings?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - link "Activity log":
+      - /url: /admin/activity?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+  - text: Downtown Open 24 hours Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - heading "Menu" [level=1]
+  - link "Preview (opens in a new tab)":
+    - /url: /menu
+  - link "Create item":
+    - /url: /admin/menu/items/new?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d&category=01a2d6e0-d3ab-7565-b956-a62846620719&part=shared
+  - group "Menu":
+    - button "All locations" [pressed]
+    - button "Downtown only"
+  - group "View":
+    - button "Items" [pressed]
+    - button "Modifiers"
+    - button "Archived"
+  - text: Search menu
+  - searchbox "Search menu"
+  - status
+  - paragraph: Drag to move, or use the up and down arrow keys.
+  - region "Categories":
+    - button "All items , 7 items"
+    - list:
+      - listitem:
+        - button "Momo and plates , 4 items"
+      - listitem:
+        - button "Noodles , 2 items"
+      - listitem:
+        - button "Drinks , 1 item"
+    - button "Create category"
+  - region "Items in Drinks":
+    - 'checkbox "Select all: Drinks"'
+    - heading "Drinks" [level=2]
+    - button "Reorder"
+    - button "Edit category"
+    - button "More for Drinks"
+    - list:
+      - listitem:
+        - checkbox "Select Fresh lemon soda"
+        - link "Fresh lemon soda":
+          - /url: /admin/menu/items/01a2d6e0-d3b8-7991-87f1-a43060ee81d2?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d&category=01a2d6e0-d3ab-7565-b956-a62846620719
+        - text: Lemon squeezed to order, sweet or salted. $3.50
+        - switch "Fresh lemon soda in stock at Downtown" [checked]
+        - button "More for Fresh lemon soda"

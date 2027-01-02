@@ -1,0 +1,91 @@
+- alert
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin
+    - link "Orders":
+      - /url: /admin/orders
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - link "Gift cards":
+      - /url: /admin/gift-cards
+    - link "Reviews":
+      - /url: /admin/reviews
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports
+    - link "Time sheets":
+      - /url: /admin/time-sheets
+    - link "Payments":
+      - /url: /admin/payments
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website
+    - link "Settings":
+      - /url: /admin/settings
+    - link "Activity log":
+      - /url: /admin/activity
+  - text: Downtown Open 24 hours Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - heading "Settings" [level=1]
+  - paragraph: Downtown
+  - tablist "Settings":
+    - tab "Locations"
+    - tab "Delivery zones"
+    - tab "Printers"
+    - tab "Stations"
+    - tab "Devices"
+    - tab "Floor plan"
+    - tab "Payment methods" [selected]
+    - tab "Emails"
+    - tab "Taxes and fees"
+    - tab "Subscriptions"
+    - tab "Team"
+    - tab "Security"
+  - tabpanel "Payment methods":
+    - heading "Payment methods" [level=2]
+    - paragraph: Downtown
+    - button "Add payment method"
+    - region "Delivery services":
+      - heading "Delivery services" [level=3]
+      - list "Delivery services":
+        - listitem:
+          - text: Grubhub
+          - switch "Show Grubhub on the POS"
+        - listitem:
+          - text: DoorDash
+          - switch "Show DoorDash on the POS"
+        - listitem:
+          - text: Uber Eats
+          - switch "Show Uber Eats on the POS"
+    - region "Custom":
+      - heading "Custom" [level=3]
+      - status
+      - paragraph: Drag to move, or press the up and down arrow keys.
+      - list "Custom payment methods":
+        - listitem:
+          - button "Move House account" [disabled]
+          - text: House account
+          - switch "Show House account on the POS" [checked]
+          - button "Rename House account"
+          - button "More actions for House account"
+    - region "Always on":
+      - heading "Always on" [level=3]
+      - list "Always on":
+        - listitem: Cash
+        - listitem: Card

@@ -1,0 +1,10 @@
+- dialog "Add team member":
+  - heading "Add team member" [level=2]
+  - paragraph: For staff who only use the POS. They can’t sign in to the admin.
+  - text: Name
+  - textbox "Name": Mara Lopez
+  - text: PIN
+  - textbox "PIN": "4826"
+  - paragraph: 4 to 6 digits.
+  - button "Cancel"
+  - button "Add team member"

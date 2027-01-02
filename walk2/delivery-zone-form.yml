@@ -1,0 +1,102 @@
+- alert
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin
+    - link "Orders":
+      - /url: /admin/orders
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - link "Gift cards":
+      - /url: /admin/gift-cards
+    - link "Reviews":
+      - /url: /admin/reviews
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports
+    - link "Time sheets":
+      - /url: /admin/time-sheets
+    - link "Payments":
+      - /url: /admin/payments
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website
+    - link "Settings":
+      - /url: /admin/settings
+    - link "Activity log":
+      - /url: /admin/activity
+  - text: Downtown Open now · closes 12:00 AM Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - heading "Settings" [level=1]
+  - paragraph: Downtown
+  - tablist "Settings":
+    - tab "Locations"
+    - tab "Delivery zones" [selected]
+    - tab "Printers"
+    - tab "Stations"
+    - tab "Devices"
+    - tab "Floor plan"
+    - tab "Payment methods"
+    - tab "Emails"
+    - tab "Taxes and fees"
+    - tab "Subscriptions"
+    - tab "Team"
+    - tab "Security"
+  - tabpanel "Delivery zones":
+    - paragraph:
+      - text: Delivery is off at this location.
+      - link "Turn on delivery":
+        - /url: /admin/settings?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+    - paragraph: This location isn’t on the map
+    - paragraph: Radius zones won’t work until it’s added.
+    - button "Add to map"
+    - region "Delivery zones":
+      - heading "Delivery zones" [level=2]
+      - paragraph: No delivery zones yet. Add one to start delivering.
+      - paragraph: The map isn’t available. You can still add zones by radius.
+      - form "Add zone":
+        - heading "Add zone" [level=3]
+        - text: Name
+        - textbox "Name"
+        - group "Zone type":
+          - text: Zone type
+          - radio "Radius" [checked]
+          - text: Radius
+          - radio "Drawn area" [disabled]
+          - text: Drawn area
+        - text: Radius (miles)
+        - textbox "Radius (miles)"
+        - text: Delivery fee (USD)
+        - textbox "Delivery fee (USD)"
+        - paragraph: "Default: $0.00"
+        - text: Minimum order amount (USD)
+        - textbox "Minimum order amount (USD)"
+        - paragraph: "Default: $0.00"
+        - button "Save"
+        - button "Cancel"
+    - region "Check an address":
+      - heading "Check an address" [level=2]
+      - text: Street address
+      - textbox "Street address"
+      - text: City
+      - textbox "City": Springfield
+      - text: State
+      - textbox "State": IL
+      - text: ZIP code
+      - textbox "ZIP code"
+      - button "Check address"

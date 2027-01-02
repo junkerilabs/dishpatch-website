@@ -1,0 +1,6 @@
+- dialog "Add payment method":
+  - heading "Add payment method" [level=2]
+  - text: Name
+  - textbox "Name": House account
+  - button "Cancel"
+  - button "Add"

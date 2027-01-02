@@ -1,0 +1,5 @@
+- dialog "Deactivate Mara Lopez?":
+  - heading "Deactivate Mara Lopez?" [level=2]
+  - paragraph: Their PIN will stop working. Their hours stay on time sheets, and you can reactivate them later.
+  - button "Cancel"
+  - button "Deactivate team member"

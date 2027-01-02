@@ -1,0 +1,120 @@
+- alert: Create discount
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin
+    - link "Orders":
+      - /url: /admin/orders
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - link "Gift cards":
+      - /url: /admin/gift-cards
+    - link "Reviews":
+      - /url: /admin/reviews
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports
+    - link "Time sheets":
+      - /url: /admin/time-sheets
+    - link "Payments":
+      - /url: /admin/payments
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website
+    - link "Settings":
+      - /url: /admin/settings
+    - link "Activity log":
+      - /url: /admin/activity
+  - text: Downtown Open now · closes 12:00 AM Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - heading "Create discount" [level=1]
+  - button "Discard changes"
+  - button "Save"
+  - navigation "Breadcrumb":
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - text: / Create discount
+  - group:
+    - region "Discount":
+      - heading "Discount" [level=2]
+      - text: Name
+      - textbox "Name":
+        - /placeholder: Happy hour
+        - text: Happy hour
+      - group "Type":
+        - text: Type
+        - radio "Percent off" [checked]
+        - text: Percent off
+        - radio "Amount off"
+        - text: Amount off
+        - radio "Free item"
+        - text: Free item
+        - radio "Buy one, get one"
+        - text: Buy one, get one
+      - text: Discount percentage
+      - textbox "Discount percentage":
+        - /placeholder: "10"
+        - text: "20"
+      - text: Minimum spend (optional)
+      - textbox "Minimum spend (optional)"
+      - text: Maximum discount (optional)
+      - textbox "Maximum discount (optional)"
+      - group "Applies to":
+        - text: Applies to
+        - radio "Whole order" [checked]
+        - text: Whole order
+        - radio "Chosen items"
+        - text: Chosen items
+    - region "When":
+      - heading "When" [level=2]
+      - group "Days":
+        - text: Days
+        - checkbox "Mon" [checked]
+        - text: Mon
+        - checkbox "Tue" [checked]
+        - text: Tue
+        - checkbox "Wed" [checked]
+        - text: Wed
+        - checkbox "Thu" [checked]
+        - text: Thu
+        - checkbox "Fri" [checked]
+        - text: Fri
+        - checkbox "Sat" [checked]
+        - text: Sat
+        - checkbox "Sun" [checked]
+        - text: Sun
+      - group "Hours":
+        - text: Hours
+        - radio "All day" [checked]
+        - text: All day
+        - radio "Set hours"
+        - text: Set hours
+      - text: First day (optional)
+      - textbox "First day (optional)"
+      - text: Last day (optional)
+      - textbox "Last day (optional)"
+    - region "Where":
+      - heading "Where" [level=2]
+      - checkbox "Website and app" [checked]
+      - text: Website and app
+      - checkbox "POS" [checked]
+      - text: POS
+    - region "Summary":
+      - heading "Summary" [level=2]
+      - paragraph: 20% off the order
+      - paragraph: Always

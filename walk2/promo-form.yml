@@ -1,0 +1,109 @@
+- alert: Create promo code
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin
+    - link "Orders":
+      - /url: /admin/orders
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - link "Gift cards":
+      - /url: /admin/gift-cards
+    - link "Reviews":
+      - /url: /admin/reviews
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports
+    - link "Time sheets":
+      - /url: /admin/time-sheets
+    - link "Payments":
+      - /url: /admin/payments
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website
+    - link "Settings":
+      - /url: /admin/settings
+    - link "Activity log":
+      - /url: /admin/activity
+  - text: Downtown Open now · closes 12:00 AM Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - heading "Create promo code" [level=1]
+  - button "Discard"
+  - button "Save code"
+  - navigation "Breadcrumb":
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - text: / Create promo code
+  - group:
+    - region "Offer":
+      - heading "Offer" [level=2]
+      - text: Code
+      - textbox "Code": LUNCH10
+      - group "Discount type":
+        - text: Discount type
+        - radio "Percent off" [checked]
+        - text: Percent off
+        - radio "Amount off"
+        - text: Amount off
+        - radio "Spend and save"
+        - text: Spend and save
+        - radio "Free item"
+        - text: Free item
+      - text: Discount percentage
+      - textbox "Discount percentage":
+        - /placeholder: "10"
+        - text: "10"
+      - text: Maximum discount
+      - textbox "Maximum discount"
+      - paragraph: Leave blank for no limit.
+      - text: Staff note
+      - textbox "Staff note"
+    - region "Limits":
+      - heading "Limits" [level=2]
+      - paragraph: Times are in Downtown’s time zone.
+      - text: Start date
+      - textbox "Start date": 2027-01-02
+      - text: Start time
+      - textbox "Start time": 00:00
+      - text: End date
+      - textbox "End date"
+      - paragraph: Leave blank for no end date.
+      - text: End time
+      - textbox "End time" [disabled]: 23:59
+      - text: Minimum order
+      - textbox "Minimum order"
+      - paragraph: Subtotal. Leave blank for no minimum.
+      - text: Total uses
+      - textbox "Total uses"
+      - paragraph: Leave blank for no limit.
+      - text: Uses per guest
+      - textbox "Uses per guest"
+      - paragraph: Leave blank for no limit.
+      - checkbox "First order only"
+      - text: First order only
+    - region "Applies to":
+      - heading "Applies to" [level=2]
+      - paragraph: Leave unchecked for all locations and the whole order.
+      - group "Locations":
+        - text: Locations
+        - checkbox "Downtown"
+        - text: Downtown
+      - group: Categories and items (none selected)
+    - region "Summary":
+      - heading "Summary" [level=2]
+      - paragraph: Guests who type LUNCH10 get 10% off the order. From Jan 2, 12:00 AM, with no end date.

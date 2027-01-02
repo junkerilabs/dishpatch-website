@@ -1,0 +1,361 @@
+- alert
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin
+    - link "Orders":
+      - /url: /admin/orders
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - link "Gift cards":
+      - /url: /admin/gift-cards
+    - link "Reviews":
+      - /url: /admin/reviews
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports
+    - link "Time sheets":
+      - /url: /admin/time-sheets
+    - link "Payments":
+      - /url: /admin/payments
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website
+    - link "Settings":
+      - /url: /admin/settings
+    - link "Activity log":
+      - /url: /admin/activity
+  - text: Downtown Open now · closes 12:00 AM Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - heading "Customers" [level=1]
+  - paragraph: 132 guests
+  - button "Export CSV"
+  - paragraph: Exports include up to 50,000 rows and are recorded in the activity log.
+  - group "Guests":
+    - link "All 132":
+      - /url: /admin/customers
+    - link "Members 10":
+      - /url: /admin/customers?segment=MEMBERS
+    - link "New this month 12":
+      - /url: /admin/customers?segment=NEW_THIS_MONTH
+    - link "Regulars 13":
+      - /url: /admin/customers?segment=REGULARS
+    - link "Not seen in 60 days 1":
+      - /url: /admin/customers?segment=NOT_SEEN_LATELY
+  - text: Search guests
+  - searchbox "Search guests"
+  - 'group "Guests: scrolls sideways"':
+    - table "Guests":
+      - rowgroup:
+        - row "Guest Orders Spent Last order Points Tier":
+          - columnheader "Guest"
+          - columnheader "Orders":
+            - button "Orders"
+          - columnheader "Spent":
+            - button "Spent"
+          - columnheader "Last order":
+            - button "Last order"
+          - columnheader "Points"
+          - columnheader "Tier"
+      - rowgroup:
+        - row "Ivy Reeve ivy.reeve@guests.example (no account) 1 $25.84 Yesterday — Guest":
+          - cell "Ivy Reeve ivy.reeve@guests.example (no account)":
+            - link "Ivy Reeve":
+              - /url: /admin/customers?guest=01a2d6e1-c0f8-75e2-b90f-3e053c0234d0
+            - text: ivy.reeve@guests.example (no account)
+          - cell "1"
+          - cell "$25.84"
+          - cell "Yesterday"
+          - cell "—"
+          - cell "Guest"
+        - row "Ben Quill ben.quill@guests.example (no account) 1 $33.24 Yesterday — Guest":
+          - cell "Ben Quill ben.quill@guests.example (no account)":
+            - link "Ben Quill":
+              - /url: /admin/customers?guest=01a2d6e1-c0c8-7221-9f6d-69acd25460e5
+            - text: ben.quill@guests.example (no account)
+          - cell "1"
+          - cell "$33.24"
+          - cell "Yesterday"
+          - cell "—"
+          - cell "Guest"
+        - row "Nora Lindahl nora.lindahl@guests.example (no account) 1 $70.66 Yesterday — Guest":
+          - cell "Nora Lindahl nora.lindahl@guests.example (no account)":
+            - link "Nora Lindahl":
+              - /url: /admin/customers?guest=01a2d6e1-c049-7f4e-ba2e-6d71896ce6f2
+            - text: nora.lindahl@guests.example (no account)
+          - cell "1"
+          - cell "$70.66"
+          - cell "Yesterday"
+          - cell "—"
+          - cell "Guest"
+        - row "Theo Larkin theo.larkin@guests.example (no account) 1 $22.90 Yesterday — Guest":
+          - cell "Theo Larkin theo.larkin@guests.example (no account)":
+            - link "Theo Larkin":
+              - /url: /admin/customers?guest=01a2d6e1-bfd4-74a3-b68c-0b31a29c0d90
+            - text: theo.larkin@guests.example (no account)
+          - cell "1"
+          - cell "$22.90"
+          - cell "Yesterday"
+          - cell "—"
+          - cell "Guest"
+        - row "Elena Marsh elena.marsh@guests.example (no account) 1 $14.50 Yesterday — Guest":
+          - cell "Elena Marsh elena.marsh@guests.example (no account)":
+            - link "Elena Marsh":
+              - /url: /admin/customers?guest=01a2d6e1-bf62-7152-87ed-448ce02f2a5f
+            - text: elena.marsh@guests.example (no account)
+          - cell "1"
+          - cell "$14.50"
+          - cell "Yesterday"
+          - cell "—"
+          - cell "Guest"
+        - row "Nora Delmar nora.delmar@guests.example (no account) 2 $104.98 Yesterday — Guest":
+          - cell "Nora Delmar nora.delmar@guests.example (no account)":
+            - link "Nora Delmar":
+              - /url: /admin/customers?guest=01a2d6e1-6f46-7167-be5e-6189940d939a
+            - text: nora.delmar@guests.example (no account)
+          - cell "2"
+          - cell "$104.98"
+          - cell "Yesterday"
+          - cell "—"
+          - cell "Guest"
+        - row "Miles Ashby miles.ashby@guests.example (no account) 1 $39.88 Yesterday — Guest":
+          - cell "Miles Ashby miles.ashby@guests.example (no account)":
+            - link "Miles Ashby":
+              - /url: /admin/customers?guest=01a2d6e1-be92-78f2-bc67-4673988ce5a3
+            - text: miles.ashby@guests.example (no account)
+          - cell "1"
+          - cell "$39.88"
+          - cell "Yesterday"
+          - cell "—"
+          - cell "Guest"
+        - row "Clara Voss clara.voss@guests.example (no account) 1 $37.18 Yesterday — Guest":
+          - cell "Clara Voss clara.voss@guests.example (no account)":
+            - link "Clara Voss":
+              - /url: /admin/customers?guest=01a2d6e1-be00-7239-bec5-ddc0cac27fa8
+            - text: clara.voss@guests.example (no account)
+          - cell "1"
+          - cell "$37.18"
+          - cell "Yesterday"
+          - cell "—"
+          - cell "Guest"
+        - row "Jonah Reeve jonah.reeve@guests.example (no account) 1 $28.00 Yesterday — Guest":
+          - cell "Jonah Reeve jonah.reeve@guests.example (no account)":
+            - link "Jonah Reeve":
+              - /url: /admin/customers?guest=01a2d6e1-bd75-74a7-9ca2-49241957af06
+            - text: jonah.reeve@guests.example (no account)
+          - cell "1"
+          - cell "$28.00"
+          - cell "Yesterday"
+          - cell "—"
+          - cell "Guest"
+        - row "Tessa Quill tessa.quill@guests.example (no account) 1 $22.44 Yesterday — Guest":
+          - cell "Tessa Quill tessa.quill@guests.example (no account)":
+            - link "Tessa Quill":
+              - /url: /admin/customers?guest=01a2d6e1-bd12-7680-b738-f391634dfb10
+            - text: tessa.quill@guests.example (no account)
+          - cell "1"
+          - cell "$22.44"
+          - cell "Yesterday"
+          - cell "—"
+          - cell "Guest"
+        - row "Hugo Lindahl hugo.lindahl@guests.example (no account) 1 $16.66 Yesterday — Guest":
+          - cell "Hugo Lindahl hugo.lindahl@guests.example (no account)":
+            - link "Hugo Lindahl":
+              - /url: /admin/customers?guest=01a2d6e1-bc89-7249-aabf-b418be3bb5a4
+            - text: hugo.lindahl@guests.example (no account)
+          - cell "1"
+          - cell "$16.66"
+          - cell "Yesterday"
+          - cell "—"
+          - cell "Guest"
+        - row "Clara Reeve clara.reeve@guests.example (no account) 2 $17.74 Yesterday — Guest":
+          - cell "Clara Reeve clara.reeve@guests.example (no account)":
+            - link "Clara Reeve":
+              - /url: /admin/customers?guest=01a2d6e1-69df-7ce3-913e-86e69d1f0649
+            - text: clara.reeve@guests.example (no account)
+          - cell "2"
+          - cell "$17.74"
+          - cell "Yesterday"
+          - cell "—"
+          - cell "Guest"
+        - row "Rosa Delmar rosa.delmar@guests.example (no account) 1 $15.58 Yesterday — Guest":
+          - cell "Rosa Delmar rosa.delmar@guests.example (no account)":
+            - link "Rosa Delmar":
+              - /url: /admin/customers?guest=01a2d6e1-bb6c-70d8-bafd-d3354a1e2485
+            - text: rosa.delmar@guests.example (no account)
+          - cell "1"
+          - cell "$15.58"
+          - cell "Yesterday"
+          - cell "—"
+          - cell "Guest"
+        - row "Felix Brandt felix.brandt@guests.example (no account) 1 $53.14 Yesterday — Guest":
+          - cell "Felix Brandt felix.brandt@guests.example (no account)":
+            - link "Felix Brandt":
+              - /url: /admin/customers?guest=01a2d6e1-bada-7b22-9b78-c9c1a8c25715
+            - text: felix.brandt@guests.example (no account)
+          - cell "1"
+          - cell "$53.14"
+          - cell "Yesterday"
+          - cell "—"
+          - cell "Guest"
+        - row "Mei Tanaka mei.tanaka@members.example 6 $223.01 Dec 31, 2026 214 Regular":
+          - cell "Mei Tanaka mei.tanaka@members.example":
+            - link "Mei Tanaka":
+              - /url: /admin/customers?guest=01a2d6e1-2c98-7b96-a6f6-a552b4f7885f
+            - text: mei.tanaka@members.example
+          - cell "6"
+          - cell "$223.01"
+          - cell "Dec 31, 2026"
+          - cell "214"
+          - cell "Regular"
+        - row "Ivy Halloran ivy.halloran@guests.example (no account) 1 $60.86 Dec 31, 2026 — Guest":
+          - cell "Ivy Halloran ivy.halloran@guests.example (no account)":
+            - link "Ivy Halloran":
+              - /url: /admin/customers?guest=01a2d6e1-b9cb-7182-8457-df5cf97820bc
+            - text: ivy.halloran@guests.example (no account)
+          - cell "1"
+          - cell "$60.86"
+          - cell "Dec 31, 2026"
+          - cell "—"
+          - cell "Guest"
+        - row "Lucas Moreau lucas.moreau@members.example 6 $179.84 Dec 31, 2026 178 Regular":
+          - cell "Lucas Moreau lucas.moreau@members.example":
+            - link "Lucas Moreau":
+              - /url: /admin/customers?guest=01a2d6e1-0f64-7e8a-9e04-b7d310adc19a
+            - text: lucas.moreau@members.example
+          - cell "6"
+          - cell "$179.84"
+          - cell "Dec 31, 2026"
+          - cell "178"
+          - cell "Regular"
+        - row "Priya Raman priya.raman@members.example 16 $425.58 Dec 30, 2026 336 Family":
+          - cell "Priya Raman priya.raman@members.example":
+            - link "Priya Raman":
+              - /url: /admin/customers?guest=01a2d6e1-0183-7bdf-b5b5-c5219acfdc9c
+            - text: priya.raman@members.example
+          - cell "16"
+          - cell "$425.58"
+          - cell "Dec 30, 2026"
+          - cell "336"
+          - cell "Family"
+        - row "Daniel Osei daniel.osei@members.example 16 $543.37 Dec 30, 2026 469 Family":
+          - cell "Daniel Osei daniel.osei@members.example":
+            - link "Daniel Osei":
+              - /url: /admin/customers?guest=01a2d6e1-0db7-726c-8c5d-4f5a09db0125
+            - text: daniel.osei@members.example
+          - cell "16"
+          - cell "$543.37"
+          - cell "Dec 30, 2026"
+          - cell "469"
+          - cell "Family"
+        - row "Maya Ellis maya.ellis@members.example 46 $1,493.69 Dec 30, 2026 1,781 Family":
+          - cell "Maya Ellis maya.ellis@members.example":
+            - link "Maya Ellis":
+              - /url: /admin/customers?guest=01a2d6e1-0011-728e-8061-350773912eeb
+            - text: maya.ellis@members.example
+          - cell "46"
+          - cell "$1,493.69"
+          - cell "Dec 30, 2026"
+          - cell "1,781"
+          - cell "Family"
+        - row "Hannah Weiss hannah.weiss@members.example 7 $152.48 Dec 29, 2026 155 Friend":
+          - cell "Hannah Weiss hannah.weiss@members.example":
+            - link "Hannah Weiss":
+              - /url: /admin/customers?guest=01a2d6e1-1a16-7270-bf12-60c1ed410462
+            - text: hannah.weiss@members.example
+          - cell "7"
+          - cell "$152.48"
+          - cell "Dec 29, 2026"
+          - cell "155"
+          - cell "Friend"
+        - row "Andre Fontaine andre.fontaine@members.example 6 $248.96 Dec 29, 2026 249 Regular":
+          - cell "Andre Fontaine andre.fontaine@members.example":
+            - link "Andre Fontaine":
+              - /url: /admin/customers?guest=01a2d6e1-52ad-78df-8621-34d289739319
+            - text: andre.fontaine@members.example
+          - cell "6"
+          - cell "$248.96"
+          - cell "Dec 29, 2026"
+          - cell "249"
+          - cell "Regular"
+        - row "Nora Castell nora.castell@guests.example (no account) 1 $33.94 Dec 28, 2026 — Guest":
+          - cell "Nora Castell nora.castell@guests.example (no account)":
+            - link "Nora Castell":
+              - /url: /admin/customers?guest=01a2d6e1-b161-799c-9f6f-e7b716ae5476
+            - text: nora.castell@guests.example (no account)
+          - cell "1"
+          - cell "$33.94"
+          - cell "Dec 28, 2026"
+          - cell "—"
+          - cell "Guest"
+        - row "Ben Voss ben.voss@guests.example (no account) 2 $33.32 Dec 28, 2026 — Guest":
+          - cell "Ben Voss ben.voss@guests.example (no account)":
+            - link "Ben Voss":
+              - /url: /admin/customers?guest=01a2d6e1-a3b6-75b9-bd23-bf0acb85662e
+            - text: ben.voss@guests.example (no account)
+          - cell "2"
+          - cell "$33.32"
+          - cell "Dec 28, 2026"
+          - cell "—"
+          - cell "Guest"
+        - row "Tom Becker tom.becker@members.example 6 $237.86 Dec 28, 2026 139 Regular":
+          - cell "Tom Becker tom.becker@members.example":
+            - link "Tom Becker":
+              - /url: /admin/customers?guest=01a2d6e1-3356-7a1b-b5ab-619b8dafe3f5
+            - text: tom.becker@members.example
+          - cell "6"
+          - cell "$237.86"
+          - cell "Dec 28, 2026"
+          - cell "139"
+          - cell "Regular"
+  - navigation "Pages":
+    - text: Showing 1–25 of 132
+    - link "Next page":
+      - /url: /admin/customers?guest=01a2d6e1-6f46-7167-be5e-6189940d939a&page=2
+  - region "Nora Delmar":
+    - heading "Nora Delmar" [level=2]
+    - paragraph: Guest since December 2026
+    - text: Guest
+    - list:
+      - listitem: "Phone: +12175550160"
+      - listitem: "Email: nora.delmar@guests.example"
+    - term: orders
+    - definition: "2"
+    - term: avg. order
+    - definition: $52.49
+    - term: points
+    - definition: —
+    - region "Favorites":
+      - heading "Favorites" [level=3]
+      - list:
+        - listitem: Momo and spring roll platter × 3
+        - listitem: Chicken chow mein × 2
+        - listitem: Dal bhat × 2
+    - region "Recent orders":
+      - heading "Recent orders" [level=3]
+      - list:
+        - listitem:
+          - 'link "Order #NK-280"':
+            - /url: /admin/orders/01a2d6e1-bf0e-7753-befd-7b7b157e3bf4?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+          - text: Yesterday · Pickup · Ready for pickup $32.16
+        - listitem:
+          - 'link "Order #NK-158"':
+            - /url: /admin/orders/01a2d6e1-6f46-7167-be5e-6189940d939a?location=01a2d6e0-cf78-777e-a984-ef1aec7d469d
+          - text: Dec 9, 2026 · Pickup $72.82
+    - link "Close Nora Delmar’s panel":
+      - /url: /admin/customers

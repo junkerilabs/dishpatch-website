@@ -1,0 +1,106 @@
+- alert
+- complementary "Admin":
+  - link "Heyord admin home":
+    - /url: /admin
+    - text: heyord
+  - text: Namche Kitchen Downtown
+  - navigation "Sections":
+    - paragraph: Today
+    - link "Dashboard":
+      - /url: /admin
+    - link "Orders":
+      - /url: /admin/orders
+    - paragraph: Menu
+    - link "Menu":
+      - /url: /admin/menu
+    - paragraph: Guests
+    - link "Customers":
+      - /url: /admin/customers
+    - link "Loyalty and promos":
+      - /url: /admin/promos
+    - link "Gift cards":
+      - /url: /admin/gift-cards
+    - link "Reviews":
+      - /url: /admin/reviews
+    - paragraph: Business
+    - link "Reports":
+      - /url: /admin/reports
+    - link "Time sheets":
+      - /url: /admin/time-sheets
+    - link "Payments":
+      - /url: /admin/payments
+    - paragraph: Setup
+    - link "Website":
+      - /url: /admin/website
+    - link "Settings":
+      - /url: /admin/settings
+    - link "Activity log":
+      - /url: /admin/activity
+  - text: Downtown Open now · closes 12:00 AM Pema Lhamo Owner
+  - button "Sign out"
+- banner:
+  - link "View site (opens in a new tab)":
+    - /url: /
+- main:
+  - heading "Settings" [level=1]
+  - paragraph: Downtown
+  - tablist "Settings":
+    - tab "Locations"
+    - tab "Delivery zones"
+    - tab "Printers"
+    - tab "Stations"
+    - tab "Devices"
+    - tab "Floor plan"
+    - tab "Payment methods"
+    - tab "Emails"
+    - tab "Taxes and fees" [selected]
+    - tab "Subscriptions"
+    - tab "Team"
+    - tab "Security"
+  - tabpanel "Taxes and fees":
+    - region "Sales taxes":
+      - heading "Sales taxes" [level=2]
+      - text: Tax rate (%)
+      - textbox "Tax rate (%)": "8.875"
+      - paragraph: $1.78 on a $20.00 order. Tips, fees and delivery aren’t taxed.
+      - button "Save"
+      - status:
+        - paragraph: Saved.
+    - heading "Who pays card fees" [level=2]
+    - paragraph: To change this, contact Heyord support.
+    - paragraph: Guests pay a service fee. The service fee covers the Heyord fee. The card processing fee is taken from your payout.
+    - heading "Heyord fee" [level=2]
+    - table "Heyord fee":
+      - rowgroup:
+        - row "Order subtotal from Fee per order":
+          - columnheader "Order subtotal from"
+          - columnheader "Fee per order"
+      - rowgroup:
+        - row "$0.00 $1.00":
+          - cell "$0.00"
+          - cell "$1.00"
+    - heading "Credit card surcharge notice" [level=2]
+    - paragraph: With “guests pay a service fee and a credit card surcharge”, a guest paying by credit card pays a surcharge of 2.9% on the food total. It may not cover the whole card processing fee, and a debit or prepaid card is never surcharged, so the restaurant pays the processing fee on those in full.
+    - 'table "Example: $40.00 card order"':
+      - rowgroup:
+        - row "Card Guest pays Surcharge Processing fee (est.) You keep":
+          - columnheader "Card"
+          - columnheader "Guest pays"
+          - columnheader "Surcharge"
+          - columnheader "Processing fee (est.)"
+          - columnheader "You keep"
+      - rowgroup:
+        - row "Credit card $42.16 $1.16 (2.9%) $1.52 $39.64":
+          - cell "Credit card"
+          - cell "$42.16"
+          - cell "$1.16 (2.9%)"
+          - cell "$1.52"
+          - cell "$39.64"
+        - row "Debit card $41.00 $0.00 $1.49 $38.51":
+          - cell "Debit card"
+          - cell "$41.00"
+          - cell "$0.00"
+          - cell "$1.49"
+          - cell "$38.51"
+    - button "I have read this and accept it"
+    - text: Accepting doesn’t turn the surcharge on.
