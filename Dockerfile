@@ -13,7 +13,7 @@ COPY . .
 ARG NEXT_PUBLIC_SITE_URL
 RUN NEXT_PUBLIC_SITE_URL="${NEXT_PUBLIC_SITE_URL:?Set it to the address of the site}" npm run build && npm run check:links
 
-FROM nginx:1.30.9-alpine-slim@sha256:2192246648c6f5e77d39051cc572201eca0eb006a4bad0347eeab4768415b682
+FROM nginx:1.31.0-alpine-slim@sha256:241b0d0fe06250e026e7a35a008d022c9a1d3bec19442d65cc33b84d0b5dd64d
 COPY deploy/nginx.conf /etc/nginx/nginx.conf
 COPY --from=build /website/out /usr/share/nginx/html
 USER nginx
