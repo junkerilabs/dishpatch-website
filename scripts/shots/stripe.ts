@@ -233,6 +233,7 @@ export class StripeStandIn {
           )
           .map((refund) => this.refund(refund)),
       );
+    if (route === "GET /v1/payment_method_configurations") return list([]);
     if (route === "GET /v1/application_fees") return list([]);
 
     if (route === "GET /v1/balance") {
