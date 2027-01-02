@@ -14,3 +14,16 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+  # The images in the Dockerfile are pinned by digest, so nothing else brings
+  # their fixes. Node keeps to the version package.json demands: only a new
+  # build of that same version comes.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: node
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
