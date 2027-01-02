@@ -18,14 +18,16 @@ describe("Hero", () => {
     ).toBeInTheDocument();
   });
 
-  it("says the price, no 5% guest fee and keep your POS", async () => {
+  it("says nothing but the headline, one short text and the buttons", async () => {
     const { Hero } = await import("./hero");
-    render(<Hero demoHref={null} />);
+    const { container } = render(<Hero demoHref="/demo" />);
     expect(
-      screen.getByText(
-        "Website, online ordering and rewards from $149 a month for early adopters. No commission. No 5% guest fee. Keep your current POS.",
-      ),
-    ).toBeInTheDocument();
+      [...container.querySelectorAll("h1, p")].map((part) => part.textContent),
+    ).toEqual([
+      "Online ordering on your own website. No commission.",
+      "Book a demoSee pricing",
+      "Heyord builds your restaurant its own website with pickup and delivery ordering, a rewards program, and a live list of orders for the kitchen. Guests pay you directly.",
+    ]);
   });
 
   it("makes Book a demo the main button, with See pricing beside it", async () => {
