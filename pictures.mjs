@@ -13,10 +13,11 @@ try {
   const { default: lighthouse } = await import("lighthouse");
   const { chromium } = await import("@playwright/test");
   const c = await launch({ chromePath: chromium.executablePath(), chromeFlags: ["--headless=new", "--no-sandbox"] });
-  for (const u of ["https://heyord.com/", "https://heyord.com/pricing"]) {
+  for (const u of ["https://heyord.com/", "https://heyord.com/", "https://heyord.com/blog"]) {
     const { lhr } = await lighthouse(u, { port: c.port, output: "json" });
     out.push(u + " " + Object.values(lhr.categories).map((k) => `${k.id}=${Math.round(k.score * 100)}`).join(" "));
     out.push(Object.values(lhr.audits).filter((a) => a.score !== null && a.score < 0.9).map((a) => a.id).join(", "));
+    for (const id of ["deprecations", "errors-in-console", "inspector-issues", "third-party-cookies"]) { const a = lhr.audits[id]; if (a && a.score !== 1) out.push(id + " " + a.score + " " + JSON.stringify(a.details?.items ?? []).slice(0, 1500)); }
   }
   await c.kill();
 } catch (e) { out.push(String(e)); }
