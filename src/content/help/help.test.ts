@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { SHOT_WIDTHS } from "@/lib/image-loader";
 import { articleBy, FIRST_DAY, HELP, searchEntries } from "./index";
+import { PICTURES } from "./pictures";
 import { type HelpArticle, TOPICS } from "./types";
 
 const textsOf = ({ title, answer, needs, parts }: HelpArticle) => [
@@ -71,6 +72,13 @@ describe("the help center's articles", () => {
               existsSync(`public/help-pictures/${picture.file}-${width}.webp`),
               `${picture.file}-${width}`,
             ).toBe(true);
+  });
+
+  it("every picture found its place in an article", () => {
+    const placed = HELP.flatMap(({ parts }) =>
+      parts.flatMap(({ picture }) => (picture ? [picture.file] : [])),
+    );
+    expect(placed.sort()).toEqual(Object.keys(PICTURES).sort());
   });
 
   it("what the search looks through has no asterisks", () => {
