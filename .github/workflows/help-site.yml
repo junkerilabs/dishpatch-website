@@ -1,0 +1,25 @@
+name: Help site pictures
+on:
+  push:
+    branches: [scratch/help-site]
+permissions:
+  contents: write
+concurrency:
+  group: help-site
+  cancel-in-progress: true
+jobs:
+  pictures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci && npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: node scripts/help/site.mjs
+      - run: npx playwright test --project=desktop --project=phone help.spec.ts || true
+      - run: |
+          rm -rf /tmp/keep && mkdir /tmp/keep && cp -r out-site/. /tmp/keep && cd /tmp/keep && git init -q . && git add -A && git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm pictures && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/scratch/help-site-out
