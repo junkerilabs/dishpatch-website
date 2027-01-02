@@ -1,37 +1,24 @@
-import lighthouse from "lighthouse";
-import { chromium } from "playwright";
-import { writeFileSync, mkdirSync } from "node:fs"; mkdirSync("pictures",{recursive:true});
-import { startServer } from "./scripts/serve.ts";
-import { execSync } from "node:child_process";
-import { renameSync, readFileSync } from "node:fs";
-const claims = readFileSync("src/content/claims.ts","utf8");
-renameSync("out","out-plain");
-execSync("npm run build",{env:{...process.env,INLINE:"1",NEXT_PUBLIC_SITE_URL:"https://heyord.com"}});
-renameSync("out","out-inline");
-writeFileSync("src/content/claims.ts", claims.replace("!claim.allowedAtLaunch,","false,"));
-execSync("npm run build",{env:{...process.env,NEXT_PUBLIC_SITE_URL:"https://heyord.com",NEXT_PUBLIC_ALLOW_SEARCH:"true"}});
-renameSync("out","out-search");
-startServer("out-plain", 4322);
-startServer("out-inline", 4324);
-startServer("out-search", 4325);
-const b = await chromium.launch({ args: ["--remote-debugging-port=4323"] });
+import { mkdirSync, writeFileSync } from "node:fs";
+mkdirSync("pictures", { recursive: true });
 const out = [];
-for (const url of ["http://localhost:4322/","http://localhost:4324/","http://localhost:4325/","http://localhost:4322/blog","http://localhost:4324/blog","http://localhost:4325/blog","http://localhost:4325/pricing","http://localhost:4325/privacy"]) {
-  let last;
-  const scores = [];
-  for (let i = 0; i < 3; i++) {
-    const r = await lighthouse(url, { port: 4323, output: "json", logLevel: "error" });
-    last = r.lhr;
-    scores.push(Object.values(last.categories).map((c) => `${c.id}:${Math.round(c.score * 100)}`).join(" ") + ` LCP ${Math.round(last.audits["largest-contentful-paint"].numericValue)} TBT ${Math.round(last.audits["total-blocking-time"].numericValue)}`);
-  }
-  out.push("## " + url, ...scores);
-  for (const c of Object.values(last.categories)) for (const ref of c.auditRefs) {
-    const a = last.audits[ref.id];
-    if (a.score !== null && a.score < 1 && a.scoreDisplayMode !== "informative" && (ref.weight > 0 || ref.group === "insights" || ref.group==="diagnostics"))
-      out.push(`- [${c.id} w${ref.weight}] ${a.id} ${a.score} ${a.displayValue ?? ""} ${JSON.stringify(a.details?.items ?? a.details ?? {}).slice(0, 1800)}`);
-  }
-  out.push("requests " + JSON.stringify((last.audits["network-requests"]?.details?.items ?? []).map((i) => [i.url.replace(/^https?:\/\/[^/]+/, "").slice(0, 90), i.transferSize, i.resourceType, i.priority])));
+for (const p of ["robots.txt", "sitemap.xml", "llms.txt", "", "pricing", "partner-terms"]) {
+  const r = await fetch("https://heyord.com/" + p);
+  const t = await r.text();
+  out.push(`/${p} ${r.status} ${r.headers.get("cf-mitigated") ?? "no challenge"} robots-header=${r.headers.get("x-robots-tag")} noindex=${/noindex/.test(t)} bytes=${t.length}`);
+  if (p === "robots.txt") out.push(t);
 }
-writeFileSync("pictures/lh.txt", out.join("\n"));
-await b.close();
+writeFileSync("pictures/live.txt", out.join("\n"));
+try {
+  const { launch } = await import("chrome-launcher");
+  const { default: lighthouse } = await import("lighthouse");
+  const { chromium } = await import("@playwright/test");
+  const c = await launch({ chromePath: chromium.executablePath(), chromeFlags: ["--headless=new", "--no-sandbox"] });
+  for (const u of ["https://heyord.com/", "https://heyord.com/pricing"]) {
+    const { lhr } = await lighthouse(u, { port: c.port, output: "json" });
+    out.push(u + " " + Object.values(lhr.categories).map((k) => `${k.id}=${Math.round(k.score * 100)}`).join(" "));
+    out.push(Object.values(lhr.audits).filter((a) => a.score !== null && a.score < 0.9).map((a) => a.id).join(", "));
+  }
+  await c.kill();
+} catch (e) { out.push(String(e)); }
+writeFileSync("pictures/live.txt", out.join("\n"));
 process.exit(0);

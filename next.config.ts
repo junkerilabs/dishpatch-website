@@ -15,11 +15,6 @@ const nextConfig: NextConfig = {
     deviceSizes: [720, 828, 1080, 1280, 1900],
     imageSizes: [360],
   },
-  experimental: {
-    // The site's one small style sheet goes into each page, so a phone shows
-    // the page without waiting for a second file.
-    inlineCss: process.env.INLINE === "1",
-  },
   turbopack: {
     rules: {
       "*.css": {

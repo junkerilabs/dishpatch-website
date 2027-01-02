@@ -2,7 +2,7 @@ import { Shot } from "@/components/shot";
 
 const POINTS = [
   "Pickup and delivery, with your own zones, fees and minimums",
-  "Card, Apple Pay or Google Pay, or cash if you allow it",
+  "Card, or cash if you allow it",
   "No account needed. The guest gets a link to follow the order",
   "Promo codes, rewards and tips at checkout",
 ];

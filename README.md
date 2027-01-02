@@ -181,6 +181,12 @@ Two settings, read at build time.
   `robots.txt` turns every crawler away and every page says `noindex`. The
   build refuses this setting when the site's address is missing.
 
+The same setting adds `/llms.txt` (`src/content/llms.ts`), which tells programs
+that answer questions what the site is, and names in `robots.txt` the crawlers
+that find pages for ChatGPT and Claude (`ANSWER_CRAWLERS` in
+`src/content/pages.ts`). When a page's content changes, change its `updated` day
+there too: the sitemap gives it.
+
 `node scripts/make-social-image.ts` draws the social preview image and the
 touch icon again, for when the headline changes.
 

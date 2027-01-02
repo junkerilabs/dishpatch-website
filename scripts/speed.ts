@@ -3,7 +3,7 @@
 // Fails when a page scores under 95 for speed, or under 100 for accessibility or
 // good practice, when its main content takes 2 seconds or more to show, or when
 // a check for search fails. One search check does not count: that search engines
-// are let in, which is a setting of ours (README, "Settings").
+// are let in, which is a setting of ours (README, "Launch settings").
 //
 // Each page is measured three times and the middle result counts, which is
 // how Lighthouse's own guide says to settle the run-to-run difference.
