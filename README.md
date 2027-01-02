@@ -93,14 +93,14 @@ ours, so nothing there can break but the files. Cloudflare builds it from
 
 In Cloudflare, Workers & Pages, Create, Import a repository:
 
-| Setting                   | Value                                                   |
-| ------------------------- | ------------------------------------------------------- |
-| Repository                | `junkerilabs/dishpatch-website`                         |
-| Project name              | `heyord-website`                                        |
-| Production branch         | `main`                                                  |
+| Setting                   | Value                                                                                 |
+| ------------------------- | ------------------------------------------------------------------------------------- |
+| Repository                | `junkerilabs/dishpatch-website`                                                       |
+| Project name              | `heyord-website`                                                                      |
+| Production branch         | `main`                                                                                |
 | Build command             | `NEXT_PUBLIC_SITE_URL=https://heyord.com NEXT_PUBLIC_ALLOW_SEARCH=true npm run build` |
-| Deploy command            | `npx wrangler@4.177.0 deploy`                           |
-| Builds for other branches | off                                                     |
+| Deploy command            | `npx wrangler@4.177.0 deploy`                                                         |
+| Builds for other branches | off                                                                                   |
 
 The first deploy puts the site on `heyord.com` and `www.heyord.com` and makes
 both DNS records and certificates: the two names must not have a record yet.

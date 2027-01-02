@@ -103,7 +103,7 @@ test.describe("home: opening and ordering", () => {
   });
 });
 
-test("the price, Book a demo and See pricing show without scrolling", async ({
+test("the headline, Book a demo and See pricing show without scrolling", async ({
   page,
   isMobile,
 }) => {
@@ -111,9 +111,7 @@ test("the price, Book a demo and See pricing show without scrolling", async ({
   await page.goto("/");
   const main = page.getByRole("main");
   for (const part of [
-    main
-      .getByText("from $149 a month for early adopters", { exact: false })
-      .first(),
+    main.getByRole("heading", { level: 1 }),
     main.getByRole("link", { name: "Book a demo" }).first(),
     main.getByRole("link", { name: "See pricing" }).first(),
   ])
