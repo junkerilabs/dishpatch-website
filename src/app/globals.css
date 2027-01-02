@@ -119,6 +119,12 @@
     padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem)
       clamp(2rem, 5vw, 4.5rem) var(--hero-left);
   }
+  /* Tall enough that the bar at the bottom of a phone waits for the next part. */
+  @media (max-width: 700px) {
+    .hero-text {
+      padding-block: 2.75rem;
+    }
+  }
   @media (min-width: 701px) {
     .hero {
       grid-template-columns: max(48%, calc(var(--hero-left) + 35rem)) minmax(
