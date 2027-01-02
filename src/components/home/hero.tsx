@@ -6,13 +6,6 @@ import {
   PRICING_HREF,
   SITE_NAME,
 } from "@/content/site";
-import {
-  COMPETITOR,
-  LATER_MONTHLY_CENTS,
-  PLAN_CENTS,
-  percent,
-  price,
-} from "@/lib/pricing";
 
 /**
  * The opening: what Dishpatch is, the one call to action, and a cook at work in
@@ -37,14 +30,8 @@ export function Hero({
           Online ordering on your own website.{" "}
           <span className="block">No commission.</span>
         </h1>
-        <p className="mt-[1.125rem] max-w-[29em] text-[clamp(1.0625rem,1.5vw,1.1875rem)] font-bold">
-          Website, online ordering and rewards from {price(PLAN_CENTS.monthly)}{" "}
-          a month{LATER_MONTHLY_CENTS !== null && " for early adopters"}. No
-          commission. No {percent(COMPETITOR.guestPercent)} guest fee. Keep your
-          current POS.
-        </p>
         {(demoHref || sampleHref || pricingHref) && (
-          <p className="mt-5 flex flex-wrap gap-2">
+          <p className="mt-7 flex flex-wrap gap-2">
             {demoHref && (
               <ButtonLink href={demoHref} variant="primary" size="lg">
                 Book a demo

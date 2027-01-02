@@ -195,7 +195,6 @@ export const CLAIMS: Claim[] = [
       "Open orders from every location, new ones first, in a browser or on a tablet by the pass.",
       "Every open order in one list, from new to out for delivery, in a browser or on a tablet.",
       "Do I have to change my point of sale?",
-      "Keep your current POS.",
       "Keep the POS you already have: there is nothing to rip out or replace.",
       "Orders arrive in a browser or on a tablet, and a ticket can print in the kitchen.",
     ],
@@ -413,8 +412,6 @@ export const CLAIMS: Claim[] = [
           ]
         : []),
       "Start with no monthly fee.",
-      "Website, online ordering and rewards from $# a month for early adopters.",
-      "No #% guest fee.",
       "Nothing to pay each month, and no contract.",
       "You pay the set-up once.",
       "Your guest pays a $# service fee on a card order",
