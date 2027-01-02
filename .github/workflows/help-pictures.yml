@@ -41,7 +41,7 @@ jobs:
           for i in $(seq 1 1200); do grep -qE "Ready\. The sites|STOPPED|could not|See /" up.log && break; sleep 1; done
           tail -30 up.log
           mkdir -p out-help; cp up.log out-help/; cp .shots/*.log out-help/ 2>/dev/null || true
-          grep -q "Ready" up.log && { node scripts/help/look.mjs 2>&1 | tee out-help/look.log; node scripts/help/walk.mjs 2>&1 | tee out-help/walk.log; } || true
+          grep -q "Ready" up.log && { node scripts/help/walk2.mjs 2>&1 | tee out-help/walk2.log; } || true
       - name: Keep what was seen
         if: always()
         working-directory: dishpatch-website
