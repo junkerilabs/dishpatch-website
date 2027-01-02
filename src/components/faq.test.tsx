@@ -50,6 +50,13 @@ describe("Faq", () => {
     ]);
   });
 
+  it("leaves the questions closed when the address cannot be read", () => {
+    window.location.hash = "#50%";
+    const { container } = render(<Faq items={items} />);
+    for (const question of container.querySelectorAll("details"))
+      expect(question.open).toBe(false);
+  });
+
   it("opens the question the address points at, on load and when the address changes", () => {
     window.location.hash = "#faq-two";
     const { container } = render(<Faq items={items} />);

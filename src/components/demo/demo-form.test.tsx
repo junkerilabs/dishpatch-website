@@ -83,6 +83,20 @@ afterEach(() => {
 });
 
 describe("DemoForm: the fields", () => {
+  it("takes no more than a sensible length in each box", async () => {
+    setup();
+    for (const [label, most] of [
+      ["Your name", 100],
+      ["Restaurant name", 150],
+      ["Email", 254],
+      [MOBILE, 40],
+    ] as const)
+      expect(await screen.findByLabelText(label)).toHaveAttribute(
+        "maxlength",
+        String(most),
+      );
+  });
+
   it("asks only for name, restaurant, email, a mobile number if they like, and how they take orders today", async () => {
     setup();
     expect(screen.getByLabelText("Your name")).toHaveAttribute(

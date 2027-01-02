@@ -16,7 +16,28 @@ const text = (value: string) =>
     .replace(/\\/g, "\\\\")
     .replace(/;/g, "\\;")
     .replace(/,/g, "\\,")
-    .replace(/\n/g, "\\n");
+    .replace(/\r\n?|\n/g, "\\n");
+
+/**
+ * Splits a line longer than the 75 bytes a calendar may expect (RFC 5545,
+ * 3.1). Each further part starts with a space, and no character is cut in two.
+ */
+function fold(line: string): string {
+  const parts: string[] = [];
+  let part = "";
+  let bytes = 0;
+  for (const character of line) {
+    const size = new TextEncoder().encode(character).length;
+    if (bytes + size > 75) {
+      parts.push(part);
+      part = " ";
+      bytes = 1;
+    }
+    part += character;
+    bytes += size;
+  }
+  return [...parts, part].join("\r\n");
+}
 
 export type CalendarEvent = {
   /** The instant the call starts, as an ISO string. */
@@ -54,7 +75,9 @@ export function calendarFile({
     "END:VEVENT",
     "END:VCALENDAR",
     "",
-  ].join("\r\n");
+  ]
+    .map(fold)
+    .join("\r\n");
 }
 
 /** The file as an address a download link can point at. */

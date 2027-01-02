@@ -107,11 +107,36 @@ describe("the calculator", () => {
     );
   });
 
-  it("reads an empty or silly number as the nearest sensible one", () => {
-    expect(typedNumber("", 0, 20000)).toBe(0);
-    expect(typedNumber("-5", 0, 20000)).toBe(0);
-    expect(typedNumber("1e9", 0, 20000)).toBe(20000);
-    expect(typedNumber("38.5", 1, 500)).toBe(38.5);
+  it("reads a silly number as the nearest sensible one, and an empty box as the last number", () => {
+    expect(typedNumber("", 0, 20000, 300)).toBe(300);
+    expect(typedNumber("-5", 0, 20000, 300)).toBe(0);
+    expect(typedNumber("1e9", 0, 20000, 300)).toBe(20000);
+    expect(typedNumber("38.5", 1, 500, 300)).toBe(38.5);
+  });
+
+  it("counts on with the last number while a box is empty, and shows it again after", async () => {
+    const user = userEvent.setup();
+    render(<Comparison />);
+    const status = screen.getByRole("status");
+    const order = screen.getByLabelText("Average order ($)");
+    const before = status.textContent;
+    await user.clear(order);
+    expect(order).toHaveValue(null);
+    expect(status).toHaveTextContent(before ?? "");
+    await user.tab();
+    expect(order).not.toHaveValue(null);
+    expect(status).toHaveTextContent(before ?? "");
+  });
+
+  it("shows the number it counts with after one outside the limits", async () => {
+    const user = userEvent.setup();
+    render(<Comparison />);
+    const order = screen.getByLabelText("Average order ($)");
+    await user.clear(order);
+    await user.type(order, "0");
+    await user.tab();
+    expect(order).toHaveValue(1);
+    expect(screen.getByRole("status")).toHaveTextContent("a $1 order");
   });
 
   it("names no marketplace and no competitor, and says when the competitor's price was read", () => {

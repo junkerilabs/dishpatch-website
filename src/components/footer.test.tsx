@@ -1,11 +1,32 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { renderToString } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { CONTACT_EMAIL, SITE_NAME, TAGLINE } from "@/content/site";
 import { Footer } from "./footer";
 
+afterEach(() => {
+  vi.useRealTimers();
+});
+
 describe("Footer", () => {
+  it("shows the year of the visit on a page built the year before", () => {
+    vi.useFakeTimers({ now: new Date("2026-12-31T12:00:00Z") });
+    const page = document.createElement("div");
+    page.innerHTML = renderToString(<Footer links={[]} />);
+    document.body.append(page);
+    expect(page).toHaveTextContent(`© 2026 ${SITE_NAME}`);
+
+    vi.setSystemTime(new Date("2027-01-02T12:00:00Z"));
+    render(<Footer links={[]} year={2026} />, {
+      container: page,
+      hydrate: true,
+    });
+    expect(page).toHaveTextContent(`© 2027 ${SITE_NAME}`);
+  });
+
   it("says what the platform is and shows the year", () => {
-    render(<Footer links={[]} year={2026} />);
+    vi.useFakeTimers({ now: new Date("2026-06-01T12:00:00Z") });
+    render(<Footer links={[]} />);
     expect(screen.getByText(TAGLINE)).toBeInTheDocument();
     expect(screen.getByText(`© 2026 ${SITE_NAME}`)).toBeInTheDocument();
   });

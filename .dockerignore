@@ -12,4 +12,7 @@ e2e
 deploy/*
 !deploy/nginx.conf
 *.tsbuildinfo
-.env*
+# Keys and settings, wherever they lie: none belongs in an image.
+**/.env*
+**/*.pem
+**/*.key

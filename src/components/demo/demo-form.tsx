@@ -21,13 +21,23 @@ import {
   submitBooking,
 } from "@/lib/booking";
 
+/** The most characters each box takes. An email address has at most 254. */
+const MOST = { name: 100, restaurant: 150, email: 254, mobile: 40 } as const;
+
 const schema = z.object({
-  name: z.string().trim().min(1, "Enter your name."),
-  restaurant: z.string().trim().min(1, "Enter your restaurant’s name."),
-  email: z.email("Enter an email address, like name@example.com."),
+  name: z.string().trim().min(1, "Enter your name.").max(MOST.name),
+  restaurant: z
+    .string()
+    .trim()
+    .min(1, "Enter your restaurant’s name.")
+    .max(MOST.restaurant),
+  email: z
+    .email("Enter an email address, like name@example.com.")
+    .max(MOST.email),
   mobile: z
     .string()
     .trim()
+    .max(MOST.mobile)
     .refine(
       (value) =>
         value === "" ||
@@ -151,6 +161,7 @@ export function DemoForm({
         className="in"
         type={type}
         autoComplete={autoComplete}
+        maxLength={MOST[name]}
         {...register(name)}
         {...field(name)}
       />

@@ -11,7 +11,7 @@ COPY . .
 # lets search engines in (NEXT_PUBLIC_ALLOW_SEARCH) is left out on purpose: an
 # image built here always tells them to stay away.
 ARG NEXT_PUBLIC_SITE_URL
-RUN NEXT_PUBLIC_SITE_URL="$NEXT_PUBLIC_SITE_URL" npm run build && npm run check:links
+RUN NEXT_PUBLIC_SITE_URL="${NEXT_PUBLIC_SITE_URL:?Set it to the address of the site}" npm run build && npm run check:links
 
 FROM nginx:1.30.9-alpine-slim@sha256:2192246648c6f5e77d39051cc572201eca0eb006a4bad0347eeab4768415b682
 COPY deploy/nginx.conf /etc/nginx/nginx.conf

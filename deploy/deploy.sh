@@ -26,7 +26,14 @@ if [ "${1:-}" = "rollback" ]; then
   [ -n "$previous" ] || { echo "There is no previous image to go back to." >&2; exit 1; }
   set_setting WEBSITE_IMAGE "$previous"
   set_setting WEBSITE_PREVIOUS_IMAGE "$current"
-  start
+  if ! start; then
+    echo "$previous did not come up either. Going back to $current." >&2
+    set_setting WEBSITE_IMAGE "$current"
+    set_setting WEBSITE_PREVIOUS_IMAGE "$previous"
+    start
+    echo "$(date -u +%FT%TZ) failed rollback to $previous, back to $current" >> deploys.log
+    exit 1
+  fi
   echo "$(date -u +%FT%TZ) rollback to $previous" >> deploys.log
   echo "Back on $previous"
   exit 0
@@ -36,8 +43,12 @@ url="$(setting WEBSITE_URL)"
 case "$url" in
   "" | *replace-with*) echo "Set WEBSITE_URL in deploy/.env first." >&2; exit 1 ;;
 esac
-[ -z "$(git status --porcelain --untracked-files=no)" ] || {
-  echo "The checkout has changes. Deploy a clean commit." >&2; exit 1; }
+# Files git does not know count too: the build copies the whole checkout.
+[ -z "$(git status --porcelain)" ] || {
+  echo "The checkout has changes or extra files. Deploy a clean commit." >&2
+  git status --short >&2
+  exit 1
+}
 image="dishpatch-website:$(git rev-parse --short=12 HEAD)"
 docker build --pull=false --build-arg NEXT_PUBLIC_SITE_URL="$url" -t "$image" ..
 if [ "$image" != "$current" ]; then

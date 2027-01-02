@@ -1,5 +1,12 @@
 # Read by Cloudflare, which serves the built pages. The same headers as deploy/nginx.conf.
+# The policy lets a page load its own files and nothing else. Next.js writes its
+# page data as inline scripts, so those are allowed. The two cloudflareinsights
+# addresses are Cloudflare's own visitor counter, which it adds by itself when
+# it is on. Anything new from another site, such as a Google or Facebook tag,
+# has to be added here first.
 /*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

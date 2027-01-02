@@ -9,6 +9,7 @@ import {
   TAGLINE,
 } from "@/content/site";
 import { Logo } from "./logo";
+import { ThisYear } from "./this-year";
 
 /**
  * The footer. It links only to pages that exist. Under the line are the pages
@@ -58,7 +59,7 @@ export function Footer({
         </div>
         <div className="mt-7 flex flex-wrap items-center gap-x-6 border-t border-line pt-3 text-[0.875rem] text-mut">
           <p className="py-2">
-            © {year} {SITE_NAME}
+            © <ThisYear built={year} /> {SITE_NAME}
           </p>
           <nav aria-label="Terms">
             <ul className="flex list-none flex-wrap gap-x-6 p-0">

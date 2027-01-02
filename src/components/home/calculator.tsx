@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { type ChangeEvent, useId, useState } from "react";
 import { Pick } from "@/components/switcher";
 import { SITE_NAME } from "@/content/site";
 import {
@@ -26,11 +26,46 @@ import {
 const MOST_ORDERS = 20000;
 const LARGEST_ORDER = 1000;
 
-/** A typed number, kept between two limits. An empty or unreadable box counts as the lower one. */
-export function typedNumber(text: string, low: number, high: number): number {
+/** A typed number, kept between two limits. An empty or unreadable box counts as `last`. */
+export function typedNumber(
+  text: string,
+  low: number,
+  high: number,
+  last: number,
+): number {
   const value = Number.parseFloat(text);
-  return Number.isFinite(value) ? Math.min(high, Math.max(low, value)) : low;
+  return Number.isFinite(value) ? Math.min(high, Math.max(low, value)) : last;
 }
+
+/**
+ * A number box and the number it stands for. While the box is empty the sums
+ * keep the last number typed, and leaving the box writes the number in use back
+ * into it, so what is shown is always what is counted.
+ */
+function useTypedNumber(
+  start: number,
+  low: number,
+  high: number,
+  round: (value: number) => number,
+) {
+  const [text, setText] = useState(String(start));
+  const [value, setValue] = useState(start);
+  return {
+    value,
+    box: {
+      value: text,
+      onChange: (event: ChangeEvent<HTMLInputElement>) => {
+        setText(event.target.value);
+        setValue((last) =>
+          round(typedNumber(event.target.value, low, high, last)),
+        );
+      },
+      onBlur: () => setText(String(value)),
+    },
+  };
+}
+
+const toCents = (dollars: number) => Math.round(dollars * 100) / 100;
 
 const TITLES: Record<MonthColumn["id"], { title: string; about: string }> = {
   monthly: {
@@ -135,9 +170,17 @@ export function monthVerdict(month: Month): string {
  */
 export function Calculator() {
   const id = useId();
-  const [ordersText, setOrdersText] = useState(String(DEFAULT_MONTH.orders));
-  const [orderText, setOrderText] = useState(
-    String(DEFAULT_MONTH.orderCents / 100),
+  const orders = useTypedNumber(
+    DEFAULT_MONTH.orders,
+    0,
+    MOST_ORDERS,
+    Math.round,
+  );
+  const order = useTypedNumber(
+    DEFAULT_MONTH.orderCents / 100,
+    1,
+    LARGEST_ORDER,
+    toCents,
   );
   const [commission, setCommission] = useState<number>(
     DEFAULT_COMMISSION_PERCENT,
@@ -145,8 +188,8 @@ export function Calculator() {
   const [ads, setAds] = useState<number>(DEFAULT_ADS_PERCENT);
 
   const month: Month = {
-    orders: Math.round(typedNumber(ordersText, 0, MOST_ORDERS)),
-    orderCents: Math.round(typedNumber(orderText, 1, LARGEST_ORDER) * 100),
+    orders: orders.value,
+    orderCents: Math.round(order.value * 100),
     commissionPercent: commission,
     adsPercent: ads,
   };
@@ -168,8 +211,7 @@ export function Calculator() {
             min={0}
             max={MOST_ORDERS}
             step={1}
-            value={ordersText}
-            onChange={(event) => setOrdersText(event.target.value)}
+            {...orders.box}
           />
         </div>
         <div className="lb md:w-[10.625rem]">
@@ -182,8 +224,7 @@ export function Calculator() {
             min={1}
             max={LARGEST_ORDER}
             step="any"
-            value={orderText}
-            onChange={(event) => setOrderText(event.target.value)}
+            {...order.box}
           />
         </div>
         <div
