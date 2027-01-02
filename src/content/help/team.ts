@@ -370,7 +370,7 @@ export const TEAM: HelpArticle[] = [
         heading: "Good to know",
         points: [
           "You can't delete a person, because their sales and hours are kept.",
-          "If they come back, open them again and press **Reactivate team member** or **Reactivate account**. The same PIN and locations work again.",
+          "If they come back, open them again, press **Reactivate team member** or **Reactivate account**, and confirm. The same PIN and locations work again.",
           "Managers can't deactivate an owner, and only an owner can reactivate a manager.",
           "If the person also works at a location you don't manage, an owner has to do it.",
           "You can't deactivate yourself or the last active owner.",

@@ -86,6 +86,7 @@ export const POS_SETUP: HelpArticle[] = [
         points: [
           "**Wrong or expired code**: create a new code. Each one works once.",
           "**This code is for a POS** or **a KDS**: the code has the wrong device type. Create one for the right type.",
+          "**Device code not created**: the POS or KDS isn't turned on for this location. Contact {name} support.",
           "**Device limit reached**: forget a device you no longer use, or contact {name} support for more. **Devices** shows how many you have.",
           "If it asks for the restaurant's web address, type the one shown under the code.",
         ],
