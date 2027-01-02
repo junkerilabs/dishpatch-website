@@ -32,8 +32,8 @@ export const ADMIN_SCREENS = [
  */
 export function AdminScreens() {
   return (
-    <Switcher className="hidden flex-wrap items-center gap-[clamp(24px,4.8vw,64px)] md:flex">
-      <div className="min-w-0 flex-[1.3_1_420px]">
+    <Switcher className="hidden flex-wrap items-center gap-[clamp(1.5rem,4.8vw,4rem)] md:flex">
+      <div className="min-w-0 flex-[1.3_1_26.25rem]">
         {ADMIN_SCREENS.map((screen, index) => (
           <Panel key={screen.name} a={index}>
             <Shot
@@ -41,12 +41,12 @@ export function AdminScreens() {
               alt={screen.alt}
               width={1280}
               height={screen.height}
-              sizes="(min-width: 1280px) 620px, 50vw"
+              sizes="(min-width: 1600px) 41vw, (min-width: 1280px) 620px, 50vw"
             />
           </Panel>
         ))}
       </div>
-      <div className="min-w-0 flex-[1_1_360px]">
+      <div className="min-w-0 flex-[1_1_22.5rem]">
         <h2 className="d h2">Menu, reports and payments in the same admin</h2>
         <p className="lead mt-3 max-w-[32em]">
           One sign-in for the owner, the manager and the kitchen.
@@ -60,7 +60,7 @@ export function AdminScreens() {
         </div>
         {ADMIN_SCREENS.map((screen, index) => (
           <Panel key={screen.name} a={index}>
-            <p className="mt-[18px] max-w-[32em] border-t border-line pt-4">
+            <p className="mt-[1.125rem] max-w-[32em] border-t border-line pt-4">
               {screen.text}
             </p>
           </Panel>

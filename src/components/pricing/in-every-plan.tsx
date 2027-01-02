@@ -4,7 +4,7 @@ import { Included } from "@/components/included";
 export function InEveryPlan() {
   return (
     <section className="wrap sec" aria-labelledby="every-plan-heading">
-      <div className="mb-[clamp(20px,3vw,36px)]">
+      <div className="mb-[clamp(1.25rem,3vw,2.25rem)]">
         <h2 id="every-plan-heading" className="d h2">
           In every plan
         </h2>

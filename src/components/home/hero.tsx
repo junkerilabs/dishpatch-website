@@ -37,7 +37,7 @@ export function Hero({
           Online ordering on your own website.{" "}
           <span className="block">No commission.</span>
         </h1>
-        <p className="mt-[18px] max-w-[29em] text-[clamp(17px,1.5vw,19px)] font-bold">
+        <p className="mt-[1.125rem] max-w-[29em] text-[clamp(1.0625rem,1.5vw,1.1875rem)] font-bold">
           Website, online ordering and rewards from {price(PLAN_CENTS.monthly)}{" "}
           a month{LATER_MONTHLY_CENTS !== null && " for early adopters"}. No
           commission. No {percent(COMPETITOR.guestPercent)} guest fee. Keep your
@@ -63,9 +63,9 @@ export function Hero({
           </p>
         )}
         <p className="lead mt-5 max-w-[31em]">
-          {SITE_NAME} builds an independent restaurant its own website with
-          pickup and delivery ordering, a rewards program, and a live list of
-          orders for the kitchen. Guests pay you directly.
+          {SITE_NAME} builds your restaurant its own website with pickup and
+          delivery ordering, a rewards program, and a live list of orders for
+          the kitchen. Guests pay you directly.
         </p>
       </div>
       <div className="relative min-w-0 max-md:aspect-[5/4]">
@@ -74,7 +74,7 @@ export function Hero({
           alt="A cook laughs as flames rise from the pan in a restaurant kitchen."
           width={1280}
           height={1024}
-          sizes="(min-width: 701px) 52vw, 100vw"
+          sizes="(min-width: 1024px) 72vw, (min-width: 701px) 52vw, (min-width: 427px) 96vw, 100vw"
           preload
           fetchPriority="high"
           loading="eager"

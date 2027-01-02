@@ -3,20 +3,24 @@ import { ARTICLES, articlePath } from "../src/content/articles.ts";
 import { SITE_NAME, SOCIAL_IMAGE_ALT } from "../src/content/site.ts";
 
 const PAGES = [
-  ["/", new RegExp(`^${SITE_NAME}: online ordering on your own website`)],
-  ["/pricing", `Pricing · ${SITE_NAME}`],
-  ["/demo", `Book a demo · ${SITE_NAME}`],
+  ["/", `Online ordering on your own website, no commission · ${SITE_NAME}`],
+  ["/pricing", `Restaurant online ordering prices · ${SITE_NAME}`],
+  ["/demo", `Book a demo of restaurant online ordering · ${SITE_NAME}`],
   ["/demo/booked", `Demo booked · ${SITE_NAME}`],
   [
     "/commission-calculator",
     `Delivery app commission calculator for restaurants · ${SITE_NAME}`,
   ],
-  ["/blog", `Blog for restaurant owners · ${SITE_NAME}`],
-  ["/about", `About ${SITE_NAME}`],
+  ["/blog", `Guides for restaurant owners · ${SITE_NAME}`],
+  ["/about", `About ${SITE_NAME}, online ordering for restaurants`],
   ["/contact", `Contact ${SITE_NAME}`],
+  ["/privacy", `Privacy Policy · ${SITE_NAME}`],
+  ["/terms", `Terms and Conditions · ${SITE_NAME}`],
+  ["/partner-terms", `Partner Terms and Conditions · ${SITE_NAME}`],
+  // A long title goes without the name, so the start is what counts.
   ...Object.values(ARTICLES).map(
     (article) =>
-      [articlePath(article), `${article.title} · ${SITE_NAME}`] as const,
+      [articlePath(article), new RegExp(`^${article.title}`)] as const,
   ),
 ] as const;
 
@@ -119,6 +123,8 @@ test("until launch, search engines are told to stay out", async ({
 }) => {
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toMatch(/User-Agent: \*\s+Disallow: \/\s*$/i);
+  // The file for programs that answer questions comes with the same switch.
+  expect((await request.get("/llms.txt")).status()).toBe(404);
   for (const [path] of PAGES) {
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(

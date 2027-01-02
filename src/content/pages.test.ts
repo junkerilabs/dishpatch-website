@@ -6,10 +6,12 @@ import { ARTICLES, articlePath } from "./articles";
 import {
   articleMetadata,
   baseMetadata,
+  DESCRIPTION_LIMIT,
   PAGES,
   pageMetadata,
   robotsRules,
   sitemapEntries,
+  TITLE_LIMIT,
 } from "./pages";
 import { searchAllowed, siteUrl } from "./site-settings";
 
@@ -32,9 +34,9 @@ describe("each page's title and description", () => {
   it("titles carry the name and descriptions fit a search result", () => {
     for (const page of Object.values(PAGES)) {
       expect(page.title).toContain(`${SITE_NAME}`);
-      expect(page.title.length).toBeLessThanOrEqual(70);
+      expect(page.title.length).toBeLessThanOrEqual(TITLE_LIMIT);
       expect(page.description.length).toBeGreaterThan(40);
-      expect(page.description.length).toBeLessThanOrEqual(200);
+      expect(page.description.length).toBeLessThanOrEqual(DESCRIPTION_LIMIT);
     }
   });
 
@@ -87,6 +89,16 @@ describe("articles", () => {
     }
   });
 
+  it("their tags fit a search result too", () => {
+    for (const id of Object.keys(ARTICLES) as (keyof typeof ARTICLES)[]) {
+      const { title, description } = articleMetadata(id, BEFORE_LAUNCH);
+      const { absolute } = title as { absolute: string };
+      expect(absolute).toContain(ARTICLES[id].title);
+      expect(absolute.length).toBeLessThanOrEqual(TITLE_LIMIT);
+      expect(description?.length).toBeLessThanOrEqual(DESCRIPTION_LIMIT);
+    }
+  });
+
   it("their tags say they are articles, with their days", () => {
     const metadata = articleMetadata("commission", BEFORE_LAUNCH);
     expect(metadata.openGraph).toMatchObject({
@@ -123,6 +135,9 @@ describe("the site's address comes from one setting", () => {
       "https://www.example.com/blog",
       "https://www.example.com/about",
       "https://www.example.com/contact",
+      "https://www.example.com/privacy",
+      "https://www.example.com/terms",
+      "https://www.example.com/partner-terms",
       "https://www.example.com/blog/delivery-app-commission-cost",
       "https://www.example.com/blog/take-orders-on-your-own-website",
       "https://www.example.com/blog/phone-orders-with-fewer-mistakes",
@@ -136,6 +151,16 @@ describe("the site's address comes from one setting", () => {
     expect(() =>
       siteUrl({ NEXT_PUBLIC_SITE_URL: "http://www.example.com" }),
     ).toThrow("https://");
+  });
+});
+
+describe("the sitemap's days", () => {
+  it("gives each page the day it last changed, and none that is still to come", () => {
+    const tomorrow = new Date(Date.now() + 86_400_000).toISOString();
+    for (const { url, lastModified } of sitemapEntries(LIVE)) {
+      expect(lastModified, url).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(String(lastModified) < tomorrow, url).toBe(true);
+    }
   });
 });
 
@@ -164,11 +189,20 @@ describe("search engines stay out until launch", () => {
 
   it("one setting lets them in to every page but the booked page", () => {
     expect(searchAllowed(LIVE)).toBe(true);
-    expect(robotsRules(LIVE).rules).toEqual({
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/demo/booked"],
-    });
+    const rule = { allow: "/", disallow: ["/demo/booked"] };
+    expect(robotsRules(LIVE).rules).toEqual([
+      { userAgent: "*", ...rule },
+      // The crawlers that answer questions in ChatGPT and Claude, by name.
+      {
+        userAgent: [
+          "OAI-SearchBot",
+          "ChatGPT-User",
+          "Claude-SearchBot",
+          "Claude-User",
+        ],
+        ...rule,
+      },
+    ]);
     for (const id of ["home", "pricing", "demo"] as const)
       expect(pageMetadata(id, LIVE).robots).toEqual({
         index: true,
@@ -198,6 +232,9 @@ describe("search engines stay out until launch", () => {
         "/blog",
         "/about",
         "/contact",
+        "/privacy",
+        "/terms",
+        "/partner-terms",
         "/blog/delivery-app-commission-cost",
         "/blog/take-orders-on-your-own-website",
         "/blog/phone-orders-with-fewer-mistakes",

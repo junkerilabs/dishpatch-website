@@ -20,30 +20,39 @@ type PageInfo = {
   /** The full title, as a browser tab and a search result show it. */
   title: string;
   description: string;
+  /** The day its content last changed, as 2027-01-31. The sitemap gives it. */
+  updated: string;
   /** False for a page that should never be in search results or the sitemap. */
   listed: boolean;
   /** True when scripts/make-social-image.ts draws a picture beside the page. */
   ownPicture?: boolean;
 };
 
+/** A search result shows about this many characters, and cuts the rest. */
+export const TITLE_LIMIT = 60;
+export const DESCRIPTION_LIMIT = 160;
+
 /** Each page's own title and description. No claim here that the page does not make. */
 export const PAGES = {
   home: {
     path: "/",
-    title: `${SITE_NAME}: online ordering on your own website, with no commission`,
-    description: `${SITE_NAME} builds an independent restaurant its own website with pickup and delivery ordering, a rewards program and a live list of orders for the kitchen. No commission on food.`,
+    title: `Online ordering on your own website, no commission · ${SITE_NAME}`,
+    description: `${SITE_NAME} gives your restaurant its own website with pickup and delivery ordering, rewards and live kitchen orders. No commission on food.`,
+    updated: "2027-01-01",
     listed: true,
   },
   pricing: {
     path: "/pricing",
-    title: `Pricing · ${SITE_NAME}`,
+    title: `Restaurant online ordering prices · ${SITE_NAME}`,
     description: `Start with no monthly fee and ${usd(ORDER_FEE_CENTS)} per card order, paid by the guest. Or pay a flat ${price(PLAN_CENTS.monthly)} a month${LATER_MONTHLY_CENTS === null ? "" : " as an early adopter"}${OFFER_ANNUAL ? `, or ${price(PLAN_CENTS.annual)} a month paid yearly` : ""}.`,
+    updated: "2027-01-01",
     listed: true,
   },
   demo: {
     path: "/demo",
-    title: `Book a demo · ${SITE_NAME}`,
+    title: `Book a demo of restaurant online ordering · ${SITE_NAME}`,
     description: `A ${CALL_MINUTES}-minute video call with someone who knows the product: a restaurant’s site, an order from checkout to the kitchen ticket, and the admin.`,
+    updated: "2027-01-01",
     listed: true,
   },
   calculator: {
@@ -51,21 +60,24 @@ export const PAGES = {
     title: `Delivery app commission calculator for restaurants · ${SITE_NAME}`,
     description:
       "Type in your orders, your average order and your commission, and see what a month costs on a delivery app and on your own ordering website.",
+    updated: "2027-01-01",
     listed: true,
     ownPicture: true,
   },
   blog: {
     path: "/blog",
-    title: `Blog for restaurant owners · ${SITE_NAME}`,
+    title: `Guides for restaurant owners · ${SITE_NAME}`,
     description:
-      "Short guides for independent restaurants: what delivery apps cost, taking orders on your own website, and phone orders with fewer mistakes.",
+      "Short guides for restaurant owners: what delivery apps cost, taking orders on your own website, and phone orders with fewer mistakes.",
+    updated: "2027-01-01",
     listed: true,
     ownPicture: true,
   },
   about: {
     path: "/about",
-    title: `About ${SITE_NAME}`,
-    description: `What ${SITE_NAME} is, who it is for and what it is not: websites with online ordering for independent restaurants, with no commission on food.`,
+    title: `About ${SITE_NAME}, online ordering for restaurants`,
+    description: `What ${SITE_NAME} is, who it is for and what it is not: websites with online ordering for restaurants, with no commission on food.`,
+    updated: "2027-01-01",
     listed: true,
     ownPicture: true,
   },
@@ -73,12 +85,35 @@ export const PAGES = {
     path: "/contact",
     title: `Contact ${SITE_NAME}`,
     description: `How to reach ${SITE_NAME}: one email address for a demo, prices, starting out and help with your restaurant’s site.`,
+    updated: "2027-01-01",
+    listed: true,
+  },
+  privacy: {
+    path: "/privacy",
+    title: `Privacy Policy · ${SITE_NAME}`,
+    description: `What ${SITE_NAME} learns about visitors to this website, the cookies in use, and how to ask about your details.`,
+    updated: "2027-01-01",
+    listed: true,
+  },
+  terms: {
+    path: "/terms",
+    title: `Terms and Conditions · ${SITE_NAME}`,
+    description: `The terms for using the ${SITE_NAME} website: prices, examples, articles and who owns what.`,
+    updated: "2027-01-01",
+    listed: true,
+  },
+  partnerTerms: {
+    path: "/partner-terms",
+    title: `Partner Terms and Conditions · ${SITE_NAME}`,
+    description: `The terms for restaurants that use ${SITE_NAME}: plans and fees, card payments, duties on both sides, and ending the agreement.`,
+    updated: "2027-01-01",
     listed: true,
   },
   booked: {
     path: "/demo/booked",
     title: `Demo booked · ${SITE_NAME}`,
     description: `The day and time of your ${SITE_NAME} demo call.`,
+    updated: "2027-01-01",
     listed: false,
   },
 } as const satisfies Record<string, PageInfo>;
@@ -95,11 +130,14 @@ export function articleMetadata(
   env: Env = process.env,
 ): Metadata {
   const article = ARTICLES[id];
+  // The name goes where there is room for it: a search result cuts a long title.
+  const named = `${article.title} · ${SITE_NAME}`;
   const metadata = metadataFor(
     {
       path: articlePath(article),
-      title: `${article.title} · ${SITE_NAME}`,
+      title: named.length <= TITLE_LIMIT ? named : article.title,
       description: article.description,
+      updated: article.updated,
       listed: true,
       ownPicture: true,
     },
@@ -173,17 +211,35 @@ export function baseMetadata(
   return { metadataBase: new URL(siteUrl(env) ?? LOCAL_SITE_URL) };
 }
 
+/**
+ * The crawlers that find and read pages to answer a person's question, by the
+ * names their owners publish, read on January 1, 2027:
+ * ChatGPT  https://developers.openai.com/api/docs/bots
+ * Claude   https://support.claude.com/en/articles/8896518
+ * They follow the rule for everyone as it is. Naming them keeps them let in
+ * if that rule is ever made stricter.
+ */
+export const ANSWER_CRAWLERS = [
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "Claude-SearchBot",
+  "Claude-User",
+];
+
 /** robots.txt: everyone stays out until launch. One setting lets them in. */
 export function robotsRules(env: Env = process.env): MetadataRoute.Robots {
   if (!searchAllowed(env)) return { rules: { userAgent: "*", disallow: "/" } };
+  const rule = {
+    allow: "/",
+    disallow: Object.values(PAGES)
+      .filter((page: PageInfo) => !page.listed)
+      .map((page) => page.path),
+  };
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: Object.values(PAGES)
-        .filter((page: PageInfo) => !page.listed)
-        .map((page) => page.path),
-    },
+    rules: [
+      { userAgent: "*", ...rule },
+      { userAgent: ANSWER_CRAWLERS, ...rule },
+    ],
     sitemap: `${siteUrl(env)}/sitemap.xml`,
   };
 }
@@ -194,7 +250,10 @@ export function sitemapEntries(env: Env = process.env): MetadataRoute.Sitemap {
   return [
     ...Object.values(PAGES)
       .filter((page: PageInfo) => page.listed)
-      .map((page) => ({ url: `${base}${page.path}` })),
+      .map((page) => ({
+        url: `${base}${page.path}`,
+        lastModified: page.updated,
+      })),
     ...Object.values(ARTICLES).map((article) => ({
       url: `${base}${articlePath(article)}`,
       lastModified: article.updated,

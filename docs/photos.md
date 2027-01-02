@@ -1,7 +1,8 @@
 # The photos
 
 Photos of people or places, in `public/photos`. Each is a stock photo saved in
-the widths of `PHOTO_WIDTHS` in `src/lib/image-loader.ts` (WebP, quality 62),
+the widths of `PHOTO_WIDTHS` in `src/lib/image-loader.ts` (WebP, quality 62; the
+1900 px one is for the opening on a large screen and comes from the original),
 and hosted by this site. The phone size should stay near 40 KB: the speed check
 fails when a phone's first screen takes 2 seconds or more.
 

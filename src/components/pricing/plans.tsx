@@ -72,7 +72,7 @@ export function Plans({
   ];
 
   return (
-    <section className="wrap pt-[clamp(32px,5.6vw,72px)] pb-[clamp(28px,4vw,48px)]">
+    <section className="wrap pt-[clamp(2rem,5.6vw,4.5rem)] pb-[clamp(1.75rem,4vw,3rem)]">
       <h1 className="d h1 max-w-[17em]">
         Start with no monthly fee. Switch when it pays to.
       </h1>
@@ -83,23 +83,25 @@ export function Plans({
 
       <div
         data-plan="payPerOrder"
-        className="mt-[clamp(24px,3.6vw,40px)] flex flex-wrap items-center gap-x-[clamp(20px,3vw,36px)] gap-y-4 rounded-lg border-2 border-ink bg-card p-[clamp(18px,2.8vw,32px)]"
+        className="mt-[clamp(1.5rem,3.6vw,2.5rem)] flex flex-wrap items-center gap-x-[clamp(1.25rem,3vw,2.25rem)] gap-y-4 rounded-lg border-2 border-ink bg-card p-[clamp(1.125rem,2.8vw,2rem)]"
       >
-        <div className="min-w-0 flex-[1_1_270px]">
-          <h2 className="text-[22px] font-bold">{PLAN_NAMES.payPerOrder}</h2>
-          <p className="mt-[6px] max-w-[32em] text-ink2">
+        <div className="min-w-0 flex-[1_1_16.875rem]">
+          <h2 className="text-[1.375rem] font-bold">
+            {PLAN_NAMES.payPerOrder}
+          </h2>
+          <p className="mt-[0.375rem] max-w-[32em] text-ink2">
             Nothing to pay each month, and no contract. You pay the set-up once.
             Switch to {FLAT_PLAN_NAMES.replace(" and ", " or ")} whenever you
             like.
           </p>
         </div>
-        <dl className="m-0 flex min-w-0 flex-[0_1_auto] flex-wrap justify-start gap-x-[clamp(14px,2vw,26px)] gap-y-3">
+        <dl className="m-0 flex min-w-0 flex-[0_1_auto] flex-wrap justify-start gap-x-[clamp(0.875rem,2vw,1.625rem)] gap-y-3">
           {payPerOrder.map(({ figure, label }) => (
             <div key={label}>
-              <dt className="whitespace-nowrap text-[14px] font-semibold text-mut">
+              <dt className="whitespace-nowrap text-[0.875rem] font-semibold text-mut">
                 {label}
               </dt>
-              <dd className="d m-0 whitespace-nowrap text-[clamp(26px,2.8vw,34px)]">
+              <dd className="d m-0 whitespace-nowrap text-[clamp(1.625rem,2.8vw,2.125rem)]">
                 {figure}
               </dd>
             </div>
@@ -110,44 +112,44 @@ export function Plans({
             Start on {PLAN_NAMES.payPerOrder}
           </ButtonLink>
         )}
-        <p className="flex-[1_1_100%] text-[15px] text-mut">
+        <p className="flex-[1_1_100%] text-[0.9375rem] text-mut">
           The {usd(orderFeeCents)} is added to the guest’s bill as a service fee
           on card orders. Cash orders carry no fee and no card processing.
         </p>
       </div>
 
-      <h2 className="mt-[clamp(28px,4vw,48px)] text-[20px] font-bold">
+      <h2 className="mt-[clamp(1.75rem,4vw,3rem)] text-[1.25rem] font-bold">
         Or pay a flat price, with no order fee
       </h2>
-      <div className="mt-[14px] grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] overflow-hidden rounded-lg border border-line bg-card">
+      <div className="mt-[0.875rem] grid grid-cols-[repeat(auto-fit,minmax(min(16.25rem,100%),1fr))] overflow-hidden rounded-lg border border-line bg-card">
         {flat.map(({ id, cents, early, billing, saving }) => {
           const href = demoHrefFor(id, demoHref);
           return (
             <div
               key={id}
               data-plan={id}
-              className={`-mt-px -ml-px flex flex-col gap-[10px] border-t border-l border-line p-[clamp(18px,2.4vw,28px)] ${
+              className={`-mt-px -ml-px flex flex-col gap-[0.625rem] border-t border-l border-line p-[clamp(1.125rem,2.4vw,1.75rem)] ${
                 alone
-                  ? "md:grid md:grid-cols-2 md:gap-x-[clamp(24px,4vw,56px)]"
+                  ? "md:grid md:grid-cols-2 md:gap-x-[clamp(1.5rem,4vw,3.5rem)]"
                   : ""
               }`}
             >
-              <h3 className="text-[19px] font-bold">{PLAN_NAMES[id]}</h3>
+              <h3 className="text-[1.1875rem] font-bold">{PLAN_NAMES[id]}</h3>
               <p>
                 {early && (
-                  <span className="block text-[15px] font-bold text-accd">
+                  <span className="block text-[0.9375rem] font-bold text-accd">
                     {EARLY_PRICE_LABEL}
                   </span>
                 )}
-                <span className="d text-[clamp(34px,3.6vw,44px)]">
+                <span className="d text-[clamp(2.125rem,3.6vw,2.75rem)]">
                   {price(cents)}
                 </span>
                 <span className="font-bold"> a month</span>
               </p>
-              {early && <p className="text-[16px] text-ink2">{early}</p>}
-              <p className="text-[16px] text-ink2">{billing}</p>
+              {early && <p className="text-[1rem] text-ink2">{early}</p>}
+              <p className="text-[1rem] text-ink2">{billing}</p>
               <ul
-                className={`m-0 list-none p-0 text-[16px] ${
+                className={`m-0 list-none p-0 text-[1rem] ${
                   alone ? "md:col-start-2 md:row-span-5 md:row-start-1" : ""
                 }`}
               >
@@ -158,7 +160,9 @@ export function Plans({
                 ))}
               </ul>
               {!alone && (
-                <p className="min-h-[1.5em] text-[15px] font-bold">{saving}</p>
+                <p className="min-h-[1.5em] text-[0.9375rem] font-bold">
+                  {saving}
+                </p>
               )}
               {href && (
                 <ButtonLink
@@ -173,7 +177,7 @@ export function Plans({
           );
         })}
       </div>
-      <p className="mt-[14px] text-[15px] text-mut">
+      <p className="mt-[0.875rem] text-[0.9375rem] text-mut">
         Prices are for one location. Card processing is Stripe’s charge on card
         payments, the same on every plan, taken before the payout reaches your
         bank.

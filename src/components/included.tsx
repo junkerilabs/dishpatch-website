@@ -4,7 +4,7 @@ function Items({ items }: { items: IncludedGroup["items"] }) {
   return items.map(({ name, text }) => (
     <li key={name} className="border-t border-line py-3">
       <b className="block">{name}</b>
-      <span className="text-[16px] text-ink2">{text}</span>
+      <span className="text-[1rem] text-ink2">{text}</span>
     </li>
   ));
 }
@@ -17,10 +17,10 @@ function Items({ items }: { items: IncludedGroup["items"] }) {
 export function Included({ groups = INCLUDED }: { groups?: IncludedGroup[] }) {
   return (
     <>
-      <div className="hidden grid-cols-3 gap-[clamp(20px,3.2vw,40px)] md:grid">
+      <div className="hidden grid-cols-3 gap-[clamp(1.25rem,3.2vw,2.5rem)] md:grid">
         {groups.map(({ group, items }) => (
           <div key={group}>
-            <h3 className="border-b border-ink pb-3 text-[17px] font-bold">
+            <h3 className="border-b border-ink pb-3 text-[1.0625rem] font-bold">
               {group}
             </h3>
             <ul className="-mt-px list-none p-0">
@@ -33,7 +33,7 @@ export function Included({ groups = INCLUDED }: { groups?: IncludedGroup[] }) {
         {groups.map(({ group, items }) => (
           <details key={group}>
             <summary>
-              <h3 className="text-[18px] font-bold">{group}</h3>
+              <h3 className="text-[1.125rem] font-bold">{group}</h3>
             </summary>
             <ul className="list-none p-0 pb-2">
               <Items items={items} />

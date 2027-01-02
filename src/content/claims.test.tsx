@@ -150,9 +150,9 @@ describe("going live", () => {
     ).not.toThrow();
   });
 
-  it("is stopped today, because some claims are still waiting", () => {
-    expect(claimsStoppingLaunch().length).toBeGreaterThan(0);
-    expect(() => baseMetadata(LIVE)).toThrow(/cannot go live/);
+  it("is stopped by no claim today: Manish confirmed the last ones", () => {
+    expect(claimsStoppingLaunch()).toEqual([]);
+    expect(() => baseMetadata(LIVE)).not.toThrow();
   });
 });
 

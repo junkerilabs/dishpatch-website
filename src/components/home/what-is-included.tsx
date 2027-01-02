@@ -10,7 +10,7 @@ export function WhatIsIncluded({
 }) {
   return (
     <section className="wrap sec" aria-labelledby="included-heading">
-      <div className="mb-[clamp(20px,3vw,36px)] flex flex-wrap items-end justify-between gap-x-8 gap-y-[10px]">
+      <div className="mb-[clamp(1.25rem,3vw,2.25rem)] flex flex-wrap items-end justify-between gap-x-8 gap-y-[0.625rem]">
         <div>
           <h2 id="included-heading" className="d h2">
             What is included

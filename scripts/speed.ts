@@ -1,7 +1,9 @@
 // Runs Lighthouse on each page of the built site in `out/`, as a phone on a
 // slow connection (Lighthouse's own phone profile: a mid-range phone on slow 4G).
-// Fails when a page scores under 95 for speed or under 100 for accessibility,
-// or when its main content takes 2 seconds or more to show.
+// Fails when a page scores under 95 for speed, or under 100 for accessibility or
+// good practice, when its main content takes 2 seconds or more to show, or when
+// a check for search fails. One search check does not count: that search engines
+// are let in, which is a setting of ours (README, "Launch settings").
 //
 // Each page is measured three times and the middle result counts, which is
 // how Lighthouse's own guide says to settle the run-to-run difference.
@@ -21,8 +23,16 @@ export const PAGES = [
   "/blog/phone-orders-with-fewer-mistakes",
   "/about",
   "/contact",
+  "/privacy",
+  "/terms",
+  "/partner-terms",
 ];
-export const LIMITS = { speed: 95, accessibility: 100, mainContentMs: 2000 };
+export const LIMITS = {
+  speed: 95,
+  accessibility: 100,
+  practices: 100,
+  mainContentMs: 2000,
+};
 const RUNS = 3;
 const PORT = 4322;
 /** Where Lighthouse reaches the browser. Next to the site's own two ports. */
@@ -31,7 +41,10 @@ const BROWSER_PORT = 4323;
 export type Result = {
   speed: number;
   accessibility: number;
+  practices: number;
   mainContentMs: number;
+  /** The checks for search that failed, by name. */
+  search: string[];
 };
 
 /** The middle value of an odd number of values. */
@@ -53,6 +66,12 @@ export function problemsWith(
     problems.push(
       `${page}: accessibility score ${result.accessibility}, under ${limits.accessibility}`,
     );
+  if (result.practices < limits.practices)
+    problems.push(
+      `${page}: good practice score ${result.practices}, under ${limits.practices}`,
+    );
+  for (const name of result.search)
+    problems.push(`${page}: search check ${name} failed`);
   if (result.mainContentMs >= limits.mainContentMs)
     problems.push(
       `${page}: main content shows after ${result.mainContentMs} ms, not under ${limits.mainContentMs} ms`,
@@ -67,13 +86,18 @@ async function measure(url: string, port: number): Promise<Result> {
       port,
       output: "json",
       logLevel: "error",
-      onlyCategories: ["performance", "accessibility"],
+      onlyCategories: ["performance", "accessibility", "best-practices", "seo"],
     });
     if (!outcome) throw new Error(`Lighthouse gave no result for ${url}`);
     const { categories, audits } = outcome.lhr;
     runs.push({
       speed: Math.round((categories.performance.score ?? 0) * 100),
       accessibility: Math.round((categories.accessibility.score ?? 0) * 100),
+      practices: Math.round((categories["best-practices"].score ?? 0) * 100),
+      search: categories.seo.auditRefs
+        .filter(({ id, weight }) => weight > 0 && id !== "is-crawlable")
+        .filter(({ id }) => audits[id].score !== null && audits[id].score < 1)
+        .map(({ id }) => id),
       mainContentMs: Math.round(
         audits["largest-contentful-paint"].numericValue ??
           Number.POSITIVE_INFINITY,
@@ -84,6 +108,8 @@ async function measure(url: string, port: number): Promise<Result> {
     speed: middle(runs.map((run) => run.speed)),
     // Accessibility does not vary from run to run. The lowest is the honest one.
     accessibility: Math.min(...runs.map((run) => run.accessibility)),
+    practices: Math.min(...runs.map((run) => run.practices)),
+    search: [...new Set(runs.flatMap((run) => run.search))],
     mainContentMs: middle(runs.map((run) => run.mainContentMs)),
   };
 }
@@ -102,7 +128,7 @@ if (import.meta.main) {
         BROWSER_PORT,
       );
       console.log(
-        `${page.padEnd(13)} speed ${result.speed}  accessibility ${result.accessibility}  main content ${result.mainContentMs} ms`,
+        `${page.padEnd(13)} speed ${result.speed}  accessibility ${result.accessibility}  practice ${result.practices}  main content ${result.mainContentMs} ms`,
       );
       problems.push(...problemsWith(page, result));
     }

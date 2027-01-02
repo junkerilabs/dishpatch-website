@@ -9,7 +9,9 @@ test.describe("book a demo, on a built site", () => {
   }) => {
     const problems = watch(page);
     await page.goto("/demo");
-    await expect(page).toHaveTitle(`Book a demo · ${SITE_NAME}`);
+    await expect(page).toHaveTitle(
+      `Book a demo of restaurant online ordering · ${SITE_NAME}`,
+    );
     await expect(
       page.getByRole("heading", { level: 1, name: "Book a demo" }),
     ).toBeVisible();

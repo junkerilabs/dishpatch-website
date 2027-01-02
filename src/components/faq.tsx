@@ -33,7 +33,7 @@ export function Faq({
           className="scroll-mt-4"
         >
           <summary>
-            <h3 itemProp="name" className="text-[18px] font-bold">
+            <h3 itemProp="name" className="text-[1.125rem] font-bold">
               {question}
             </h3>
           </summary>
@@ -41,10 +41,10 @@ export function Faq({
             itemScope
             itemProp="acceptedAnswer"
             itemType="https://schema.org/Answer"
-            className="max-w-[62ch] pr-10 pb-[18px] text-ink2"
+            className="max-w-[62ch] pr-10 pb-[1.125rem] text-ink2"
           >
             <p itemProp="text">{answer}</p>
-            <p className="mt-2 text-[14px]">
+            <p className="mt-2 text-[0.875rem]">
               <a
                 href={`#${id}`}
                 className="font-semibold underline underline-offset-[3px]"

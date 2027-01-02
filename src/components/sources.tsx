@@ -5,9 +5,9 @@ export function Sources({ ids }: { ids: readonly SourceId[] }) {
   return (
     <section
       aria-labelledby="sources"
-      className="mt-10 max-w-[44em] border-t border-line pt-5 text-[15px] text-ink2"
+      className="mt-10 max-w-[44em] border-t border-line pt-5 text-[0.9375rem] text-ink2"
     >
-      <h2 id="sources" className="text-[17px] font-bold text-ink">
+      <h2 id="sources" className="text-[1.0625rem] font-bold text-ink">
         Sources
       </h2>
       <ul className="mt-2 grid gap-1">

@@ -89,13 +89,13 @@ function Column({ column }: { column: MonthColumn }) {
   ];
   return (
     <div data-column={column.id} className="min-w-0">
-      <h3 className="text-[17px] font-bold">{title}</h3>
-      <p className="pb-2 text-[14px] text-mut">{about}</p>
+      <h3 className="text-[1.0625rem] font-bold">{title}</h3>
+      <p className="pb-2 text-[0.875rem] text-mut">{about}</p>
       <dl className="m-0">
         {rows.map(({ label, value, total }) => (
           <div
             key={label}
-            className={`flex justify-between gap-3 border-t py-[7px] ${
+            className={`flex justify-between gap-3 border-t py-[0.4375rem] ${
               total
                 ? "border-solid border-ink font-bold"
                 : "border-dashed border-line"
@@ -158,7 +158,7 @@ export function Calculator() {
         Put in your own month and compare.
       </p>
       <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 md:flex md:flex-wrap md:gap-x-8">
-        <div className="lb md:w-[170px]">
+        <div className="lb md:w-[10.625rem]">
           <label htmlFor={`${id}-orders`}>Orders a month</label>
           <input
             id={`${id}-orders`}
@@ -172,7 +172,7 @@ export function Calculator() {
             onChange={(event) => setOrdersText(event.target.value)}
           />
         </div>
-        <div className="lb md:w-[170px]">
+        <div className="lb md:w-[10.625rem]">
           <label htmlFor={`${id}-order`}>Average order ($)</label>
           <input
             id={`${id}-order`}
@@ -225,19 +225,19 @@ export function Calculator() {
         </div>
       </div>
       <noscript>
-        <p className="mt-3 text-[15px] text-mut">
+        <p className="mt-3 text-[0.9375rem] text-mut">
           This is an example month. Changing it needs JavaScript.
         </p>
       </noscript>
       <p role="status" className="mt-5 max-w-[44em] font-bold">
         {monthVerdict(month)}
       </p>
-      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-x-[clamp(20px,2.4vw,32px)] gap-y-7 text-[16px] sm:grid-cols-2 min-[69rem]:grid-cols-4">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-x-[clamp(1.25rem,2.4vw,2rem)] gap-y-7 text-[1rem] sm:grid-cols-2 min-[69rem]:grid-cols-4">
         {monthColumns(month).map((column) => (
           <Column key={column.id} column={column} />
         ))}
       </div>
-      <p className="mt-5 max-w-[56em] text-[15px] text-mut">
+      <p className="mt-5 max-w-[56em] text-[0.9375rem] text-mut">
         Every order is counted as a card order, with the same card processing
         rate outside the marketplace. Tax and tip are left out. The typical
         competitor is a company that builds restaurant websites, at its

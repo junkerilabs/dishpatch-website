@@ -172,16 +172,16 @@ export function DemoForm({
     </div>
   );
   const pair =
-    "grid grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] gap-[14px]";
+    "grid grid-cols-[repeat(auto-fit,minmax(min(12.5rem,100%),1fr))] gap-[0.875rem]";
 
   if (booked)
     return (
       <div
-        className="grid min-w-0 flex-[1.1_1_420px] gap-3 rounded-lg border border-line bg-card p-[clamp(18px,2.8vw,32px)]"
+        className="grid min-w-0 flex-[1.1_1_26.25rem] gap-3 rounded-lg border border-line bg-card p-[clamp(1.125rem,2.8vw,2rem)]"
         role="status"
       >
         <p className="font-bold text-oktx">Booked</p>
-        <p className="d text-[clamp(24px,2.6vw,32px)]">
+        <p className="d text-[clamp(1.5rem,2.6vw,2rem)]">
           {describeStart(booked)}
         </p>
       </div>
@@ -192,17 +192,17 @@ export function DemoForm({
       aria-label="Book a demo"
       noValidate
       onSubmit={onSubmit}
-      className="grid min-w-0 flex-[1.1_1_420px] gap-4 rounded-lg border border-line bg-card p-[clamp(18px,2.8vw,32px)]"
+      className="grid min-w-0 flex-[1.1_1_26.25rem] gap-4 rounded-lg border border-line bg-card p-[clamp(1.125rem,2.8vw,2rem)]"
     >
       {!open && (
         <p
           role="note"
-          className="rounded-md bg-soft p-3 text-[16px] font-semibold"
+          className="rounded-md bg-soft p-3 text-[1rem] font-semibold"
         >
           Online booking opens soon. This form cannot send a booking yet.
         </p>
       )}
-      <h2 className="text-[20px] font-bold">Your details</h2>
+      <h2 className="text-[1.25rem] font-bold">Your details</h2>
       <div className={pair}>
         {text("name", "Your name", "text", "name")}
         {text("restaurant", "Restaurant name", "text", "organization")}
@@ -213,9 +213,9 @@ export function DemoForm({
       </div>
       {choice("ordersToday", "Online orders today", ORDERS_TODAY_CHOICES)}
 
-      <h2 className="mt-[6px] border-t border-line pt-4 text-[20px] font-bold">
+      <h2 className="mt-[0.375rem] border-t border-line pt-4 text-[1.25rem] font-bold">
         Pick a time{" "}
-        <span className="text-[15px] font-medium text-mut">
+        <span className="text-[0.9375rem] font-medium text-mut">
           · {BOOKING_TIME_ZONE_NAME} time
         </span>
       </h2>
@@ -250,7 +250,7 @@ export function DemoForm({
           <fieldset className="pick" {...field("start")}>
             <legend>Time</legend>
             {slots.length === 0 && (
-              <p className="text-[15px] text-mut">
+              <p className="text-[0.9375rem] text-mut">
                 Pick a day to see its times.
               </p>
             )}
@@ -287,7 +287,7 @@ export function DemoForm({
       >
         Book the call
       </button>
-      <p className="text-[14px] text-mut">
+      <p className="text-[0.875rem] text-mut">
         We use these details to arrange the call. Times shown struck through are
         taken.
       </p>

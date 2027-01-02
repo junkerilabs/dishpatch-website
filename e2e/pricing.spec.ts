@@ -8,7 +8,9 @@ test.describe("pricing: the plan boxes and what every plan includes", () => {
   }) => {
     const problems = watch(page);
     await page.goto("/pricing");
-    await expect(page).toHaveTitle(`Pricing · ${SITE_NAME}`);
+    await expect(page).toHaveTitle(
+      `Restaurant online ordering prices · ${SITE_NAME}`,
+    );
     await expect(
       page.getByRole("heading", {
         level: 1,

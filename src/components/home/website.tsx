@@ -39,8 +39,8 @@ export function Website() {
   return (
     <section id="website" className="band">
       <div className="wrap sec">
-        <div className="flex flex-wrap items-start gap-[clamp(20px,4.8vw,64px)]">
-          <div className="min-w-0 flex-[1_1_340px]">
+        <div className="flex flex-wrap items-start gap-[clamp(1.25rem,4.8vw,4rem)]">
+          <div className="min-w-0 flex-[1_1_21.25rem]">
             <h2 className="d h2">
               We build the website. <span className="block">You run it.</span>
             </h2>
@@ -49,24 +49,24 @@ export function Website() {
               around your restaurant and hand it over ready to take orders.
             </p>
           </div>
-          <ol className="m-0 min-w-0 flex-[1.3_1_420px] list-none p-0">
+          <ol className="m-0 min-w-0 flex-[1.3_1_26.25rem] list-none p-0">
             {STEPS.map(({ title, text }, index) => (
               <li
                 key={title}
-                className="flex gap-4 border-t border-line py-[14px]"
+                className="flex gap-4 border-t border-line py-[0.875rem]"
               >
-                <span className="m pt-[3px] text-[14px]" aria-hidden="true">
+                <span className="m pt-[3px] text-[0.875rem]" aria-hidden="true">
                   0{index + 1}
                 </span>
                 <span>
                   <b className="block">{title}</b>
-                  <span className="text-[16px] text-ink2">{text}</span>
+                  <span className="text-[1rem] text-ink2">{text}</span>
                 </span>
               </li>
             ))}
           </ol>
         </div>
-        <ul className="swp mt-[clamp(24px,3.6vw,44px)] mb-0 list-none grid-cols-3 max-md:flex md:grid gap-[clamp(16px,2.4vw,28px)] pl-0">
+        <ul className="swp mt-[clamp(1.5rem,3.6vw,2.75rem)] mb-0 list-none grid-cols-3 max-md:flex md:grid gap-[clamp(1rem,2.4vw,1.75rem)] pl-0">
           {SAMPLE_SITES.map(({ file, restaurant, kind }) => (
             <li key={file}>
               <a
@@ -78,14 +78,14 @@ export function Website() {
                   alt={`The home page of ${restaurant}, a sample restaurant site. Opens the picture on its own.`}
                   width={1280}
                   height={800}
-                  sizes="(min-width: 1280px) 360px, (min-width: 701px) 28vw, 78vw"
+                  sizes="(min-width: 1600px) 24vw, (min-width: 1280px) 360px, (min-width: 701px) 28vw, 78vw"
                 />
               </a>
-              <b className="mt-[10px] block">{kind}</b>
+              <b className="mt-[0.625rem] block">{kind}</b>
             </li>
           ))}
         </ul>
-        <p className="mt-[14px] text-[15px] text-mut">
+        <p className="mt-[0.875rem] text-[0.9375rem] text-mut">
           Three sample restaurants. Behind each one are the same ordering,
           rewards and admin.
         </p>

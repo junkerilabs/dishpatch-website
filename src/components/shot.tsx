@@ -49,7 +49,7 @@ export function CaptionedShot({
   return (
     <figure className={`m-0 min-w-0 ${className}`.trim()}>
       <Shot {...shot} />
-      <figcaption className="m mt-2 text-[12px] font-medium text-mut">
+      <figcaption className="m mt-2 text-[0.75rem] font-medium text-mut">
         {caption}
       </figcaption>
     </figure>

@@ -25,7 +25,7 @@ test.describe("home: getting live, questions and the closing call", () => {
 
   test("a question opens and closes with the keyboard", async ({ page }) => {
     await page.goto("/");
-    const answer = page.getByText("Delivery is by your own drivers.", {
+    const answer = page.getByText("For now, delivery is by your own drivers.", {
       exact: false,
     });
     await expect(answer).toBeHidden();

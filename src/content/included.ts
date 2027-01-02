@@ -17,7 +17,7 @@ export const INCLUDED: IncludedGroup[] = [
       },
       {
         name: "Checkout",
-        text: "Card, Apple Pay or Google Pay, or cash at pickup and on delivery. No account needed.",
+        text: "Card, or cash at pickup and on delivery. No account needed.",
       },
       {
         name: "Order tracking",
@@ -38,7 +38,7 @@ export const INCLUDED: IncludedGroup[] = [
       },
       {
         name: "Ticket printing",
-        text: "Orders are accepted as they come in, and each one prints a ticket in the kitchen.",
+        text: "Orders are accepted as they come in, and each one can print a ticket in the kitchen.",
       },
       {
         name: "Sold out",

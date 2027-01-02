@@ -12,11 +12,11 @@ export function CostStrip() {
   ];
   return (
     <section aria-label="What it costs" className="band">
-      <dl className="wrap my-0 grid gap-x-[clamp(20px,3.2vw,40px)] py-[clamp(18px,2.4vw,28px)] max-md:divide-y max-md:divide-line md:grid-cols-3">
+      <dl className="wrap my-0 grid gap-x-[clamp(1.25rem,3.2vw,2.5rem)] py-[clamp(1.125rem,2.4vw,1.75rem)] max-md:divide-y max-md:divide-line md:grid-cols-3">
         {figures.map(({ figure, label }) => (
-          <div key={label} className="flex flex-col max-md:py-[14px]">
+          <div key={label} className="flex flex-col max-md:py-[0.875rem]">
             <dt className="order-1 mt-1 text-balance text-ink2">{label}</dt>
-            <dd className="d order-0 m-0 whitespace-nowrap text-[clamp(26px,2.6vw,32px)]">
+            <dd className="d order-0 m-0 whitespace-nowrap text-[clamp(1.625rem,2.6vw,2rem)]">
               {figure}
             </dd>
           </div>
